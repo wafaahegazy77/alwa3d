@@ -1,0 +1,29 @@
+{
+  "name": "alwa3d-next",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "export:preview": "PREVIEW_EXPORT=1 NEXT_PUBLIC_PREVIEW_MPA=1 next build && node scripts/postexport.mjs out"
+  },
+  "dependencies": {
+    "@fancyapps/ui": "^5.0.36",
+    "@fontsource-variable/baloo-bhaijaan-2": "^5.3.1",
+    "@google/model-viewer": "^4.4.0",
+    "bootstrap": "^5.1.3",
+    "gsap": "^3.15.1",
+    "next": "^15.5.31",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "swiper": "^5.4.5",
+    "wowjs": "^1.1.3"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "sass": "^1.109.0",
+    "typescript": "^5.9.3"
+  }
+}
