@@ -25,7 +25,7 @@ export default function AboutPage() {
             <div className="row align-items-center">
               <div className="col-lg-6">
                 <div className="txt_box pe-lg-5 py-0">
-                  <h6 className="color_secondary fw-bold mb-3 wow fadeInUp">تعرف علينا</h6>
+                  <h6 className="color_secondary fw-bold mb-3 gsap-reveal fadeInUp">تعرف علينا</h6>
                   {" "}
                   <h2 className="title fw-700 color_primary fsz-45 title-word-reveal w-fit">
                     حكايتنا تبدأ من الطبيعة{" "}
@@ -38,11 +38,11 @@ export default function AboutPage() {
                     </div>
                   </h2>
                   {" "}
-                  <p className="about_description wow text-focus-in">
+                  <p className="about_description gsap-reveal text-focus-in">
                     في الوعد، نؤمن أن النكهة الحقيقية تبدأ من مصدرها، وأن التفاصيل الصغيرة هي اللي تصنع الفرق في كل وصفة. من هنا بدأت حكايتنا، بشغفنا بالطبيعة وحرصنا على تقديم منتجات تجمع بين الجودة والأصالة والطعم المميز.
                   </p>
                   {" "}
-                  <p className="about_description wow text-focus-in">
+                  <p className="about_description gsap-reveal text-focus-in">
                     نختار أجود أنواع البهارات والأعشاب والبذور بعناية، ونهتم بكل خطوة من مراحل الاختيار والتعبئة، عشان نقدم لك منتجات تحتفظ برائحتها الغنية ونكهتها الطبيعية، وتضيف لمسة مختلفة لكل وجبة.
                   </p>
                   {" "}
@@ -60,7 +60,7 @@ export default function AboutPage() {
         <section className="about_stats section">
           <div className="container">
             <div className="stats_grid">
-              <div className="stat_item wow zoomIn">
+              <div className="stat_item gsap-reveal zoomIn">
                 <div className="stat_top">
                   <div className="stat_icon">
                     <i className="fa-light fa-box-open"></i>
@@ -77,7 +77,7 @@ export default function AboutPage() {
                 <h3 className="stat_title">منتج مميز</h3>
               </div>
               {" "}
-              <div className="stat_item wow zoomIn">
+              <div className="stat_item gsap-reveal zoomIn">
                 <div className="stat_top">
                   <div className="stat_icon">
                     <i className="fa-light fa-users"></i>
@@ -93,7 +93,7 @@ export default function AboutPage() {
                 <h3 className="stat_title">عميل سعيد</h3>
               </div>
               {" "}
-              <div className="stat_item wow zoomIn">
+              <div className="stat_item gsap-reveal zoomIn">
                 <div className="stat_top">
                   <div className="stat_icon">
                     <i className="fa-light fa-award"></i>
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 <h3 className="stat_title">اهتمام بالجودة</h3>
               </div>
               {" "}
-              <div className="stat_item wow zoomIn">
+              <div className="stat_item gsap-reveal zoomIn">
                 <div className="stat_top">
                   <div className="stat_icon">
                     <i className="fa-light fa-handshake"></i>
@@ -136,14 +136,14 @@ export default function AboutPage() {
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">ماذا نقدّم</h2>
               </div>
               {" "}
-              <div className="arrows wow text-focus-in">
+              <div className="arrows gsap-reveal text-focus-in">
                 <div className="swiper-button-next"></div>
                 {" "}
                 <div className="swiper-button-prev"></div>
               </div>
             </div>
             {" "}
-            <div className="swiper-container categ_swiper wow text-focus-in">
+            <div className="swiper-container categ_swiper gsap-reveal text-focus-in">
               <div className="swiper-wrapper">
                 <div className="swiper-slide">
                   <div className="categ_card">
@@ -283,10 +283,10 @@ export default function AboutPage() {
             <div className="text-content mb-5">
               <h2 className="title fw-700 text-white fsz-45 title-word-reveal">كيف نجهّز منتجاتك</h2>
               {" "}
-              <p className="p fsz-16 wow fadeInUp text-white">رحلة كل منتج من مصدره حتى باب منزلك</p>
+              <p className="p fsz-16 gsap-reveal fadeInUp text-white">رحلة كل منتج من مصدره حتى باب منزلك</p>
             </div>
             {" "}
-            <div className="journey_steps wow text-focus-in">
+            <div className="journey_steps gsap-reveal text-focus-in">
               {" "}
               <svg className="journey_path" viewBox="0 0 1200 220" preserveAspectRatio="none" aria-hidden="true">
                 <path className="journey_path_line" d="M 1050 59                                     C 950 59, 850 154, 750 154                                     C 650 154, 550 59, 450 59                                     C 350 59, 250 154, 150 154"></path>
@@ -378,7 +378,7 @@ export default function AboutPage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">لماذا تختار الوعد؟</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">تجربة شراء بسيطة من الاختيار حتى الاستلام</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">تجربة شراء بسيطة من الاختيار حتى الاستلام</p>
               </div>
             </div>
             {" "}

@@ -9,9 +9,11 @@ Arabic-only (dir=rtl) port of the supplied HTML. All 20 pages: `/`, `/products`,
 ## Structure
 - `app/*/page.tsx` — page markup ported 1:1 from the HTML (pixel parity first).
 - `components/` — SiteShell (smooth wrapper), SiteNav (home / solid variants), SiteFooter, ProgressWrap, SiteBehaviors.
-- `styles/` — the project's own SCSS (source of truth, LTR block removed); vendor CSS (Font Awesome Pro, animate.css).
-- `lib/legacy/main.js` — original main.js logic, jQuery-free, libs from npm (gsap incl. ScrollSmoother/SplitText, swiper@5, bootstrap 5.1.3, @fancyapps/ui, wowjs, @google/model-viewer). Listeners/timers/ScrollTriggers cleaned up on route change.
+- `styles/` — the project's own SCSS (source of truth, LTR block removed); vendor CSS (Font Awesome Pro).
+- `lib/legacy/main.js` — original main.js logic, jQuery-free, libs from npm (gsap incl. ScrollSmoother/SplitText, swiper@5, bootstrap 5.1.3, @fancyapps/ui, @google/model-viewer). GSAP/ScrollTrigger handles scroll reveals and legacy WOW animations; listeners/timers/ScrollTriggers are cleaned up on route change.
 - Fonts self-hosted (@fontsource Baloo Bhaijaan 2); Draco decoders self-hosted in `public/vendor/draco`.
 
-## To wire
-Cart, quantities, coupon and checkout are front-end demos — connect to the store API. Product page is static (`/product`); make it `/products/[slug]` when data is available.
+## Store API
+- The homepage product carousels, `/products` listing, category filters, sorting, and `/products/[id]` details load from the store API on the server.
+- Set `ALWAAD_API_BASE_URL`, `ALWAAD_API_SECRET`, and `ALWAAD_API_LANG` in `.env.local`. The secret stays server-side; `.env.local` is ignored by Git.
+- Cart mutations, login/registration, addresses, orders, and checkout are still demo flows and are the next API integration steps.

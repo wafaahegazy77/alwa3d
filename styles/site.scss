@@ -60,6 +60,12 @@
             }
         }
     }
+    // Swiper's built-in ::after icon duplicates the site's Font Awesome arrow
+    // and keeps its default blue color. The custom arrow is rendered via ::before.
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+        display: none;
+    }
     .swiper-button-next,
     .swiper-container-rtl .swiper-button-prev{
         right: 2%;
@@ -1652,7 +1658,7 @@
         .package_options {
             display: flex;
             flex-wrap: wrap;
-            justify-content: start;
+            justify-content: flex-start;
             gap: 7px;
 
             .package_option {

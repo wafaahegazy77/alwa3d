@@ -1,10 +1,44 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import ApiProductGrid from "@/components/ApiProductGrid";
+import { getCategories, getProducts, type ProductQuery } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "المنتجات | الوعد" };
 
 /** Ported from products.html — markup kept 1:1 for pixel parity. */
-export default function ProductsPage() {
+type ProductsPageProps = { searchParams?: Promise<Record<string, string | string[] | undefined>> };
+
+function firstParam(value: string | string[] | undefined): string | undefined {
+  return Array.isArray(value) ? value[0] : value;
+}
+
+export default async function ProductsPage({ searchParams }: ProductsPageProps) {
+  const params = (await searchParams) ?? {};
+  const sortParam = firstParam(params.sort);
+  const sort = ["best_selling", "newest", "price_asc", "price_desc", "top_rated"].includes(sortParam ?? "")
+    ? sortParam as ProductQuery["sort"]
+    : "newest";
+  const [products, categories] = await Promise.all([
+    getProducts({
+      sort,
+      page: firstParam(params.page) ?? 1,
+      per_page: firstParam(params.per_page) ?? 30,
+      q: firstParam(params.q),
+      main_category_ids: Array.isArray(params.main_category_ids) ? params.main_category_ids.join(",") : firstParam(params.main_category_ids),
+      sub_category_ids: Array.isArray(params.sub_category_ids) ? params.sub_category_ids.join(",") : firstParam(params.sub_category_ids),
+      package_ids: Array.isArray(params.package_ids) ? params.package_ids.join(",") : firstParam(params.package_ids),
+      price_min: firstParam(params.price_min),
+      price_max: firstParam(params.price_max),
+      rating_min: firstParam(params.rating_min),
+      discounted: firstParam(params.discounted),
+    }),
+    getCategories(),
+  ]);
+  const selectedMainCategories = Array.isArray(params.main_category_ids) ? params.main_category_ids : params.main_category_ids ? [params.main_category_ids] : [];
+  const selectedSubCategories = Array.isArray(params.sub_category_ids) ? params.sub_category_ids : params.sub_category_ids ? [params.sub_category_ids] : [];
+  const selectedPackages = Array.isArray(params.package_ids) ? params.package_ids : params.package_ids ? [params.package_ids] : [];
+  const packageOptions = [...new Map((products ?? []).flatMap((product) => product.packages ?? []).map((item) => [item.package_id, item.title])).entries()];
+
   return (
     <SiteShell nav="solid">
       <main>
@@ -27,7 +61,7 @@ export default function ProductsPage() {
             <div className="row">
               <div className="col-lg-3">
                 <div className="filter_box">
-                  <form className="product_filter" id="productFilter">
+                  <form className="product_filter" id="productFilter" action="/products" method="get">
                     {" "}
                     <div className="filter_group">
                       <div className="filter_head">
@@ -39,121 +73,28 @@ export default function ProductsPage() {
                       </div>
                       {" "}
                       <div className="filter_content">
-                        <div className="filter_category">
-                          <div className="filter_option">
-                            <input type="checkbox" id="cat-spices" name="category" defaultValue="spices" />
-                            {" "}
-                            <label htmlFor="cat-spices">البهارات</label>
-                            {" "}
-                            <span className="filter_count">9</span>
-                          </div>
-                          {" "}
-                          <div className="filter_subcategories">
+                        {categories === null ? <p className="fsz-14">التصنيفات غير متاحة الآن.</p> : categories.map((category) => (
+                          <div className="filter_category" key={category.id}>
                             <div className="filter_option">
-                              <input type="checkbox" id="cat-ground" name="subcategory" defaultValue="ground-spices" />
-                              {" "}
-                              <label htmlFor="cat-ground">بهارات مطحونة</label>
-                              {" "}
-                              <span className="filter_count">5</span>
+                              <input type="checkbox" id={`main-category-${category.id}`} name="main_category_ids" value={category.id} defaultChecked={selectedMainCategories.includes(String(category.id))} />
+                              <label htmlFor={`main-category-${category.id}`}>{category.title}</label>
+                              <span className="filter_count">{category.products_count ?? 0}</span>
                             </div>
-                            {" "}
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-whole" name="subcategory" defaultValue="whole-spices" />
-                              {" "}
-                              <label htmlFor="cat-whole">بهارات حب</label>
-                              {" "}
-                              <span className="filter_count">4</span>
-                            </div>
+                            {!!category.children?.length && (
+                              <div className="filter_subcategories">
+                                {category.children.map((child) => (
+                                  <div className="filter_option" key={child.id}>
+                                    <input type="checkbox" id={`sub-category-${child.id}`} name="sub_category_ids" value={child.id} defaultChecked={selectedSubCategories.includes(String(child.id))} />
+                                    <label htmlFor={`sub-category-${child.id}`}>{child.title}</label>
+                                    <span className="filter_count">{child.products_count ?? 0}</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
                           </div>
-                        </div>
-                        {" "}
-                        <div className="filter_category">
-                          <div className="filter_option">
-                            <input type="checkbox" id="cat-herbs" name="category" defaultValue="herbs" />
-                            {" "}
-                            <label htmlFor="cat-herbs">الأعشاب</label>
-                            {" "}
-                            <span className="filter_count">4</span>
-                          </div>
-                          {" "}
-                          <div className="filter_subcategories">
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-medicinal" name="subcategory" defaultValue="medicinal-herbs" />
-                              {" "}
-                              <label htmlFor="cat-medicinal">أعشاب طبية</label>
-                              {" "}
-                              <span className="filter_count">3</span>
-                            </div>
-                            {" "}
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-tea" name="subcategory" defaultValue="tea-herbs" />
-                              {" "}
-                              <label htmlFor="cat-tea">أعشاب شاي</label>
-                              {" "}
-                              <span className="filter_count">1</span>
-                            </div>
-                          </div>
-                        </div>
-                        {" "}
-                        <div className="filter_category">
-                          <div className="filter_option">
-                            <input type="checkbox" id="cat-grains" name="category" defaultValue="grains" />
-                            {" "}
-                            <label htmlFor="cat-grains">الحبوب</label>
-                            {" "}
-                            <span className="filter_count">3</span>
-                          </div>
-                          {" "}
-                          <div className="filter_subcategories">
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-legumes" name="subcategory" defaultValue="legumes" />
-                              {" "}
-                              <label htmlFor="cat-legumes">بقوليات</label>
-                              {" "}
-                              <span className="filter_count">2</span>
-                            </div>
-                            {" "}
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-whole-grains" name="subcategory" defaultValue="whole-grains" />
-                              {" "}
-                              <label htmlFor="cat-whole-grains">حبوب كاملة</label>
-                              {" "}
-                              <span className="filter_count">1</span>
-                            </div>
-                          </div>
-                        </div>
-                        {" "}
-                        <div className="filter_category">
-                          <div className="filter_option">
-                            <input type="checkbox" id="cat-seeds" name="category" defaultValue="seeds" />
-                            {" "}
-                            <label htmlFor="cat-seeds">البذور</label>
-                            {" "}
-                            <span className="filter_count">4</span>
-                          </div>
-                          {" "}
-                          <div className="filter_subcategories">
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-plant-seeds" name="subcategory" defaultValue="plant-seeds" />
-                              {" "}
-                              <label htmlFor="cat-plant-seeds">بذور للزراعة</label>
-                              {" "}
-                              <span className="filter_count">3</span>
-                            </div>
-                            {" "}
-                            <div className="filter_option">
-                              <input type="checkbox" id="cat-food-seeds" name="subcategory" defaultValue="food-seeds" />
-                              {" "}
-                              <label htmlFor="cat-food-seeds">بذور غذائية</label>
-                              {" "}
-                              <span className="filter_count">1</span>
-                            </div>
-                          </div>
-                        </div>
+                        ))}
                       </div>
                     </div>
-                    {" "}
-                    {" "}
                     <div className="filter_group">
                       <div className="filter_head">
                         <h6 className="filter_title mb-0">
@@ -165,46 +106,15 @@ export default function ProductsPage() {
                       {" "}
                       <div className="filter_content mb-4">
                         <div className="package_options">
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="50" />
-                            {" "}
-                            <span>50 جم</span>
-                          </label>
-                          {" "}
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="100" />
-                            {" "}
-                            <span>100 جم</span>
-                          </label>
-                          {" "}
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="250" />
-                            {" "}
-                            <span>250 جم</span>
-                          </label>
-                          {" "}
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="500" />
-                            {" "}
-                            <span>500 جم</span>
-                          </label>
-                          {" "}
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="1000" />
-                            {" "}
-                            <span>1 كجم</span>
-                          </label>
-                          {" "}
-                          <label className="package_option">
-                            <input type="checkbox" name="size" defaultValue="5000" />
-                            {" "}
-                            <span>5 كجم</span>
-                          </label>
+                          {packageOptions.map(([id, title]) => (
+                            <label className="package_option" key={id}>
+                              <input type="checkbox" name="package_ids" value={id} defaultChecked={selectedPackages.includes(String(id))} />
+                              <span>{title}</span>
+                            </label>
+                          ))}
                         </div>
                       </div>
                     </div>
-                    {" "}
-                    {" "}
                     <div className="filter_group">
                       <div className="filter_head">
                         <h6 className="filter_title mb-0">
@@ -217,13 +127,13 @@ export default function ProductsPage() {
                       <div className="filter_content">
                         <div className="row g-2 price_inputs align-items-center">
                           <div className="col-5">
-                            <input type="text" className="form-control" id="priceMin" placeholder="من" aria-label="أقل سعر" />
+                            <input type="number" className="form-control" id="priceMin" name="price_min" placeholder="من" aria-label="أقل سعر" defaultValue={firstParam(params.price_min)} />
                           </div>
                           {" "}
                           <span className="col-lg-1 text-center fw-bold">-</span>
                           {" "}
                           <div className="col-5">
-                            <input type="text" className="form-control" id="priceMax" placeholder="إلى" aria-label="أعلى سعر" />
+                            <input type="number" className="form-control" id="priceMax" name="price_max" placeholder="إلى" aria-label="أعلى سعر" defaultValue={firstParam(params.price_max)} />
                           </div>
                         </div>
                         {" "}
@@ -243,7 +153,7 @@ export default function ProductsPage() {
                       {" "}
                       <div className="filter_content">
                         <label className="rating_option" htmlFor="rating4">
-                          <input type="radio" id="rating4" name="rating" defaultValue="4" />
+                          <input type="radio" id="rating4" name="rating_min" value="4" defaultChecked={firstParam(params.rating_min) === "4"} />
                           {" "}
                           <span className="rating_text">4 فأكثر</span>
                           {" "}
@@ -259,7 +169,7 @@ export default function ProductsPage() {
                         </label>
                         {" "}
                         <label className="rating_option" htmlFor="rating3">
-                          <input type="radio" id="rating3" name="rating" defaultValue="3" />
+                          <input type="radio" id="rating3" name="rating_min" value="3" defaultChecked={firstParam(params.rating_min) === "3"} />
                           {" "}
                           <span className="rating_text">3 فأكثر</span>
                           {" "}
@@ -276,17 +186,18 @@ export default function ProductsPage() {
                     {" "}
                     {" "}
                     <div className="filter_discount pt-4 mt-0 border-top">
-                      <input type="checkbox" id="discountOnly" name="discount" defaultValue="1" />
+                      <input type="checkbox" id="discountOnly" name="discounted" value="1" defaultChecked={firstParam(params.discounted) === "1"} />
                       {" "}
                       <label htmlFor="discountOnly" className="fsz-15">عليه خصم</label>
                     </div>
                     {" "}
                     {" "}
                     <div className="filter_actions mt-4">
-                      <button type="reset" className="butn primary_butn w-100">
+                      <button type="submit" className="butn primary_butn w-100">
                         <i className="fa-light fa-rotate-left me-1"></i>
-                        {" "}مسح الفلاتر
+                        {" "}تطبيق الفلاتر
                       </button>
+                      <a href="/products" className="butn primary_border_butn w-100 mt-2">مسح الفلاتر</a>
                     </div>
                   </form>
                 </div>
@@ -297,27 +208,24 @@ export default function ProductsPage() {
                 <div className="filter_row mb-4">
                   <div className="row align-items-center justify-content-between">
                     <div className="col-lg-4">
-                      <h6 className="mb-0">
-                        عرض{" "}
-                        <b>9</b>
-                        {" "}من 20 منتج
-                      </h6>
+                        <h6 className="mb-0">
+                          عرض{" "}
+                          <b>{products?.length ?? "—"}</b>
+                          {" "}منتج
+                        </h6>
                     </div>
                     {" "}
                     <div className="col-lg-3">
-                      <form>
+                      <form action="/products" method="get">
                         <div className="form-group">
-                          <select className="form-control form-select radius-25 th-40 border-wh-2">
-                            <option>الأحدث</option>
-                            {" "}
-                            <option>الاكثر مبيعا</option>
-                            {" "}
-                            <option>السعر من الاقل للاعلى</option>
-                            {" "}
-                            <option>السعر من الاعلى للاقل</option>
-                            {" "}
-                            <option>الاعلى تقييما</option>
+                          <select className="form-control form-select radius-25 th-40 border-wh-2" name="sort" defaultValue={sort}>
+                            <option value="newest">الأحدث</option>
+                            <option value="best_selling">الأكثر مبيعًا</option>
+                            <option value="price_asc">السعر من الأقل للأعلى</option>
+                            <option value="price_desc">السعر من الأعلى للأقل</option>
+                            <option value="top_rated">الأعلى تقييمًا</option>
                           </select>
+                          <button type="submit" className="butn primary_butn mt-2 w-100">تطبيق الترتيب</button>
                         </div>
                       </form>
                     </div>
@@ -328,423 +236,14 @@ export default function ProductsPage() {
                 <div className="selected_filters d-flex flex-wrap align-items-center gap-2 mt-3" id="selectedFilters" aria-label="الفلاتر المختارة" aria-live="polite"></div>
                 {" "}
                 {" "}
-                <div className="row">
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                        {" "}
-                        <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                          {" "}
-                          <del>17.00 ر.س</del>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
+                {products === null ? (
+                  <div className="row">
+                    <div className="col-12 py-5 text-center">
+                      <p role="status">تعذر تحميل المنتجات الآن. أعد المحاولة بعد قليل.</p>
                     </div>
                   </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                        {" "}
-                        <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                          {" "}
-                          <del>17.00 ر.س</del>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                        {" "}
-                        <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                          {" "}
-                          <del>17.00 ر.س</del>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                        {" "}
-                        <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                          {" "}
-                          <del>17.00 ر.س</del>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                  {" "}
-                  <div className="col-lg-4">
-                    <div className="prod_card">
-                      <div className="img_box">
-                        <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                        {" "}
-                        <button className="fav_butn butn sm_butn white_butn">
-                          <i className="fa-light fa-heart"></i>
-                        </button>
-                        {" "}
-                        <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                      </div>
-                      {" "}
-                      <div className="card-body">
-                        <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                        {" "}
-                        <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                        {" "}
-                        <p className="rating text-dark">
-                          <i className="fa-solid fa-star"></i>
-                          {" "}
-                          <b>4.8</b>
-                          {" "}
-                          <small>(64)</small>
-                        </p>
-                        {" "}
-                        <div className="prices d-flex align-items-end mt-3">
-                          <span className="fsz-14 color-gray2">يبدأ من</span>
-                          {" "}
-                          <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                          {" "}
-                          <del>17.00 ر.س</del>
-                        </div>
-                        {" "}
-                        <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                        {" "}
-                        <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                          <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                          {" "}
-                          <span>أضف الى السلة</span>
-                        </a>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <nav className="products_pagination" aria-label="Pagination">
-                  <ul className="pagination justify-content-center align-items-center mb-0">
-                    <li className="page-item">
-                      <a className="page-link" href="#" aria-label="Previous">
-                        <i className="fa-light fa-chevron-right"></i>
-                      </a>
-                    </li>
-                    {" "}
-                    <li className="page-item active">
-                      <a className="page-link" href="#">1</a>
-                    </li>
-                    {" "}
-                    <li className="page-item" aria-current="page">
-                      <a className="page-link" href="#">2</a>
-                    </li>
-                    {" "}
-                    <li className="page-item">
-                      <a className="page-link" href="#">3</a>
-                    </li>
-                    {" "}
-                    <li className="page-item">
-                      <span className="page-link pagination_dots">...</span>
-                    </li>
-                    {" "}
-                    <li className="page-item">
-                      <a className="page-link" href="#">10</a>
-                    </li>
-                    {" "}
-                    <li className="page-item">
-                      <a className="page-link" href="#" aria-label="Next">
-                        <i className="fa-light fa-chevron-left"></i>
-                      </a>
-                    </li>
-                  </ul>
-                </nav>
+                ) : <ApiProductGrid products={products} />}
+
               </div>
             </div>
           </div>

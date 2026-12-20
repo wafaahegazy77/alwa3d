@@ -1,10 +1,17 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { ApiProductCard } from "@/components/ApiProductGrid";
+import { getProducts } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "الرئيسية | الوعد" };
 
 /** Ported from index.html — markup kept 1:1 for pixel parity. */
-export default function HomePage() {
+export default async function HomePage() {
+  const [bestSellerProducts, recentProducts] = await Promise.all([
+    getProducts({ featured: 1, sort: "best_selling", per_page: 8 }),
+    getProducts({ sort: "newest", per_page: 8 }),
+  ]);
+
   return (
     <SiteShell nav="home">
       <main>
@@ -14,7 +21,7 @@ export default function HomePage() {
             <div className="row align-items-center">
               <div className="col-lg-5">
                 <div className="txt_box">
-                  <h1 className="title text-white fw-600 fsz-90 wow text-focus-in">
+                  <h1 className="title text-white fw-600 fsz-90 gsap-reveal text-focus-in">
                     على{" "}
                     <span className="gradient_color">الوعد</span>
                     {" "}
@@ -22,14 +29,14 @@ export default function HomePage() {
                     {" "}نكهة ما تتغيّر
                   </h1>
                   {" "}
-                  <div className="p text-white col-lg-9 mt-2 fsz-18 wow fadeInUp">متجر الوعد يجمع لك الأعشاب والبهارات والحبوب والبذور في مكان واحد، بعبوات وأحجام تناسب البيت والاستخدام التجاري.</div>
+                  <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">متجر الوعد يجمع لك الأعشاب والبهارات والحبوب والبذور في مكان واحد، بعبوات وأحجام تناسب البيت والاستخدام التجاري.</div>
                   {" "}
                   <div className="butns d-flex gap-3 mt-4">
-                    <a href="#" className="butn secondary_butn wow fadeInUp">
+                    <a href="#" className="butn secondary_butn gsap-reveal fadeInUp">
                       <span>تسوّق الآن</span>
                     </a>
                     {" "}
-                    <a href="#" className="butn white_border_butn wow fadeInUp" data-wow-delay=".2s">
+                    <a href="#" className="butn white_border_butn gsap-reveal fadeInUp" data-gsap-delay=".2s">
                       <span>تصفّح التصنيفات</span>
                     </a>
                   </div>
@@ -90,17 +97,17 @@ export default function HomePage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">تسوّق حسب التصنيف</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">اختر القسم وتصفّح منتجاته مباشرة.</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">اختر القسم وتصفّح منتجاته مباشرة.</p>
               </div>
               {" "}
-              <div className="arrows wow text-focus-in">
+              <div className="arrows gsap-reveal text-focus-in">
                 <div className="swiper-button-next"></div>
                 {" "}
                 <div className="swiper-button-prev"></div>
               </div>
             </div>
             {" "}
-            <div className="swiper-container categ_swiper wow text-focus-in">
+            <div className="swiper-container categ_swiper gsap-reveal text-focus-in">
               <div className="swiper-wrapper">
                 <div className="swiper-slide">
                   <div className="categ_card">
@@ -241,353 +248,25 @@ export default function HomePage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">الأكثر مبيعًا</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">المنتجات الأكثر طلبًا من عملائنا</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">المنتجات الأكثر طلبًا من عملائنا</p>
               </div>
               {" "}
-              <div className="arrows wow text-focus-in">
+              <div className="arrows gsap-reveal text-focus-in">
                 <div className="swiper-button-next"></div>
                 {" "}
                 <div className="swiper-button-prev"></div>
               </div>
             </div>
             {" "}
-            <div className="swiper-container prods_swiper wow fadeInUp" data-wow-duration="1.8s">
+            <div className="swiper-container prods_swiper gsap-reveal fadeInUp" data-gsap-duration="1.8s">
               <div className="swiper-wrapper">
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
+                {bestSellerProducts === null ? (
+                  <div className="swiper-slide"><p className="text-center">تعذر تحميل المنتجات الآن.</p></div>
+                ) : bestSellerProducts.map((product) => (
+                  <div className="swiper-slide" key={product.id}>
+                    <ApiProductCard product={product} />
                   </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -653,10 +332,10 @@ export default function HomePage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">كل المنتجات</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">مرّر على أي منتج لمعاينته، واضغط عليه لعرضه في المعرض.</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">مرّر على أي منتج لمعاينته، واضغط عليه لعرضه في المعرض.</p>
               </div>
               {" "}
-              <nav className="filters wow text-focus-in" aria-label="تصفية المنتجات">
+              <nav className="filters gsap-reveal text-focus-in" aria-label="تصفية المنتجات">
                 <button className="pill is-active" data-filter="all">الكل</button>
                 {" "}
                 <button className="pill" data-filter="spices">البهارات</button>
@@ -924,7 +603,7 @@ export default function HomePage() {
           <div className="container">
             <div className="col-lg-5">
               <div className="txt_box">
-                <h1 className="title text-white fw-600 fsz-90 wow text-focus-in">
+                <h1 className="title text-white fw-600 fsz-90 gsap-reveal text-focus-in">
                   كل{" "}
                   <br />
                   {" "}عبوة{" "}
@@ -933,9 +612,9 @@ export default function HomePage() {
                   <br />
                 </h1>
                 {" "}
-                <div className="p text-white col-lg-9 mt-2 fsz-18 wow fadeInUp">من الأعشاب والبهارات إلى الحبوب والبذور، عبوات بأحجام تناسب بيتك ومطبخك.</div>
+                <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">من الأعشاب والبهارات إلى الحبوب والبذور، عبوات بأحجام تناسب بيتك ومطبخك.</div>
                 {" "}
-                <div className="butns d-flex gap-3 mt-4 wow fadeInUp">
+                <div className="butns d-flex gap-3 mt-4 gsap-reveal fadeInUp">
                   <a href="#" className="butn secondary_butn">
                     <span>تسوّق الآن</span>
                   </a>
@@ -956,353 +635,25 @@ export default function HomePage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">وصل حديثًا</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">أحدث ما أضفناه إلى المتجر</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">أحدث ما أضفناه إلى المتجر</p>
               </div>
               {" "}
-              <div className="arrows wow text-focus-in">
+              <div className="arrows gsap-reveal text-focus-in">
                 <div className="swiper-button-next"></div>
                 {" "}
                 <div className="swiper-button-prev"></div>
               </div>
             </div>
             {" "}
-            <div className="swiper-container recentProd_swiper wow fadeInUp" data-wow-duration="1.8s">
+            <div className="swiper-container recentProd_swiper gsap-reveal fadeInUp" data-gsap-duration="1.8s">
               <div className="swiper-wrapper">
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
+                {recentProducts === null ? (
+                  <div className="swiper-slide"><p className="text-center">تعذر تحميل المنتجات الآن.</p></div>
+                ) : recentProducts.map((product) => (
+                  <div className="swiper-slide" key={product.id}>
+                    <ApiProductCard product={product} />
                   </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-1.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">كمون مطحون</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-2.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">سميد خشن</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-3.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                      {" "}
-                      <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم 15%</span>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">بذور القرع</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                        {" "}
-                        <del>17.00 ر.س</del>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
-                {" "}
-                <div className="swiper-slide">
-                  <div className="prod_card">
-                    <div className="img_box">
-                      <img src="/images/prod-4.png" className="prodImg secImg" alt="" />
-                      {" "}
-                      <button className="fav_butn butn sm_butn white_butn">
-                        <i className="fa-light fa-heart"></i>
-                      </button>
-                    </div>
-                    {" "}
-                    <div className="card-body">
-                      <p className="categ color_secondary fsz-14">البهارات · بهارات مطحونة</p>
-                      {" "}
-                      <h4 className="title fsz-25 fw-600 mt-2 mb-2">قرنفل</h4>
-                      {" "}
-                      <p className="rating text-dark">
-                        <i className="fa-solid fa-star"></i>
-                        {" "}
-                        <b>4.8</b>
-                        {" "}
-                        <small>(64)</small>
-                      </p>
-                      {" "}
-                      <div className="prices d-flex align-items-end mt-3">
-                        <span className="fsz-14 color-gray2">يبدأ من</span>
-                        {" "}
-                        <h5 className="price fw-600 mx-2 mb-0">14.50 ر.س</h5>
-                      </div>
-                      {" "}
-                      <p className="sizes mt-3">250 جم · 500 جم · 1 كجم</p>
-                      {" "}
-                      <a href="#" className="butn primary_border_butn w-100 radius-10 mt-3">
-                        <img src="/images/icons/cart.svg" className="icon filter_primary icon-17 me-2" alt="" />
-                        {" "}
-                        <span>أضف الى السلة</span>
-                      </a>
-                    </div>
-                  </div>
-                </div>
+                ))}
               </div>
             </div>
           </div>
@@ -1317,9 +668,9 @@ export default function HomePage() {
                   <h2 className="reviews_title title-word-reveal">آراء عملائنا</h2>
                   {" "}
                   <div className="reviews_mark" aria-hidden="true">
-                    <i className="fa-solid fa-quote-right wow zoomIn"></i>
+                    <i className="fa-solid fa-quote-right gsap-reveal zoomIn"></i>
                     {" "}
-                    <div className="reviews_stars wow fadeInUp" aria-label="5 من 5 نجوم">
+                    <div className="reviews_stars gsap-reveal fadeInUp" aria-label="5 من 5 نجوم">
                       <i className="fa-solid fa-star"></i>
                       {" "}
                       <i className="fa-solid fa-star"></i>
@@ -1332,7 +683,7 @@ export default function HomePage() {
                     </div>
                   </div>
                   {" "}
-                  <div className="swiper reviews_slider wow fadeInUp" data-reviews-slider="" aria-live="polite">
+                  <div className="swiper reviews_slider gsap-reveal fadeInUp" data-reviews-slider="" aria-live="polite">
                     <div className="swiper-wrapper">
                       <div className="swiper-slide reviews_slide">
                         <blockquote>توصيل سريع وتغليف محكم، والأسعار منافسة جدًا مقارنة بالسوق.</blockquote>

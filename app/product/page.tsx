@@ -474,17 +474,17 @@ export default function ProductDetailsPage() {
               <div className="text-content">
                 <h2 className="title fw-700 color_primary fsz-45 title-word-reveal">منتجات مشابهة</h2>
                 {" "}
-                <p className="p fsz-16 wow fadeInUp">من نفس التصنيف</p>
+                <p className="p fsz-16 gsap-reveal fadeInUp">من نفس التصنيف</p>
               </div>
               {" "}
-              <div className="arrows wow text-focus-in">
+              <div className="arrows gsap-reveal text-focus-in">
                 <div className="swiper-button-next"></div>
                 {" "}
                 <div className="swiper-button-prev"></div>
               </div>
             </div>
             {" "}
-            <div className="swiper-container prods_swiper wow fadeInUp" data-wow-duration="1.8s">
+            <div className="swiper-container prods_swiper gsap-reveal fadeInUp" data-gsap-duration="1.8s">
               <div className="swiper-wrapper">
                 <div className="swiper-slide">
                   <div className="prod_card">
