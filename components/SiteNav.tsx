@@ -28,7 +28,7 @@ export default function SiteNav({ variant = "solid" }: { variant?: NavVariant })
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="#">التصنيفات</a>
+                <a className="nav-link" href="/#categories">التصنيفات</a>
               </li>
               {" "}
               <li className="nav-item">

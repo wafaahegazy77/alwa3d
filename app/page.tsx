@@ -32,11 +32,11 @@ export default async function HomePage() {
                   <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">متجر الوعد يجمع لك الأعشاب والبهارات والحبوب والبذور في مكان واحد، بعبوات وأحجام تناسب البيت والاستخدام التجاري.</div>
                   {" "}
                   <div className="butns d-flex gap-3 mt-4">
-                    <a href="#" className="butn secondary_butn gsap-reveal fadeInUp">
+                    <a href="/products" className="butn secondary_butn gsap-reveal fadeInUp">
                       <span>تسوّق الآن</span>
                     </a>
                     {" "}
-                    <a href="#" className="butn white_border_butn gsap-reveal fadeInUp" data-gsap-delay=".2s">
+                    <a href="#categories" className="butn white_border_butn gsap-reveal fadeInUp" data-gsap-delay=".2s">
                       <span>تصفّح التصنيفات</span>
                     </a>
                   </div>
@@ -91,7 +91,7 @@ export default async function HomePage() {
         </header>
         {" "}
         {" "}
-        <section className="categ_sec section">
+        <section className="categ_sec section" id="categories">
           <div className="container">
             <div className="sec_head d-flex align-items-center justify-content-between mb-5">
               <div className="text-content">
@@ -118,7 +118,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">البهارات</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -134,7 +134,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">الأعشاب</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -150,7 +150,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">الحبوب</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -166,7 +166,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">البذور</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -182,7 +182,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">البهارات</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -198,7 +198,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">الأعشاب</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -214,7 +214,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">الحبوب</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -230,7 +230,7 @@ export default async function HomePage() {
                       {" "}
                       <h5 className="title fw-600 text-white fsz-30 mb-3">البذور</h5>
                       {" "}
-                      <a href="#" className="butn white_border_butn mx-auto">
+                      <a href="/products" className="butn white_border_butn mx-auto">
                         <span>تصفّح المنتجات</span>
                       </a>
                     </div>
@@ -349,7 +349,7 @@ export default async function HomePage() {
             </div>
             {" "}
             <div className="list" data-list="">
-              <a className="row" href="#" data-group="spices" data-pv="1">
+              <a className="row" href={`/products?q=${encodeURIComponent("كمون مطحون")}`} data-group="spices" data-pv="1">
                 <span className="num">01</span>
                 {" "}
                 <span className="name">كمون مطحون</span>
@@ -368,7 +368,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="1">
+              <a className="row" href={`/products?q=${encodeURIComponent("كركم مطحون")}`} data-group="spices" data-pv="1">
                 <span className="num">02</span>
                 {" "}
                 <span className="name">كركم مطحون</span>
@@ -387,7 +387,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="2">
+              <a className="row" href={`/products?q=${encodeURIComponent("فلفل أسود مطحون")}`} data-group="spices" data-pv="2">
                 <span className="num">03</span>
                 {" "}
                 <span className="name">فلفل أسود مطحون</span>
@@ -406,7 +406,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="1">
+              <a className="row" href={`/products?q=${encodeURIComponent("بابريكا حمراء")}`} data-group="spices" data-pv="1">
                 <span className="num">04</span>
                 {" "}
                 <span className="name">بابريكا حمراء</span>
@@ -425,7 +425,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="3">
+              <a className="row" href={`/products?q=${encodeURIComponent("كزبرة ناعمة")}`} data-group="spices" data-pv="3">
                 <span className="num">05</span>
                 {" "}
                 <span className="name">كزبرة ناعمة</span>
@@ -444,7 +444,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="2">
+              <a className="row" href={`/products?q=${encodeURIComponent("هيل (حبهان) فاخر")}`} data-group="spices" data-pv="2">
                 <span className="num">06</span>
                 {" "}
                 <span className="name">هيل (حبهان) فاخر</span>
@@ -463,7 +463,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="3">
+              <a className="row" href={`/products?q=${encodeURIComponent("فلفل أسود حب")}`} data-group="spices" data-pv="3">
                 <span className="num">07</span>
                 {" "}
                 <span className="name">فلفل أسود حب</span>
@@ -482,7 +482,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="card">
+              <a className="row" href={`/products?q=${encodeURIComponent("قرفة عيدان")}`} data-group="spices" data-pv="card">
                 <span className="num">08</span>
                 {" "}
                 <span className="name">قرفة عيدان</span>
@@ -501,7 +501,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="spices" data-pv="1">
+              <a className="row" href={`/products?q=${encodeURIComponent("قرنفل حب")}`} data-group="spices" data-pv="1">
                 <span className="num">09</span>
                 {" "}
                 <span className="name">قرنفل حب</span>
@@ -520,7 +520,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="herbs" data-pv="2">
+              <a className="row" href={`/products?q=${encodeURIComponent("نعناع مجفف")}`} data-group="herbs" data-pv="2">
                 <span className="num">10</span>
                 {" "}
                 <span className="name">نعناع مجفف</span>
@@ -539,7 +539,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="grains" data-pv="1">
+              <a className="row" href={`/products?q=${encodeURIComponent("عدس أحمر")}`} data-group="grains" data-pv="1">
                 <span className="num">11</span>
                 {" "}
                 <span className="name">عدس أحمر</span>
@@ -558,7 +558,7 @@ export default async function HomePage() {
                 </span>
               </a>
               {" "}
-              <a className="row" href="#" data-group="seeds" data-pv="3">
+              <a className="row" href={`/products?q=${encodeURIComponent("سمسم أبيض")}`} data-group="seeds" data-pv="3">
                 <span className="num">12</span>
                 {" "}
                 <span className="name">سمسم أبيض</span>
@@ -615,7 +615,7 @@ export default async function HomePage() {
                 <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">من الأعشاب والبهارات إلى الحبوب والبذور، عبوات بأحجام تناسب بيتك ومطبخك.</div>
                 {" "}
                 <div className="butns d-flex gap-3 mt-4 gsap-reveal fadeInUp">
-                  <a href="#" className="butn secondary_butn">
+                  <a href="/products" className="butn secondary_butn">
                     <span>تسوّق الآن</span>
                   </a>
                 </div>

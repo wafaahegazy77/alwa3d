@@ -7,7 +7,7 @@ export default function SiteFooter() {
           {" "}
           <div className="col-lg-3 col-md-6">
             <div className="footer_info">
-              <a href="#" className="footer_logo">
+              <a href="/" className="footer_logo">
                 <img src="/images/logo.svg" alt="Al Waad" />
               </a>
               {" "}
@@ -42,15 +42,15 @@ export default function SiteFooter() {
               {" "}
               <ul>
                 <li>
-                  <a href="#">من نحن</a>
+                  <a href="/about">من نحن</a>
                 </li>
                 {" "}
                 <li>
-                  <a href="#">المنتجات</a>
+                  <a href="/products">المنتجات</a>
                 </li>
                 {" "}
                 <li>
-                  <a href="#">تواصل معنا</a>
+                  <a href="/contact">تواصل معنا</a>
                 </li>
               </ul>
             </div>
@@ -63,11 +63,11 @@ export default function SiteFooter() {
               {" "}
               <ul>
                 <li>
-                  <a href="#">سياسة الخصوصية</a>
+                  <a href="/policy">سياسة الخصوصية</a>
                 </li>
                 {" "}
                 <li>
-                  <a href="#">الشروط والأحكام</a>
+                  <a href="/terms">الشروط والأحكام</a>
                 </li>
               </ul>
             </div>
@@ -96,7 +96,7 @@ export default function SiteFooter() {
                 </li>
                 {" "}
                 <li>
-                  <a href="#">
+                  <a href="/contact">
                     <i className="fa-solid fa-location-dot"></i>
                     {" "}
                     <span>[عنوان الشركة]</span>
