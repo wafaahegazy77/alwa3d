@@ -182,12 +182,16 @@
 
 //start Navbar
 .navs-container {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    z-index: 1000;
+
     .navbar{
-        position: absolute;
+        position: relative;
         top: 10px;
-        right: 0;
-        left: 0;
-        z-index:50;
+        z-index: 1000;
         .logo {
             height: 80px;
             object-fit: contain;
@@ -808,6 +812,7 @@
 
 //start categ_sec
 .categ_sec {
+    scroll-margin-top: 110px;
 
     .categ_card {
         position: relative;
@@ -1317,9 +1322,22 @@
 
 //start banner_sec
 .banner_sec {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     min-height: 800px;
     display: flex;
     align-items: center;
+
+    > .container {
+        position: relative;
+        z-index: 2;
+    }
+
+    > .bg {
+        z-index: 0;
+        pointer-events: none;
+    }
 
 }
 

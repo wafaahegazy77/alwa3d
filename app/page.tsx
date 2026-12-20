@@ -7,6 +7,7 @@ import {
   getPage,
   getProducts,
   getSettings,
+  DEFAULT_PRODUCT_IMAGE_URL,
   productImageUrl,
   type ApiContentPage,
   type ApiPageItem,
@@ -29,6 +30,19 @@ const FEATURE_POSITIONS = [
   { left: "27.5%", top: "39.7%", rotation: "-3deg" },
   { left: "73.0%", top: "53.7%", rotation: "3deg" },
   { left: "27.8%", top: "67.4%", rotation: "-2deg" },
+] as const;
+
+const FEATURE_FALLBACK_ITEMS: ApiPageItem[] = [
+  { id: "quality", title: "جودة مختارة", description: "منتجات منتقاة بعناية من الأعشاب والبهارات والحبوب والبذور." },
+  { id: "packages", title: "عبوات تناسبك", description: "أحجام متعددة لكل منتج، من العبوة الصغيرة حتى الكميات الكبيرة." },
+  { id: "delivery", title: "توصيل لجميع المدن", description: "نوصل طلبك إلى باب بيتك في كل مدن المملكة بسرعة وأمان." },
+  { id: "payment", title: "دفع إلكتروني آمن", description: "ادفع بمدى أو فيزا أو ماستركارد أو Apple Pay." },
+];
+
+const HERO_FALLBACKS = [
+  { model: "/images/modals/hero-prod-1.glb", image: "/images/hero-prod-1.png" },
+  { model: "/images/modals/hero-prod-2.glb", image: "/images/hero-prod-2.png" },
+  { model: "/images/modals/hero-prod-3.glb", image: "/images/hero-prod-3.png" },
 ] as const;
 
 function plainText(value?: string | null): string {
@@ -99,9 +113,10 @@ export default async function HomePage() {
     getCustomerReviews(),
   ]);
 
-  const homeCategories = (categories ?? []).filter((category) => category.show_on_home === true);
+  const homeCategories = categories ?? [];
   const heroProducts = bestSellerProducts?.slice(0, 3) ?? [];
   const whyItems = whyPage?.items ?? [];
+  const featureItems = whyItems.length > 0 ? whyItems : FEATURE_FALLBACK_ITEMS;
   const productCategories = categories ?? [];
   const reviewItems = reviews ?? [];
   const reviewAverage = reviewItems.length
@@ -109,11 +124,12 @@ export default async function HomePage() {
     : null;
   const bannerImage = productImageUrl(bannerPage?.image);
   const bannerMedia = productImageUrl(bannerPage?.media_url) || bannerImage;
-  const bannerPoster = productImageUrl(bannerPage?.poster_url) || undefined;
+  const bannerPoster = productImageUrl(bannerPage?.poster_url) || bannerImage || undefined;
   const bannerIsVideo = !!bannerMedia && (
     /video/i.test(bannerPage?.media_type ?? "") || /\.(mp4|webm|mov)(?:[?#]|$)/i.test(bannerMedia)
   );
-  const featuresJar = productImageUrl(bestSellerProducts?.[0]?.image);
+  const bannerVideo = bannerIsVideo ? bannerMedia : "/images/banner.mp4";
+  const featuresJar = productImageUrl(bestSellerProducts?.[0]?.image) || DEFAULT_PRODUCT_IMAGE_URL;
 
   return (
     <SiteShell nav="home">
@@ -124,7 +140,7 @@ export default async function HomePage() {
               <div className="col-lg-5">
                 <div className="txt_box">
                   {!!pageTitle(heroPage) && (
-                    <h1 className="title text-white fw-600 fsz-90 gsap-reveal text-focus-in">
+                    <h1 className="title text-white fw-600 fsz-60 gsap-reveal text-focus-in">
                       {pageTitle(heroPage)}
                     </h1>
                   )}
@@ -153,6 +169,7 @@ export default async function HomePage() {
                 <div className="hero-can-inner">
                   {heroProducts.map((product, index) => {
                     const image = productImageUrl(product.image);
+                    const fallback = HERO_FALLBACKS[index % HERO_FALLBACKS.length];
                     return image ? (
                       <img
                         key={product.id}
@@ -162,12 +179,20 @@ export default async function HomePage() {
                         alt={product.title}
                       />
                     ) : (
-                      <div
+                      <model-viewer
                         key={product.id}
                         className={`can-mv${index === 0 ? " active" : ""}`}
                         data-i={index}
-                        role="img"
-                        aria-label={product.title}
+                        src={fallback.model}
+                        alt={product.title}
+                        environment-image="neutral"
+                        exposure="1.3"
+                        shadow-intensity="0"
+                        interaction-prompt="none"
+                        disable-zoom
+                        disable-pan
+                        camera-orbit="0deg 90deg 100%"
+                        field-of-view="30deg"
                       />
                     );
                   })}
@@ -177,9 +202,10 @@ export default async function HomePage() {
               <div className="hero-cards">
                 {heroProducts.map((product, index) => {
                   const image = productImageUrl(product.image);
+                  const fallback = HERO_FALLBACKS[index % HERO_FALLBACKS.length];
                   return (
                     <div className={`prod-card${index === 0 ? " active" : ""}`} data-i={index} key={product.id}>
-                      {image && <img src={image} alt="" />}
+                      <img src={image || fallback.image} alt="" />
                       <b>{product.title}</b>
                       {!!productPackageNames(product) && <small>{productPackageNames(product)}</small>}
                     </div>
@@ -213,7 +239,7 @@ export default async function HomePage() {
                 {categories === null ? (
                   <div className="swiper-slide"><p className="text-center">تعذر تحميل التصنيفات الآن.</p></div>
                 ) : homeCategories.length === 0 ? (
-                  <div className="swiper-slide"><p className="text-center">لا توجد تصنيفات مفعّلة للعرض في الرئيسية.</p></div>
+                  <div className="swiper-slide"><p className="text-center">لا توجد تصنيفات متاحة حاليًا.</p></div>
                 ) : homeCategories.map((category, index) => {
                   const image = productImageUrl(category.image) || `/images/categ-${(index % 4) + 1}.png`;
                   return (
@@ -266,7 +292,7 @@ export default async function HomePage() {
           <svg className="path-bg" viewBox="0 0 1312 2716" preserveAspectRatio="none" fill="none" aria-hidden="true">
             <path data-line="" stroke="#EBEDEC" strokeWidth="22" strokeLinecap="round" d="M106.349 15.0012C106.349 15.0012 1008.29 1287.85 1257.01 894.501C1332.33 775.371 1286.94 572.607 1236.93 434.001C1172.86 256.423 784.857 231.754 642.386 308.694C499.34 385.945 434.144 575.869 380.368 759.61C248.645 1209.68 417.38 1430.98 780.396 1577.8C1035.41 1680.94 1294.37 1630.52 1236.93 1839.42C1088.55 2378.99 -200.612 1893.04 46.3451 2372.09C141.314 2556.31 408.87 2701 408.87 2701"></path>
           </svg>
-          {whyItems.map((item, index) => {
+          {featureItems.map((item, index) => {
             const position = FEATURE_POSITIONS[index] ?? {
               left: index % 2 === 0 ? "72%" : "28%",
               top: `${Math.min(16 + index * 14, 88)}%`,
@@ -287,9 +313,7 @@ export default async function HomePage() {
               </div>
             );
           })}
-          {whyPage === null && <p className="features_status" role="status">تعذر تحميل مميزات المتجر الآن.</p>}
-          {!!whyPage && whyItems.length === 0 && <p className="features_status" role="status">لا توجد مميزات مضافة للعرض حاليًا.</p>}
-          {featuresJar && <img className="jar" data-jar="" src={featuresJar} alt="" />}
+          <img className="jar" data-jar="" src={featuresJar} alt="" />
           <div className="final-anchor" data-final=""></div>
           <img src="/images/features_foot.png" className="foot_img" alt="" />
         </section>
@@ -316,14 +340,14 @@ export default async function HomePage() {
               ) : allProducts.map((product, index) => {
                 const price = productPrice(product);
                 const group = product.main_category?.id;
-                const image = productImageUrl(product.image);
+                const image = productImageUrl(product.image) || DEFAULT_PRODUCT_IMAGE_URL;
                 const category = product.sub_category?.title || product.main_category?.title;
                 return (
                   <a
                     className="row"
                     href={`/products/${product.id}`}
                     data-group={group != null ? String(group) : "uncategorized"}
-                    data-pv={image ? String(product.id) : undefined}
+                    data-pv={String(product.id)}
                     key={product.id}
                   >
                     <span className="num">{String(index + 1).padStart(2, "0")}</span>
@@ -337,9 +361,9 @@ export default async function HomePage() {
                 );
               })}
               <div className="pv-stage" data-stage="" aria-hidden="true">
-                {(allProducts ?? []).filter((product) => productImageUrl(product.image)).map((product) => {
-                  const image = productImageUrl(product.image);
-                  return image && (
+                {(allProducts ?? []).map((product) => {
+                  const image = productImageUrl(product.image) || DEFAULT_PRODUCT_IMAGE_URL;
+                  return (
                     <div className="pv" data-pv={String(product.id)} data-tilt="0" key={product.id}>
                       <img src={image} alt="" />
                     </div>
@@ -366,13 +390,7 @@ export default async function HomePage() {
               </div>
             </div>
           </div>
-          {bannerMedia && bannerIsVideo ? (
-            <video className="bg" autoPlay muted loop playsInline preload="auto" poster={bannerPoster}>
-              <source src={bannerMedia} type="video/mp4" />
-            </video>
-          ) : bannerMedia ? (
-            <img className="bg" src={bannerMedia} alt={pageTitle(bannerPage)} />
-          ) : null}
+          <video className="bg" autoPlay muted loop playsInline preload="auto" poster={bannerPoster} src={bannerVideo} />
         </section>
 
         <section className="productsCards_sec recent_products_sec section bg_light">

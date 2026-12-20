@@ -1,6 +1,8 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 
+export const DEFAULT_PRODUCT_IMAGE_URL = "/images/jar-1.png";
+
 export type ApiImage = {
   original?: string | null;
   thumb?: { webp?: string | null; src?: string | null } | null;

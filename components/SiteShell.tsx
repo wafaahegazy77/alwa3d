@@ -21,9 +21,9 @@ export default function SiteShell({
 }) {
   return (
     <>
+      <SiteNav variant={nav} />
       <div id="smooth-wrapper">
         <div id="smooth-content">
-          <SiteNav variant={nav} />
           {children}
           {footer && <SiteFooter />}
         </div>

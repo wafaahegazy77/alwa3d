@@ -1,4 +1,4 @@
-import { productImageUrl, type ApiProduct } from "@/lib/api/server";
+import { DEFAULT_PRODUCT_IMAGE_URL, productImageUrl, type ApiProduct } from "@/lib/api/server";
 
 function formatPrice(value: number): string {
   return new Intl.NumberFormat("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
@@ -7,7 +7,7 @@ function formatPrice(value: number): string {
 export function ApiProductCard({ product }: { product: ApiProduct }) {
   const price = product.starting_price ?? product.packages?.[0]?.price;
   const oldPrice = product.starting_old_price ?? product.packages?.[0]?.price_before_discount;
-  const image = productImageUrl(product.image);
+  const image = productImageUrl(product.image) || DEFAULT_PRODUCT_IMAGE_URL;
   const packageNames = product.packages?.map((item) => item.title).join(" · ");
   const category = [product.main_category?.title, product.sub_category?.title].filter(Boolean).join(" · ");
 
@@ -15,7 +15,7 @@ export function ApiProductCard({ product }: { product: ApiProduct }) {
     <div className="prod_card" data-product-id={product.id}>
       <div className="img_box">
         <a href={`/products/${product.id}`} aria-label={`عرض ${product.title}`}>
-          {image ? <img src={image} className="prodImg secImg" alt={product.title} /> : <div className="prodImg secImg" aria-hidden="true" />}
+          <img src={image} className="prodImg secImg" alt={product.title} />
         </a>
         <a href={`/products/${product.id}`} className="fav_butn butn sm_butn white_butn" aria-label={`عرض ${product.title}`}>
           <i className="fa-light fa-heart"></i>
