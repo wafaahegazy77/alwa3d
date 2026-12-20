@@ -1,4 +1,5 @@
 import { cookies } from "next/headers";
+import { getCart, getPages, getSettings, productImageUrl } from "@/lib/api/server";
 
 const NAV_CLASS = {
   home: 'navbar navbar-expand-lg navbar-light',
@@ -10,15 +11,19 @@ export type NavVariant = keyof typeof NAV_CLASS;
 /** Header navigation, ported 1:1 from the supplied HTML (.navs-container). */
 export default async function SiteNav({ variant = "solid" }: { variant?: NavVariant }) {
   const navClass = NAV_CLASS[variant];
-  const sessionCookie = (await cookies()).get("alwaad_access_token");
+  const [cookieStore, settings, pages] = await Promise.all([cookies(), getSettings(), getPages()]);
+  const sessionCookie = cookieStore.get("alwaad_access_token");
+  const cart = sessionCookie?.value ? await getCart(sessionCookie.value) : null;
   const accountHref = sessionCookie?.value ? "/profile" : "/auth";
+  const logo = productImageUrl(settings?.website_logo) || "/images/logo.svg";
+  const aboutLabel = pages?.find((page) => page.key === "about")?.name || "من نحن";
   return (
     <div className="navs-container">
       {" "}
       <nav className={navClass}>
         <div className="container">
           <a className="navbar-brand" href="/">
-            <img src="/images/logo.svg" className="logo" alt="" />
+            <img src={logo} className="logo" alt={settings?.website_name || "الوعد"} />
           </a>
           {" "}
           <button className="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
@@ -40,7 +45,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="/about">من نحن</a>
+                <a className="nav-link" href="/about">{aboutLabel}</a>
               </li>
               {" "}
               <li className="nav-item">
@@ -57,7 +62,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
               <a href="/cart" className="butn white_border_butn cart_butn th-50 radius-50">
                 <img src="/images/icons/cart.svg" className="icon filter_white icon-24" alt="" />
                 {" "}
-                <span className="num">2</span>
+                {cart?.totals?.items_count ? <span className="num">{cart.totals.items_count}</span> : null}
               </a>
             </div>
           </div>

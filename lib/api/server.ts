@@ -1,4 +1,5 @@
 import "server-only";
+import { randomUUID } from "node:crypto";
 
 export type ApiImage = {
   original?: string | null;
@@ -41,10 +42,84 @@ export type ApiCategory = {
   id: number;
   parent_id: number | null;
   title: string;
-  image?: ApiImage | null;
+  image?: ApiImage | string | null;
   show_on_home?: boolean;
   products_count?: number;
   children?: ApiCategory[];
+};
+
+export type ApiPageItem = {
+  id?: number | string;
+  title?: string | null;
+  name?: string | null;
+  label?: string | null;
+  description?: string | null;
+  body?: string | null;
+  text?: string | null;
+  content?: string | null;
+  icon?: string | null;
+  image?: ApiImage | string | null;
+  value?: string | number | null;
+};
+
+export type ApiContentPage = {
+  key: string;
+  title?: string | null;
+  name?: string | null;
+  description?: string | null;
+  content?: string | null;
+  image?: ApiImage | string | null;
+  media_type?: string | null;
+  media_url?: string | null;
+  poster_url?: string | null;
+  items?: ApiPageItem[] | null;
+};
+
+export type ApiPageSummary = {
+  key: string;
+  name: string;
+  kind?: string | null;
+  updated_at?: string | null;
+};
+
+export type ApiSettings = {
+  website_name?: string | null;
+  meta_description?: string | null;
+  keywords?: string | null;
+  website_logo?: ApiImage | string | null;
+  favicon?: string | null;
+  contact?: {
+    site_address?: string | null;
+    email?: string | null;
+    phone?: string | null;
+    whatsapp?: string | null;
+  } | null;
+  social?: {
+    facebook?: string | null;
+    x?: string | null;
+    instagram?: string | null;
+    tiktok?: string | null;
+    snapchat?: string | null;
+    youtube?: string | null;
+  } | null;
+};
+
+export type ApiCustomerReview = {
+  id: number;
+  name: string;
+  body: string;
+  rating: number;
+  sort?: number;
+  avatar?: ApiImage | string | null;
+  initial?: string | null;
+};
+
+export type ApiCart = {
+  items?: Array<{ id: number; qty: number }>;
+  totals?: {
+    items_count?: number;
+    units_count?: number;
+  };
 };
 
 type ApiEnvelope<T> = {
@@ -75,7 +150,9 @@ function apiBaseUrl(): string {
   return (process.env.ALWAAD_API_BASE_URL || "https://alwaad.gamal.inspire-sa.com").replace(/\/+$/, "");
 }
 
-async function getApiData<T>(path: string, query?: ProductQuery): Promise<T | null> {
+type ApiQuery = Record<string, string | number | boolean | undefined>;
+
+async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: string): Promise<T | null> {
   const secret = process.env.ALWAAD_API_SECRET;
   if (!secret) return null;
 
@@ -88,13 +165,19 @@ async function getApiData<T>(path: string, query?: ProductQuery): Promise<T | nu
   const url = `${apiBaseUrl()}/api/v1/${path}${queryString ? `?${queryString}` : ""}`;
 
   try {
+    const headers: Record<string, string> = {
+      Accept: "application/json",
+      lang: process.env.ALWAAD_API_LANG || "ar",
+      secret,
+    };
+    if (path === "settings" || path === "pages" || path.startsWith("pages/")) {
+      headers["Idempotency-Key"] = randomUUID();
+    }
+    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+
     const response = await fetch(url, {
       method: "GET",
-      headers: {
-        Accept: "application/json",
-        lang: process.env.ALWAAD_API_LANG || "ar",
-        secret,
-      },
+      headers,
       cache: "no-store",
     });
     if (!response.ok) return null;
@@ -118,8 +201,30 @@ export async function getCategories(): Promise<ApiCategory[] | null> {
   return getApiData<ApiCategory[]>("categories");
 }
 
-export function productImageUrl(image?: ApiImage | null): string | null {
-  const candidate = image?.card?.webp || image?.card?.src || image?.thumb?.webp || image?.thumb?.src || image?.original;
+export async function getPage(key: string): Promise<ApiContentPage | null> {
+  return getApiData<ApiContentPage>(`pages/${encodeURIComponent(key)}`);
+}
+
+export async function getPages(): Promise<ApiPageSummary[] | null> {
+  return getApiData<ApiPageSummary[]>("pages");
+}
+
+export async function getSettings(): Promise<ApiSettings | null> {
+  return getApiData<ApiSettings>("settings");
+}
+
+export async function getCustomerReviews(): Promise<ApiCustomerReview[] | null> {
+  return getApiData<ApiCustomerReview[]>("reviews");
+}
+
+export async function getCart(accessToken: string): Promise<ApiCart | null> {
+  return getApiData<ApiCart>("cart", undefined, accessToken);
+}
+
+export function productImageUrl(image?: ApiImage | string | null): string | null {
+  const candidate = typeof image === "string"
+    ? image
+    : image?.card?.webp || image?.card?.src || image?.thumb?.webp || image?.thumb?.src || image?.original;
   if (!candidate) return null;
 
   try {
