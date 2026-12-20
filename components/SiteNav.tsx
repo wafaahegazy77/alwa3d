@@ -1,5 +1,6 @@
 import { cookies } from "next/headers";
 import { getCart, getPages, getSettings, productImageUrl } from "@/lib/api/server";
+import NavScrollBehavior from "./NavScrollBehavior";
 
 const NAV_CLASS = {
   home: 'navbar navbar-expand-lg navbar-light',
@@ -19,6 +20,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
   const aboutLabel = pages?.find((page) => page.key === "about")?.name || "من نحن";
   return (
     <div className="navs-container">
+      <NavScrollBehavior />
       {" "}
       <nav className={navClass}>
         <div className="container">
@@ -37,7 +39,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="/#categories">التصنيفات</a>
+                <a className="nav-link" href={variant === "home" ? "#categories" : "/#categories"}>التصنيفات</a>
               </li>
               {" "}
               <li className="nav-item">

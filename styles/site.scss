@@ -192,6 +192,15 @@
         position: relative;
         top: 10px;
         z-index: 1000;
+        transition: top .25s ease, background-color .25s ease, box-shadow .25s ease, backdrop-filter .25s ease;
+
+        &.navbar-scrolled {
+            top: 0;
+            background-color: rgba(31, 51, 40, .96);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .12);
+            backdrop-filter: blur(12px);
+        }
+
         .logo {
             height: 80px;
             object-fit: contain;
