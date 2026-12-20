@@ -1,3 +1,5 @@
+import { cookies } from "next/headers";
+
 const NAV_CLASS = {
   home: 'navbar navbar-expand-lg navbar-light',
   solid: 'navbar navbar-expand-lg navbar-light bg_primary position-relative top-0',
@@ -6,8 +8,10 @@ const NAV_CLASS = {
 export type NavVariant = keyof typeof NAV_CLASS;
 
 /** Header navigation, ported 1:1 from the supplied HTML (.navs-container). */
-export default function SiteNav({ variant = "solid" }: { variant?: NavVariant }) {
+export default async function SiteNav({ variant = "solid" }: { variant?: NavVariant }) {
   const navClass = NAV_CLASS[variant];
+  const sessionCookie = (await cookies()).get("alwaad_access_token");
+  const accountHref = sessionCookie?.value ? "/profile" : "/auth";
   return (
     <div className="navs-container">
       {" "}
@@ -46,7 +50,7 @@ export default function SiteNav({ variant = "solid" }: { variant?: NavVariant })
             {" "}
             <div className="nav_end d-flex align-items-center gap-3">
               {" "}
-              <a href="/profile" className="butn sm_butn white_butn_op5 user_butn">
+              <a href={accountHref} className="butn sm_butn white_butn_op5 user_butn" aria-label={sessionCookie?.value ? "حسابي" : "تسجيل الدخول"}>
                 <img src="/images/icons/user.svg" className="icon filter_white icon-24" alt="" />
               </a>
               {" "}
