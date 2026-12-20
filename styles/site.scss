@@ -856,8 +856,12 @@
         border-radius: 15px;
         border: 1px solid #E3DBCB;
         background-color: #fff;
+        display: flex;
+        flex-direction: column;
+        height: 100%;
         .img_box {
             height: 280px;
+            flex: 0 0 280px;
             border-radius: 15px 15px 0 0 ;
             overflow: hidden;
             position: relative;
@@ -881,11 +885,17 @@
             }
         }
         .card-body {
+            display: flex;
+            flex: 1;
+            flex-direction: column;
             .rating {
                 i {
                     margin-inline-end: 3px;
                     color: #E4A93A;
                 }
+            }
+            > .butn {
+                margin-top: auto !important;
             }
             .butn:hover .icon {
                 filter: var(--filterWhite);
@@ -899,6 +909,21 @@
         }
 
 
+    }
+
+    .prods_swiper {
+        .swiper-wrapper {
+            align-items: stretch;
+        }
+
+        .swiper-slide {
+            display: flex;
+            height: auto;
+
+            > .prod_card {
+                width: 100%;
+            }
+        }
     }
 
     .arrows {
