@@ -1,10 +1,36 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
+import { getMyProfile } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "حسابي | الوعد" };
 
 /** Ported from profile.html — markup kept 1:1 for pixel parity. */
-export default function ProfilePage() {
+export default async function ProfilePage() {
+  const accessToken = (await cookies()).get("alwaad_access_token")?.value;
+  if (!accessToken) redirect("/auth?next=/profile");
+
+  const profile = await getMyProfile(accessToken);
+  if (!profile) {
+    return (
+      <SiteShell nav="solid" outside={<Outside />}>
+        <main>
+          <section className="profile_sec auth_sec section bg_light">
+            <div className="container text-center">
+              <h1 className="color_primary">تعذر تحميل بيانات حسابك</h1>
+              <p>تأكد من اتصالك وحاول تحديث الصفحة.</p>
+            </div>
+          </section>
+        </main>
+      </SiteShell>
+    );
+  }
+
+  const phoneLocal = profile.phone_local || profile.phone.replace(/^966/, "");
+  const counters = profile.counters ?? {};
+  const firstInitial = profile.name.trim().charAt(0) || "م";
+
   return (
     <SiteShell nav="solid" outside={<Outside />}>
       <main>
@@ -27,12 +53,12 @@ export default function ProfilePage() {
                 {" "}
                 <aside className="profile_sidebar">
                   <div className="profile_user">
-                    <div className="profile_avatar" id="profileAvatar">م</div>
+                    <div className="profile_avatar" id="profileAvatar">{firstInitial}</div>
                     {" "}
                     <div className="profile_user_info">
-                      <h2 id="sidebarUserName">محمد العتيبي</h2>
+                      <h2 id="sidebarUserName">{profile.name}</h2>
                       {" "}
-                      <p id="sidebarUserEmail">m.alotaibi@gmail.com</p>
+                      <p id="sidebarUserEmail">{profile.email}</p>
                     </div>
                   </div>
                   {" "}
@@ -60,7 +86,7 @@ export default function ProfilePage() {
                       {" "}
                       <span>المفضلة</span>
                       {" "}
-                      <span className="profile_badge">3</span>
+                      <span className="profile_badge">{counters.wishlist ?? 0}</span>
                     </a>
                     {" "}
                     <a className="profile_menu_link" href="/profile/notifications">
@@ -68,7 +94,7 @@ export default function ProfilePage() {
                       {" "}
                       <span>الإشعارات</span>
                       {" "}
-                      <span className="profile_badge profile_badge_gold">3</span>
+                      <span className="profile_badge profile_badge_gold">{counters.unread_notifications ?? 0}</span>
                     </a>
                   </nav>
                   {" "}
@@ -86,7 +112,7 @@ export default function ProfilePage() {
                   {" "}
                   <div className="profile_welcome">
                     <div>
-                      <h1>أهلًا محمد</h1>
+                      <h1>أهلًا {profile.name}</h1>
                       {" "}
                       <p>من هنا يمكنك متابعة طلباتك وتعديل بياناتك وعناوينك.</p>
                     </div>
@@ -102,7 +128,7 @@ export default function ProfilePage() {
                       </span>
                       {" "}
                       <span className="profile_stat_info">
-                        <strong>3</strong>
+                        <strong>{counters.current_orders ?? 0}</strong>
                         {" "}
                         <span>طلبات حالية</span>
                       </span>
@@ -114,7 +140,7 @@ export default function ProfilePage() {
                       </span>
                       {" "}
                       <span className="profile_stat_info">
-                        <strong>3</strong>
+                        <strong>{counters.completed_orders ?? 0}</strong>
                         {" "}
                         <span>طلبات مكتملة</span>
                       </span>
@@ -126,7 +152,7 @@ export default function ProfilePage() {
                       </span>
                       {" "}
                       <span className="profile_stat_info">
-                        <strong>3</strong>
+                        <strong>{counters.wishlist ?? 0}</strong>
                         {" "}
                         <span>في المفضلة</span>
                       </span>
@@ -148,7 +174,7 @@ export default function ProfilePage() {
                             <label htmlFor="profileFullName">الاسم الكامل</label>
                             {" "}
                             <div className="auth_input_wrap">
-                              <input type="text" id="profileFullName" name="name" defaultValue="محمد العتيبي" autoComplete="name" required />
+                              <input type="text" id="profileFullName" name="name" defaultValue={profile.name} autoComplete="name" required />
                             </div>
                           </div>
                         </div>
@@ -158,7 +184,7 @@ export default function ProfilePage() {
                             <label htmlFor="profilePhone">رقم الجوال</label>
                             {" "}
                             <div className="profile_phone_wrap">
-                              <input type="tel" id="profilePhone" name="phone" defaultValue="551234001" autoComplete="tel" required />
+                              <input type="tel" id="profilePhone" name="phone" defaultValue={phoneLocal} autoComplete="tel" required />
                               {" "}
                               <span className="profile_phone_code" dir="ltr">+966</span>
                             </div>
@@ -169,15 +195,11 @@ export default function ProfilePage() {
                           <div className="auth_field">
                             <label htmlFor="profileEmail">
                               البريد الإلكتروني{" "}
-                              <span className="profile_verified">
-                                <i className="fa-light fa-check"></i>
-                                {" "}موثق
-                              </span>
                             </label>
                             {" "}
                             <div className="profile_email_row">
                               <div className="auth_input_wrap">
-                                <input type="email" id="profileEmail" name="email" defaultValue="m.alotaibi@gmail.com" autoComplete="email" readOnly disabled aria-readonly="true" />
+                                <input type="email" id="profileEmail" name="email" defaultValue={profile.email} autoComplete="email" readOnly disabled aria-readonly="true" />
                               </div>
                               {" "}
                               <button className="profile_outline_btn" type="button" id="changeEmailBtn">تغيير البريد</button>

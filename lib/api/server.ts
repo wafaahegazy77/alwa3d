@@ -125,6 +125,20 @@ export type ApiCart = {
   };
 };
 
+export type ApiUserProfile = {
+  id: number;
+  name: string;
+  phone: string;
+  phone_local?: string | null;
+  email: string;
+  counters?: {
+    current_orders?: number;
+    completed_orders?: number;
+    wishlist?: number;
+    unread_notifications?: number;
+  } | null;
+};
+
 type ApiEnvelope<T> = {
   success: boolean;
   message?: string | null;
@@ -200,22 +214,25 @@ async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: strin
   }
 }
 
-export async function postApiData<T>(path: string, body: unknown): Promise<ApiMutationResult<T>> {
+async function mutateApiData<T>(method: "POST" | "PATCH", path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
   const secret = process.env.ALWAAD_API_SECRET;
   if (!secret) {
     return { success: false, status: 500, message: "إعدادات الاتصال بالخادم غير مكتملة." };
   }
 
   try {
-    const response = await fetch(`${apiBaseUrl()}/api/v1/${path}`, {
-      method: "POST",
-      headers: {
+    const headers: Record<string, string> = {
         Accept: "application/json",
         "Content-Type": "application/json",
         lang: process.env.ALWAAD_API_LANG || "ar",
         secret,
         "Idempotency-Key": randomUUID(),
-      },
+    };
+    if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
+
+    const response = await fetch(`${apiBaseUrl()}/api/v1/${path}`, {
+      method,
+      headers,
       body: JSON.stringify(body),
       cache: "no-store",
     });
@@ -231,6 +248,14 @@ export async function postApiData<T>(path: string, body: unknown): Promise<ApiMu
   } catch {
     return { success: false, status: 502, message: "تعذر الاتصال بالخادم. حاول مرة أخرى." };
   }
+}
+
+export async function postApiData<T>(path: string, body: unknown): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("POST", path, body);
+}
+
+export async function patchApiData<T>(path: string, body: unknown, accessToken: string): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("PATCH", path, body, accessToken);
 }
 
 export async function getProducts(query?: ProductQuery): Promise<ApiProduct[] | null> {
@@ -263,6 +288,10 @@ export async function getCustomerReviews(): Promise<ApiCustomerReview[] | null> 
 
 export async function getCart(accessToken: string): Promise<ApiCart | null> {
   return getApiData<ApiCart>("cart", undefined, accessToken);
+}
+
+export async function getMyProfile(accessToken: string): Promise<ApiUserProfile | null> {
+  return getApiData<ApiUserProfile>("users/me", undefined, accessToken);
 }
 
 export function productImageUrl(image?: ApiImage | string | null): string | null {
