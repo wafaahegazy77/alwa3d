@@ -34,6 +34,7 @@ export default function NavScrollBehavior() {
       const scrollTop = position ?? smoother?.scrollTop?.() ?? window.scrollY;
       navbar.classList.toggle("navbar-scrolled", scrollTop > 20);
     };
+    const handleScroll = () => updateNavbar();
 
     const attachScrollTrigger = () => {
       const ScrollTrigger = (window as WindowWithScrollSmoother).ScrollTrigger;
@@ -75,13 +76,13 @@ export default function NavScrollBehavior() {
 
     updateNavbar();
     attachScrollTrigger();
-    window.addEventListener("scroll", updateNavbar, { passive: true });
+    window.addEventListener("scroll", handleScroll, { passive: true });
     window.addEventListener("site:behaviors-ready", attachScrollTrigger);
     document.addEventListener("click", handleCategoriesClick);
 
     return () => {
       scrollTrigger?.kill();
-      window.removeEventListener("scroll", updateNavbar);
+      window.removeEventListener("scroll", handleScroll);
       window.removeEventListener("site:behaviors-ready", attachScrollTrigger);
       document.removeEventListener("click", handleCategoriesClick);
     };

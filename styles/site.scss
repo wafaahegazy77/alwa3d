@@ -889,7 +889,7 @@
         background-color: #fff;
         display: flex;
         flex-direction: column;
-        height: 100%;
+        height: calc(100% - 25px);
         .img_box {
             height: 280px;
             flex: 0 0 280px;
