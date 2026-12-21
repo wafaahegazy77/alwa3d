@@ -379,7 +379,7 @@ export default async function HomePage() {
             <div className="col-lg-5">
               <div className="txt_box">
                 {!!pageTitle(bannerPage) && (
-                  <h2 className="title text-white fw-600 fsz-90 gsap-reveal text-focus-in">{pageTitle(bannerPage)}</h2>
+                  <h2 className="title text-white fw-600 fsz-65 gsap-reveal text-focus-in">{pageTitle(bannerPage)}</h2>
                 )}
                 {!!pageDescription(bannerPage) && (
                   <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">{pageDescription(bannerPage)}</div>

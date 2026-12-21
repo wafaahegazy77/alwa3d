@@ -54,7 +54,7 @@ export default function ForgetPassPage() {
                   {" "}
                   <div className="forgot_content">
                     {" "}
-                    <form className="forgot_form active" id="forgotEmailForm" data-forgot-panel="1">
+                    <form className="forgot_form active" id="forgotEmailForm" data-forgot-panel="1" method="post" action="/api/auth/forgot-password">
                       <div className="auth_field">
                         <label htmlFor="forgotEmail">البريد الإلكتروني المسجل</label>
                         {" "}
@@ -85,7 +85,7 @@ export default function ForgetPassPage() {
                     </form>
                     {" "}
                     {" "}
-                    <form className="forgot_form" id="forgotOtpForm" data-forgot-panel="2" hidden>
+                    <form className="forgot_form" id="forgotOtpForm" data-forgot-panel="2" method="post" action="/api/auth/forgot-password" hidden>
                       <p className="forgot_message">
                         أرسلنا رمزًا مكوّنًا من 4 أرقام إلى{" "}
                         <strong id="forgotEmailPreview"></strong>
@@ -123,7 +123,7 @@ export default function ForgetPassPage() {
                     </form>
                     {" "}
                     {" "}
-                    <form className="forgot_form" id="forgotPasswordForm" data-forgot-panel="3" hidden>
+                    <form className="forgot_form" id="forgotPasswordForm" data-forgot-panel="3" method="post" action="/api/auth/forgot-password" hidden>
                       <div className="auth_field">
                         <label htmlFor="forgotNewPassword">كلمة المرور الجديدة</label>
                         {" "}
@@ -169,7 +169,7 @@ export default function ForgetPassPage() {
                       {" "}
                       <p>يمكنك الآن تسجيل الدخول باستخدام كلمة المرور الجديدة.</p>
                       {" "}
-                      <a href="/" className="auth_submit">
+                      <a href="/auth" className="auth_submit">
                         <span>العودة لتسجيل الدخول</span>
                         {" "}
                         <i className="fa-light fa-arrow-left"></i>
