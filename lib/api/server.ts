@@ -250,8 +250,8 @@ async function mutateApiData<T>(method: "POST" | "PATCH", path: string, body: un
   }
 }
 
-export async function postApiData<T>(path: string, body: unknown): Promise<ApiMutationResult<T>> {
-  return mutateApiData<T>("POST", path, body);
+export async function postApiData<T>(path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("POST", path, body, accessToken);
 }
 
 export async function patchApiData<T>(path: string, body: unknown, accessToken: string): Promise<ApiMutationResult<T>> {

@@ -223,11 +223,7 @@ export default async function ProfilePage() {
                     <div className="profile_panel_head">
                       <h2>تغيير كلمة المرور</h2>
                       {" "}
-                      <p>
-                        للتجربة: كلمة المرور الحالية{" "}
-                        <strong>0000</strong>
-                        {" "}تعرض خطأ.
-                      </p>
+                      <p>أدخل كلمة المرور الحالية ثم اختر كلمة مرور جديدة.</p>
                     </div>
                     {" "}
                     <form className="profile_form" id="profilePasswordForm">
