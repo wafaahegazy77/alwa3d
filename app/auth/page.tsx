@@ -36,7 +36,7 @@ export default function AuthPage() {
                   {" "}
                   <div className="auth_forms">
                     {" "}
-                    <form className="auth_form active" id="loginPanel" data-auth-panel="login">
+                    <form className="auth_form active" id="loginPanel" data-auth-panel="login" method="post" action="/api/auth/login">
                       <div className="auth_field">
                         <label htmlFor="loginEmail">البريد الإلكتروني</label>
                         {" "}
@@ -73,6 +73,7 @@ export default function AuthPage() {
                         <a href="/" className="auth_forgot">نسيت كلمة المرور؟</a>
                       </div>
                       {" "}
+                      <p className="auth_otp_error" id="authLoginError" role="alert" hidden></p>
                       <button className="auth_submit" type="submit">
                         <span>دخول</span>
                         {" "}
@@ -169,6 +170,7 @@ export default function AuthPage() {
                         </label>
                       </div>
                       {" "}
+                      <p className="auth_otp_error" id="authRegisterError" role="alert" hidden></p>
                       <button className="auth_submit" type="submit">
                         <span>متابعة</span>
                         {" "}

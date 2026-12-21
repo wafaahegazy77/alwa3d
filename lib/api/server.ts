@@ -132,6 +132,14 @@ type ApiEnvelope<T> = {
   meta?: unknown;
 };
 
+export type ApiMutationResult<T> = {
+  success: boolean;
+  status: number;
+  message?: string | null;
+  data?: T;
+  errors?: unknown;
+};
+
 export type ProductQuery = Partial<{
   main_category_id: string | number;
   sub_category_id: string | number;
@@ -189,6 +197,39 @@ async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: strin
     return result.success ? result.data : null;
   } catch {
     return null;
+  }
+}
+
+export async function postApiData<T>(path: string, body: unknown): Promise<ApiMutationResult<T>> {
+  const secret = process.env.ALWAAD_API_SECRET;
+  if (!secret) {
+    return { success: false, status: 500, message: "إعدادات الاتصال بالخادم غير مكتملة." };
+  }
+
+  try {
+    const response = await fetch(`${apiBaseUrl()}/api/v1/${path}`, {
+      method: "POST",
+      headers: {
+        Accept: "application/json",
+        "Content-Type": "application/json",
+        lang: process.env.ALWAAD_API_LANG || "ar",
+        secret,
+        "Idempotency-Key": randomUUID(),
+      },
+      body: JSON.stringify(body),
+      cache: "no-store",
+    });
+    const result = await response.json().catch(() => null) as (Partial<ApiEnvelope<T>> & { errors?: unknown }) | null;
+
+    return {
+      success: response.ok && result?.success === true,
+      status: response.status,
+      message: result?.message || null,
+      data: result?.data,
+      errors: result?.errors,
+    };
+  } catch {
+    return { success: false, status: 502, message: "تعذر الاتصال بالخادم. حاول مرة أخرى." };
   }
 }
 

@@ -4364,6 +4364,7 @@
 **********************************************/
 
 .auth_sec {
+    padding-top: 125px;
 
     .auth_intro_label {
         display: flex;
@@ -13119,6 +13120,10 @@ body.email-modal-open {
     }
     .navs-container .navbar .navbar-nav {
         border-radius: 25px;
+    }
+
+    .auth_sec {
+        padding-top: 105px;
     }
 
     .header {
