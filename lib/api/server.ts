@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 
 export const DEFAULT_PRODUCT_IMAGE_URL = "/images/prod-default.png";
+export const DEFAULT_ALL_PRODUCTS_PREVIEW_IMAGE_URL = "/images/jar-default.png";
 
 export type ApiImage = {
   original?: string | null;

@@ -7,8 +7,19 @@ type ScrollSmootherInstance = {
   scrollTo?: (target: Element | string, smooth?: boolean, position?: string) => void;
 };
 
+type ScrollTriggerSelf = { scroll: () => number };
+type ScrollTriggerInstance = { kill: () => void };
+type ScrollTriggerApi = {
+  create: (options: {
+    start: number;
+    end: string;
+    onUpdate: (self: ScrollTriggerSelf) => void;
+  }) => ScrollTriggerInstance;
+};
+
 type WindowWithScrollSmoother = Window & {
   ScrollSmoother?: { get?: () => ScrollSmootherInstance | null };
+  ScrollTrigger?: ScrollTriggerApi;
 };
 
 /** Adds the solid scrolled state and routes the home category link through GSAP. */
@@ -16,11 +27,24 @@ export default function NavScrollBehavior() {
   useEffect(() => {
     const navbar = document.querySelector<HTMLElement>(".navs-container .navbar");
     if (!navbar) return;
+    let scrollTrigger: ScrollTriggerInstance | undefined;
 
-    const updateNavbar = () => {
+    const updateNavbar = (position?: number) => {
       const smoother = (window as WindowWithScrollSmoother).ScrollSmoother?.get?.();
-      const scrollTop = smoother?.scrollTop?.() ?? window.scrollY;
+      const scrollTop = position ?? smoother?.scrollTop?.() ?? window.scrollY;
       navbar.classList.toggle("navbar-scrolled", scrollTop > 20);
+    };
+
+    const attachScrollTrigger = () => {
+      const ScrollTrigger = (window as WindowWithScrollSmoother).ScrollTrigger;
+      if (!ScrollTrigger || scrollTrigger) return;
+
+      scrollTrigger = ScrollTrigger.create({
+        start: 20,
+        end: "max",
+        onUpdate: (self) => updateNavbar(self.scroll()),
+      });
+      updateNavbar();
     };
 
     const handleCategoriesClick = (event: MouseEvent) => {
@@ -50,11 +74,15 @@ export default function NavScrollBehavior() {
     };
 
     updateNavbar();
+    attachScrollTrigger();
     window.addEventListener("scroll", updateNavbar, { passive: true });
+    window.addEventListener("site:behaviors-ready", attachScrollTrigger);
     document.addEventListener("click", handleCategoriesClick);
 
     return () => {
+      scrollTrigger?.kill();
       window.removeEventListener("scroll", updateNavbar);
+      window.removeEventListener("site:behaviors-ready", attachScrollTrigger);
       document.removeEventListener("click", handleCategoriesClick);
     };
   }, []);

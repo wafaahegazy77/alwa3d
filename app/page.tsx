@@ -8,6 +8,7 @@ import {
   getProducts,
   getSettings,
   DEFAULT_PRODUCT_IMAGE_URL,
+  DEFAULT_ALL_PRODUCTS_PREVIEW_IMAGE_URL,
   productImageUrl,
   type ApiContentPage,
   type ApiPageItem,
@@ -129,7 +130,7 @@ export default async function HomePage() {
     /video/i.test(bannerPage?.media_type ?? "") || /\.(mp4|webm|mov)(?:[?#]|$)/i.test(bannerMedia)
   );
   const bannerVideo = bannerIsVideo ? bannerMedia : "/images/banner.mp4";
-  const featuresJar = productImageUrl(bestSellerProducts?.[0]?.image) || DEFAULT_PRODUCT_IMAGE_URL;
+  const featuresJar = "/images/jar-1.png";
 
   return (
     <SiteShell nav="home">
@@ -340,7 +341,6 @@ export default async function HomePage() {
               ) : allProducts.map((product, index) => {
                 const price = productPrice(product);
                 const group = product.main_category?.id;
-                const image = productImageUrl(product.image) || DEFAULT_PRODUCT_IMAGE_URL;
                 const category = product.sub_category?.title || product.main_category?.title;
                 return (
                   <a
@@ -362,7 +362,7 @@ export default async function HomePage() {
               })}
               <div className="pv-stage" data-stage="" aria-hidden="true">
                 {(allProducts ?? []).map((product) => {
-                  const image = productImageUrl(product.image) || DEFAULT_PRODUCT_IMAGE_URL;
+                  const image = productImageUrl(product.image) || DEFAULT_ALL_PRODUCTS_PREVIEW_IMAGE_URL;
                   return (
                     <div className="pv" data-pv={String(product.id)} data-tilt="0" key={product.id}>
                       <img src={image} alt="" />

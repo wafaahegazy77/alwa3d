@@ -13,7 +13,10 @@ export default function SiteBehaviors() {
       // Self-hosted Draco decoders (no runtime dependency on gstatic.com)
       (ModelViewerElement as any).dracoDecoderLocation = assetBase() + "vendor/draco/";
       const { initSite } = await import("@/lib/legacy/main.js");
-      if (!cancelled) cleanup = initSite();
+      if (!cancelled) {
+        cleanup = initSite();
+        window.dispatchEvent(new Event("site:behaviors-ready"));
+      }
     })();
     return () => {
       cancelled = true;
