@@ -302,7 +302,7 @@ async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: strin
   }
 }
 
-async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: string, body: unknown, accessToken?: string, idempotencyKey?: string): Promise<ApiMutationResult<T>> {
+async function mutateApiData<T>(method: "GET" | "POST" | "PATCH" | "DELETE", path: string, body: unknown, accessToken?: string, idempotencyKey?: string): Promise<ApiMutationResult<T>> {
   const secret = process.env.ALWAAD_API_SECRET;
   if (!secret) {
     return { success: false, status: 500, message: "إعدادات الاتصال بالخادم غير مكتملة." };
@@ -314,8 +314,8 @@ async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: strin
         "Content-Type": "application/json",
         lang: process.env.ALWAAD_API_LANG || "ar",
         secret,
-        "Idempotency-Key": idempotencyKey || randomUUID(),
     };
+    if (method !== "GET") headers["Idempotency-Key"] = idempotencyKey || randomUUID();
     if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
     const response = await fetch(`${apiBaseUrl()}/api/v1/${path}`, {
@@ -448,16 +448,24 @@ export async function getMyProfile(accessToken: string): Promise<ApiUserProfile 
 
 export type ApiWishlistToggle = { product_id: number; is_in_wishlist: boolean; wishlist_count: number };
 
-export async function getWishlist(accessToken: string): Promise<ApiProduct[] | null> {
+export async function getWishlistResult(accessToken: string): Promise<ApiMutationResult<ApiProduct[]>> {
   const products = new Map<number, ApiProduct>();
+  const perPage = 10;
   for (let page = 1; page <= 1000; page++) {
-    const items = await getApiData<ApiProduct[]>("wishlist", { page, per_page: 100 }, accessToken);
-    if (!Array.isArray(items)) return null;
+    const result = await mutateApiData<ApiProduct[]>("GET", `wishlist?page=${page}&per_page=${perPage}`, undefined, accessToken);
+    if (!result.success) return { success: false, status: result.status, message: result.message };
+    const items = result.data;
+    if (!Array.isArray(items)) return { success: false, status: 502, message: "استجابة المفضلة غير متوقعة." };
     const previousSize = products.size;
     for (const item of items) products.set(item.id, item);
-    if (items.length === 0 || products.size === previousSize) return [...products.values()];
+    if (items.length < perPage || products.size === previousSize) return { success: true, status: 200, data: [...products.values()] };
   }
-  return null;
+  return { success: false, status: 502, message: "تعذر إكمال تحميل المفضلة." };
+}
+
+export async function getWishlist(accessToken: string): Promise<ApiProduct[] | null> {
+  const result = await getWishlistResult(accessToken);
+  return result.success ? result.data ?? null : null;
 }
 
 export async function getAddresses(accessToken: string): Promise<ApiAddress[] | null> {

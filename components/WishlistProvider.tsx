@@ -19,20 +19,31 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   const pendingRef = useRef(new Set<number>());
   const [status, setStatus] = useState<"loading" | "guest" | "ready" | "error">("loading");
   const [notice, setNotice] = useState("");
+  const loadError = useRef("");
+
+  const load = useCallback(async (signal?: AbortSignal) => {
+    try {
+      const response = await fetch("/api/wishlist", { signal, cache: "no-store" });
+      if (response.status === 401) { setStatus("guest"); return "guest" as const; }
+      const result = await response.json();
+      if (!response.ok || !result.success || !Array.isArray(result.ids)) throw new Error(result.message || "تعذر تحميل المفضلة.");
+      setIds(new Set(result.ids));
+      setStatus("ready");
+      return "ready" as const;
+    } catch (error) {
+      if (!signal?.aborted) {
+        loadError.current = error instanceof Error ? error.message : "تعذر تحميل المفضلة.";
+        setStatus("error");
+      }
+      return "error" as const;
+    }
+  }, []);
 
   useEffect(() => {
     const controller = new AbortController();
-    fetch("/api/wishlist", { signal: controller.signal, cache: "no-store" })
-      .then(async response => {
-        if (response.status === 401) { setStatus("guest"); return; }
-        const result = await response.json();
-        if (!response.ok || !result.success || !Array.isArray(result.ids)) throw new Error();
-        setIds(new Set(result.ids));
-        setStatus("ready");
-      })
-      .catch(() => { if (!controller.signal.aborted) setStatus("error"); });
+    void load(controller.signal);
     return () => controller.abort();
-  }, []);
+  }, [load]);
 
   useEffect(() => {
     if (!notice) return;
@@ -41,13 +52,14 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
   }, [notice]);
 
   const toggle = useCallback(async (id: number) => {
-    if (status === "guest") {
+    const currentStatus = status === "error" ? await load() : status;
+    if (currentStatus === "guest") {
       const next = window.location.pathname + window.location.search;
       window.location.assign(`/auth?next=${encodeURIComponent(next)}`);
       return;
     }
-    if (status !== "ready") {
-      if (status === "error") setNotice("تعذر تحميل المفضلة. حدّث الصفحة وحاول مجددًا.");
+    if (currentStatus !== "ready") {
+      if (currentStatus === "error") setNotice(loadError.current || "تعذر تحميل المفضلة.");
       return;
     }
     if (pendingRef.current.has(id)) return;
@@ -77,7 +89,7 @@ export function WishlistProvider({ children }: { children: React.ReactNode }) {
       pendingRef.current.delete(id);
       setPending(new Set(pendingRef.current));
     }
-  }, [status, router]);
+  }, [status, router, load]);
 
   return <WishlistContext.Provider value={{ ids, pending, ready: status !== "loading", toggle }}>
     {children}
