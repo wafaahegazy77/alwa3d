@@ -2,6 +2,7 @@ import { cookies } from "next/headers";
 import { getCart, getPages, getSettings, productImageUrl } from "@/lib/api/server";
 import NavScrollBehavior from "./NavScrollBehavior";
 import GuestCartCount from "./GuestCartCount";
+import SiteNavLink from "./SiteNavLink";
 
 const NAV_CLASS = {
   home: 'navbar navbar-expand-lg navbar-light',
@@ -36,23 +37,23 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
           <div className="collapse navbar-collapse" id="navbarSupportedContent">
             <ul className="navbar-nav mx-auto mb-2 mb-lg-0">
               <li className="nav-item">
-                <a className="nav-link active" aria-current="page" href="/">الرئيسية</a>
+                <SiteNavLink href="/">الرئيسية</SiteNavLink>
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href={variant === "home" ? "#categories" : "/#categories"}>التصنيفات</a>
+                <SiteNavLink href="/#categories">التصنيفات</SiteNavLink>
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="/products">المنتجات</a>
+                <SiteNavLink href="/products">المنتجات</SiteNavLink>
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="/about">{aboutLabel}</a>
+                <SiteNavLink href="/about">{aboutLabel}</SiteNavLink>
               </li>
               {" "}
               <li className="nav-item">
-                <a className="nav-link" href="/contact">تواصل معنا</a>
+                <SiteNavLink href="/contact">تواصل معنا</SiteNavLink>
               </li>
             </ul>
             {" "}

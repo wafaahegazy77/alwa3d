@@ -78,6 +78,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <div className="col-lg-3">
                 <div className="filter_box">
                   <form className="product_filter" id="productFilter" action="/products" method="get">
+                    {hiddenParams(["main_category_ids", "sub_category_ids", "package_ids", "price_min", "price_max", "rating_min", "discounted", "page"])}
                     <input type="hidden" name="sort" value={sort}/>
                     {firstParam(params.q) && <input type="hidden" name="q" value={firstParam(params.q)}/>}
                     {" "}
@@ -211,12 +212,9 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                     </div>
                     {" "}
                     {" "}
-                    <div className="filter_actions mt-4">
-                      <button type="submit" className="butn primary_butn w-100">
-                        <i className="fa-light fa-rotate-left me-1"></i>
-                        {" "}تطبيق الفلاتر
-                      </button>
-                      <a href="/products" className="butn primary_border_butn w-100 mt-2">مسح الفلاتر</a>
+                    <div className="filter_actions product_filter_actions mt-4">
+                      <button type="submit" className="butn primary_butn">تطبيق الفلاتر</button>
+                      <a href="/products" className="butn primary_border_butn">مسح الفلاتر</a>
                     </div>
                   </form>
                 </div>
@@ -234,19 +232,18 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                         </h6>
                     </div>
                     {" "}
-                    <div className="col-lg-3">
-                      <form action="/products" method="get">
+                    <div className="col-lg-auto">
+                      <form action="/products" method="get" className="product_sort_form">
                         {hiddenParams(["sort", "page"])}
-                        <div className="form-group">
-                          <select className="form-control form-select radius-25 th-40 border-wh-2" name="sort" defaultValue={sort}>
+                          <label className="visually-hidden" htmlFor="productSort">ترتيب المنتجات</label>
+                          <select id="productSort" className="form-select" name="sort" defaultValue={sort}>
                             <option value="newest">الأحدث</option>
                             <option value="best_selling">الأكثر مبيعًا</option>
                             <option value="price_asc">السعر من الأقل للأعلى</option>
                             <option value="price_desc">السعر من الأعلى للأقل</option>
                             <option value="top_rated">الأعلى تقييمًا</option>
                           </select>
-                          <button type="submit" className="butn primary_butn mt-2 w-100">تطبيق الترتيب</button>
-                        </div>
+                          <button type="submit" className="butn primary_butn">تطبيق الترتيب</button>
                       </form>
                     </div>
                   </div>

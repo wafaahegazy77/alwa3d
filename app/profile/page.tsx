@@ -39,7 +39,7 @@ export default async function ProfilePage() {
         <section className="breadcrumb_pg pt-5 pb-0 bg_light">
           <div className="container">
             <div className="d-flex align-items-center gx-3">
-              <a href="#" className="mx-3">الرئيسية</a>
+              <a href="/" className="mx-3">الرئيسية</a>
               {" "}/{" "}
               <span className="mx-3 color_secondary">الملف الشخصي</span>
             </div>

@@ -65,6 +65,7 @@ export default function NavScrollBehavior() {
 
       event.preventDefault();
       window.history.replaceState(window.history.state, "", "#categories");
+      window.dispatchEvent(new Event("site:navigation-hash"));
 
       const smoother = (window as WindowWithScrollSmoother).ScrollSmoother?.get?.();
       if (smoother?.scrollTo) {

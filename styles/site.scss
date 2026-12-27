@@ -364,7 +364,7 @@
     .footer_info {
         .footer_newsletter {
             margin-top: 24px;
-
+            display: none;
             h6 { margin-bottom: 10px; color: #fff; font-size: 16px; }
             form { display: flex; gap: 6px; }
             input {
@@ -913,6 +913,14 @@
         
         .content {
             padding-bottom: 30px !important;
+
+            .prodNum  , p {
+                color: rgba(255, 255, 255, 0.5)  !important;
+            }
+
+            .butn {
+                margin: auto;
+            }
         }
 
         &::before {
@@ -1905,6 +1913,10 @@
 
         .filter_actions {
             margin-top: 1px;
+            .butn {
+                width: 100%;
+                font-weight: bold;
+            }
         }
 
     }
@@ -13397,3 +13409,50 @@ body.email-modal-open {
 
 
 /* EN (LTR) overrides removed: Arabic-only build */
+
+.features_sec .card .card-dot {
+    color: var(--secondary);
+    .icon { width: 40px; height: 40px; display: block; object-fit: contain; }
+}
+
+.products_pg .product_sort_form,
+.product_sort_form {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    .form-select {
+        min-width: 165px;
+        width: auto;
+        height: 46px !important;
+        border: 1px solid #ded8cc;
+        border-radius: 24px;
+        background-color: #fff;
+    }
+    .butn { min-height: 46px; padding: 8px 18px; white-space: nowrap; border-radius: 24px; }
+}
+
+.product_filter_actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    .butn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding: 7px 8px;
+        border-radius: 22px;
+        font-size: 14px;
+        line-height: 1.4;
+        text-align: center;
+    }
+}
+
+@media (max-width: 575.98px) {
+    .product_sort_form {
+        margin-top: 14px;
+        .form-select { min-width: 0; flex: 1; }
+        .butn { padding-inline: 12px; font-size: 14px; }
+    }
+    .features_sec .card .card-dot .icon { width: 22px; height: 22px; }
+}

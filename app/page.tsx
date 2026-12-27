@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import { ApiProductCard } from "@/components/ApiProductGrid";
+import FeatureIcon from "@/components/FeatureIcon";
 import {
   getCategories,
   getCustomerReviews,
@@ -85,21 +86,6 @@ function formatPrice(value: number): string {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
   }).format(value);
-}
-
-function itemIcon(item: ApiPageItem, index: number) {
-  const image = productImageUrl(item.image);
-  if (image) return <img src={image} className="icon" alt="" />;
-
-  if (item.icon && /^(https?:|\/)/i.test(item.icon)) {
-    return <img src={productImageUrl(item.icon) || item.icon} className="icon" alt="" />;
-  }
-
-  if (item.icon) return <i className={item.icon} aria-hidden="true" />;
-
-  // Keep an icon for layout when the CMS item has no image or icon value.
-  const iconIndex = (index % 4) + 1;
-  return <img src={`/images/icons/features-${iconIndex}.svg`} className="icon" alt="" />;
 }
 
 /** Homepage content is sourced from the matching Apidog endpoints. */
@@ -310,7 +296,7 @@ export default async function HomePage() {
                 key={item.id ?? `${title}-${index}`}
                 style={{ left: position.left, top: position.top, "--rot": position.rotation }}
               >
-                <span className="card-dot">{itemIcon(item, index)}</span>
+                <span className="card-dot"><FeatureIcon item={item} index={index}/></span>
                 {!!title && <h3>{title}</h3>}
                 {!!description && <p>{description}</p>}
               </div>
@@ -329,9 +315,9 @@ export default async function HomePage() {
                 <p className="p fsz-16 gsap-reveal fadeInUp">مرّر على أي منتج لمعاينته، واضغط عليه لعرضه في المعرض.</p>
               </div>
               <nav className="filters gsap-reveal text-focus-in" aria-label="تصفية المنتجات">
-                <button className="pill is-active" data-filter="all">الكل</button>
+                <button type="button" className="pill is-active" data-filter="all" aria-pressed="true">الكل</button>
                 {productCategories.map((category) => (
-                  <button className="pill" data-filter={String(category.id)} key={category.id}>{category.title}</button>
+                  <button type="button" className="pill" data-filter={String(category.id)} aria-pressed="false" key={category.id}>{category.title}</button>
                 ))}
               </nav>
             </div>
