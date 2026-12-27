@@ -47,6 +47,6 @@ export default async function OrderConfirmedPage({ searchParams }: { searchParam
       <div className="order_result_totals">{order.totals && <><div className="order_result_total_row"><span>المجموع</span><strong>{Number(order.totals.subtotal).toFixed(2)} ر.س</strong></div><div className="order_result_total_row"><span>الخصم</span><strong>{Number(order.totals.coupon_discount || 0).toFixed(2)} ر.س</strong></div><div className="order_result_total_row"><span>رسوم التوصيل</span><strong>{Number(order.totals.delivery_fee || 0).toFixed(2)} ر.س</strong></div></>}
         <div className="order_result_grand_total"><span>الإجمالي النهائي</span><strong>{Number(order.total).toFixed(2)} <small>ر.س</small></strong></div></div>
     </section>
-    <div className="order_result_actions"><a href="/profile/orders" className="butn primary_butn order_result_track"><i className="fa-light fa-truck-fast"></i> متابعة الطلب</a><a href="/products" className="butn primary_border_butn order_result_continue">متابعة التسوق</a></div>
+    <div className="order_result_actions"><a href={`/profile/orders/${order.id}`} className="butn primary_butn order_result_track"><i className="fa-light fa-truck-fast"></i> متابعة الطلب</a><a href="/products" className="butn primary_border_butn order_result_continue">متابعة التسوق</a></div>
   </div></div></section></main></SiteShell>;
 }

@@ -6810,6 +6810,12 @@
                 }
             }
 
+            &.order_timeline_preparing {
+                &::before {
+                    background: linear-gradient(to left, #3E5D4C 33.333%, #E1DDD3 33.333%);
+                }
+            }
+
             // Delivered: all steps are completed.
             &.order_timeline_delivered {
                 &::before {

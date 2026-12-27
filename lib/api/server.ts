@@ -206,9 +206,21 @@ export type ApiCheckoutOrder = {
   delivery_eta_label?: string | null;
   payment_status?: string;
   payment_method?: ApiPaymentMethod | null;
+  can_cancel?: boolean;
+  customer_note?: string | null;
+  timeline?: Array<{ status: string; label: string; reached_at?: { iso?: string; human?: string; time?: string } | null }>;
+  cancellation?: { reason?: string | null; refund_note?: string | null; cancelled_at?: { human?: string } | null } | null;
   items: Array<{ product_id: number; title: string; image?: ApiImage | null; package_title?: string; qty: number; unit_price: number; line_total: number }>;
   address?: { label?: string; city_name?: string; area_name?: string; address_line?: string; recipient_phone?: string } | null;
   totals?: { subtotal: number; coupon_discount: number; coupon_code?: string | null; delivery_fee: number; total: number };
+};
+
+export type ApiOrderSummary = Pick<ApiCheckoutOrder, "id" | "number" | "status" | "status_label" | "created_at" | "total" | "items_count" | "city_name" | "delivery_eta_label">;
+export type OrderTab = "all" | "current" | "completed" | "cancelled";
+export type ApiOrdersPage = {
+  orders: ApiOrderSummary[];
+  pagination: { current_page: number; per_page: number; total: number; last_page: number; has_more_pages: boolean };
+  counts: Record<OrderTab, number>;
 };
 
 export type ApiCheckoutStatus = { status: string; transaction_id?: number; order?: ApiCheckoutOrder | null };
@@ -383,6 +395,28 @@ export async function getCheckoutStatus(accessToken: string, token: string): Pro
 
 export async function getOrder(accessToken: string, id: number): Promise<ApiCheckoutOrder | null> {
   return getApiData<ApiCheckoutOrder>(`orders/${id}`, undefined, accessToken);
+}
+
+export async function getOrders(accessToken: string, tab: OrderTab, page: number): Promise<ApiOrdersPage | null> {
+  const secret = process.env.ALWAAD_API_SECRET;
+  if (!secret) return null;
+  try {
+    const query = new URLSearchParams({ tab, page: String(page), per_page: "10" });
+    const response = await fetch(`${apiBaseUrl()}/api/v1/orders?${query}`, {
+      headers: { Accept: "application/json", lang: process.env.ALWAAD_API_LANG || "ar", secret, Authorization: `Bearer ${accessToken}` },
+      cache: "no-store",
+    });
+    if (!response.ok) return null;
+    const result = await response.json() as ApiEnvelope<ApiOrderSummary[]> & { meta?: { pagination?: ApiOrdersPage["pagination"]; counts?: ApiOrdersPage["counts"] } };
+    if (!result.success || !Array.isArray(result.data)) return null;
+    return {
+      orders: result.data,
+      pagination: result.meta?.pagination ?? { current_page: page, per_page: 10, total: result.data.length, last_page: page, has_more_pages: false },
+      counts: result.meta?.counts ?? { all: 0, current: 0, completed: 0, cancelled: 0 },
+    };
+  } catch {
+    return null;
+  }
 }
 
 export function checkoutPaymentUrl(value: string): string | null {
