@@ -362,6 +362,32 @@
     }
 
     .footer_info {
+        .footer_newsletter {
+            margin-top: 24px;
+
+            h6 { margin-bottom: 10px; color: #fff; font-size: 16px; }
+            form { display: flex; gap: 6px; }
+            input {
+                min-width: 0;
+                width: 100%;
+                padding: 9px 10px;
+                border: 1px solid #ffffff40;
+                border-radius: 8px;
+                background: #ffffff12;
+                color: #fff;
+                font-size: 13px;
+            }
+            input::placeholder { color: #ffffffa6; }
+            button {
+                padding: 9px 12px;
+                border: 0;
+                border-radius: 8px;
+                background: #e1a43a;
+                color: #14211a;
+                font-size: 13px;
+                font-weight: 700;
+            }
+        }
         .footer_logo {
             display: inline-flex;
             margin-bottom: 20px;
@@ -544,6 +570,18 @@
             }
         }
     }
+}
+
+.public_form_message {
+    margin: 10px 0 0;
+    color: #367044;
+    font-size: 14px;
+    &.is_error { color: #b63b27; }
+}
+
+.footer .public_form_message {
+    color: #c5e9ca;
+    &.is_error { color: #ffb5a7; }
 }
 
 /**********************************************

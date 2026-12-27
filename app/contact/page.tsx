@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
+import { ContactForm } from "@/components/PublicForms";
 
 export const metadata: Metadata = { title: "تواصل معنا | الوعد" };
 
@@ -121,7 +122,7 @@ export default function ContactPage() {
                     <h2>كيف يمكننا مساعدتك؟</h2>
                   </div>
                   {" "}
-                  <form className="contact_form" action="#" method="post">
+                  <ContactForm>
                     <div className="row g-3">
                       <div className="col-md-6">
                         <label htmlFor="contact-name">الاسم الكامل</label>
@@ -181,7 +182,7 @@ export default function ContactPage() {
                         </button>
                       </div>
                     </div>
-                  </form>
+                  </ContactForm>
                 </div>
               </div>
             </div>

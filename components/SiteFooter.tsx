@@ -1,4 +1,5 @@
 import { getPage, getPages, getSettings, productImageUrl } from "@/lib/api/server";
+import { NewsletterForm } from "./PublicForms";
 
 const SOCIAL_LINKS = [
   { key: "facebook", label: "Facebook", icon: "fa-facebook-f" },
@@ -51,6 +52,7 @@ export default async function SiteFooter() {
                   ))}
                 </div>
               )}
+              <NewsletterForm />
             </div>
           </div>
 
