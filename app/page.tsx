@@ -362,9 +362,9 @@ export default async function HomePage() {
           </div>
         </section>
 
-        {!!offers?.length && <section className="productsCards_sec section bg_light"><div className="container"><h2 className="section_title mb-4">عروض المنتجات</h2><div className="row g-3">
+        {/* {!!offers?.length && <section className="productsCards_sec section bg_light"><div className="container"><h2 className="section_title mb-4">عروض المنتجات</h2><div className="row g-3">
           {[...new Map(offers.map(offer => [offer.id, offer])).values()].map(offer => <div className="col-lg-3 col-md-6" key={offer.id}><ApiProductCard product={offer}/></div>)}
-        </div></div></section>}
+        </div></div></section>} */}
         <section className="banner_sec section">
           <div className="container">
             <div className="col-lg-5">
