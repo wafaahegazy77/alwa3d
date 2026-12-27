@@ -69,7 +69,8 @@ export default function NavScrollBehavior() {
 
       const smoother = (window as WindowWithScrollSmoother).ScrollSmoother?.get?.();
       if (smoother?.scrollTo) {
-        smoother.scrollTo(target, true, "top top+=110px");
+        const offset = Math.ceil(navbar.getBoundingClientRect().bottom) + 16;
+        smoother.scrollTo(target, true, `top top+=${offset}px`);
       } else {
         target.scrollIntoView({ behavior: "smooth", block: "start" });
       }

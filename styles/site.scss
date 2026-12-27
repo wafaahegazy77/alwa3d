@@ -13410,6 +13410,41 @@ body.email-modal-open {
 
 /* EN (LTR) overrides removed: Arabic-only build */
 
+:root { --site-nav-height: 96px; }
+
+.navs-container--solid .navbar {
+    top: 0;
+    min-height: var(--site-nav-height);
+    padding: 8px 0;
+    background-color: var(--primary);
+
+    .navbar-brand { display: flex; align-items: center; padding: 0; }
+    .logo { display: block; height: 80px; width: auto; }
+
+    &.navbar-scrolled {
+        min-height: calc(var(--site-nav-height) - 32px);
+        padding: 4px 0;
+        .logo { height: 56px; }
+    }
+}
+
+#smooth-content.site-content--solid {
+    padding-top: var(--site-nav-height);
+
+    main > .breadcrumb_pg:first-child { padding-top: clamp(20px, 3vw, 32px) !important; }
+    main > .auth_sec:first-child { padding-top: max(24px, calc(125px - var(--site-nav-height))); }
+    .profile_sidebar, .legal_sidebar, .faq_intro { top: calc(var(--site-nav-height) + 16px); }
+}
+
+#categories { scroll-margin-top: calc(var(--site-nav-height) + 16px); }
+
+@media (max-width: 991.98px) {
+    :root { --site-nav-height: 72px; }
+    .navs-container--solid .navbar .logo { height: 56px; }
+    .navs-container--solid .navbar-scrolled .logo { height: 48px; }
+    .navs-container--solid .navbar.navbar-scrolled { min-height: 56px; }
+}
+
 .features_sec .card .card-dot {
     color: var(--secondary);
     .icon { width: 40px; height: 40px; display: block; object-fit: contain; }

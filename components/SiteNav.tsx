@@ -21,7 +21,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
   const logo = productImageUrl(settings?.website_logo) || "/images/logo.svg";
   const aboutLabel = pages?.find((page) => page.key === "about")?.name || "من نحن";
   return (
-    <div className="navs-container">
+    <div className={`navs-container navs-container--${variant}`}>
       <NavScrollBehavior />
       {" "}
       <nav className={navClass}>

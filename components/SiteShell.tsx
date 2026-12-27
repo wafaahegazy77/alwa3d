@@ -6,8 +6,8 @@ import { WishlistProvider } from "./WishlistProvider";
 
 /**
  * Page frame matching the supplied HTML:
- * #smooth-wrapper > #smooth-content > nav + <main> + footer, then modals/progress outside
- * (outside the smoother so fixed-position modals keep working).
+ * The fixed navigation and modals sit outside the scroll smoother.
+ * Solid navigation reserves space inside the scrolling content.
  */
 export default function SiteShell({
   nav = "solid",
@@ -24,7 +24,7 @@ export default function SiteShell({
     <WishlistProvider>
       <SiteNav variant={nav} />
       <div id="smooth-wrapper">
-        <div id="smooth-content">
+        <div id="smooth-content" className={nav === "solid" ? "site-content--solid" : undefined}>
           {children}
           {footer && <SiteFooter />}
         </div>
