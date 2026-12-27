@@ -240,6 +240,7 @@ export type ApiMutationResult<T> = {
   message?: string | null;
   data?: T;
   errors?: unknown;
+  meta?: unknown;
 };
 
 export type ProductQuery = Partial<{
@@ -332,6 +333,7 @@ async function mutateApiData<T>(method: "GET" | "POST" | "PATCH" | "DELETE", pat
       message: result?.message || null,
       data: result?.data,
       errors: result?.errors,
+      meta: result?.meta,
     };
   } catch {
     return { success: false, status: 502, message: "تعذر الاتصال بالخادم. حاول مرة أخرى." };
@@ -340,6 +342,38 @@ async function mutateApiData<T>(method: "GET" | "POST" | "PATCH" | "DELETE", pat
 
 export async function postApiData<T>(path: string, body: unknown, accessToken?: string, idempotencyKey?: string): Promise<ApiMutationResult<T>> {
   return mutateApiData<T>("POST", path, body, accessToken, idempotencyKey);
+}
+
+export async function getApiResult<T>(path: string, accessToken: string): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("GET", path, undefined, accessToken);
+}
+
+export type ApiNotification = {
+  id: number;
+  title: string;
+  body?: string | null;
+  created_at?: string | null;
+  created_at_label?: string | null;
+  is_read: boolean;
+  type: string;
+  link_type?: string | null;
+  link_id?: number | null;
+};
+
+export type NotificationFilter = "all" | "unread";
+export type NotificationPagination = { current_page: number; per_page: number; total: number; last_page: number; has_more_pages: boolean };
+
+export async function getNotificationsView(token: string, page = 1, filter: NotificationFilter = "all") {
+  const [list, count] = await Promise.all([
+    getApiResult<ApiNotification[]>(`notifications?page=${page}&per_page=10&filter=${filter}`, token),
+    getApiResult<{ count: number }>("notifications/unread-count", token),
+  ]);
+  if (!list.success || !Array.isArray(list.data) || !count.success || typeof count.data?.count !== "number") {
+    const failure = !list.success ? list : count;
+    return { success: false as const, status: failure.status >= 400 ? failure.status : 502, message: failure.message || "تعذر تحميل الإشعارات." };
+  }
+  const pagination = (list.meta as { pagination?: NotificationPagination } | undefined)?.pagination;
+  return { success: true as const, status: 200, data: list.data, unreadCount: count.data.count, pagination: pagination ?? { current_page: page, per_page: 10, total: list.data.length, last_page: page, has_more_pages: false } };
 }
 
 export async function patchApiData<T>(path: string, body: unknown, accessToken: string): Promise<ApiMutationResult<T>> {
