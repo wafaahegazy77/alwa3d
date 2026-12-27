@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
+import LogoutButton from "@/components/LogoutButton";
 import {
   getAddresses,
   getAddressLabels,
@@ -75,7 +76,7 @@ export default async function ProfileAddressesPage({ searchParams }: { searchPar
                   <a className="profile_menu_link" href="/profile/wishlist"><i className="fa-light fa-heart"></i><span>المفضلة</span>{Boolean(profile?.counters?.wishlist) && <span className="profile_badge">{profile?.counters?.wishlist}</span>}</a>
                   <a className="profile_menu_link" href="/profile/notifications"><i className="fa-light fa-bell"></i><span>الإشعارات</span>{Boolean(profile?.counters?.unread_notifications) && <span className="profile_badge profile_badge_gold">{profile?.counters?.unread_notifications}</span>}</a>
                 </nav>
-                <a href="#" className="profile_logout" data-bs-toggle="modal" data-bs-target="#logoutModal"><i className="fa-light fa-arrow-right-from-bracket"></i><span>تسجيل الخروج</span></a>
+                <LogoutButton />
               </aside>
             </div>
 
@@ -188,10 +189,6 @@ function Outside({ labels, cities, areas, profilePhone }: { labels: Array<{ labe
           <div className="address_modal_footer"><button type="button" className="address_modal_btn address_modal_cancel" data-bs-dismiss="modal">إلغاء</button><button type="submit" form="addAddressForm" className="address_modal_btn address_modal_save"><i className="fa-light fa-check"></i><span>حفظ العنوان</span></button></div>
         </div></div>
       </div>
-      <div className="modal fade logout_modal" id="logoutModal" tabIndex={-1} aria-labelledby="logoutModalLabel" aria-hidden="true"><div className="modal-dialog modal-dialog-centered"><div className="modal-content"><div className="logout_modal_body">
-        <button type="button" className="logout_modal_close" data-bs-dismiss="modal" aria-label="إغلاق"><i className="fa-light fa-xmark"></i></button><div className="logout_modal_icon"><i className="fa-light fa-arrow-right-from-bracket"></i></div><h2 id="logoutModalLabel">هل تريد تسجيل الخروج؟</h2><p>هل أنت متأكد من تسجيل الخروج من حسابك؟</p>
-        <div className="logout_modal_actions"><button type="button" className="logout_modal_btn logout_modal_cancel" data-bs-dismiss="modal">إلغاء</button><button type="button" className="logout_modal_btn logout_modal_confirm" id="confirmLogout"><span>تسجيل الخروج</span><i className="fa-light fa-arrow-left"></i></button></div>
-      </div></div></div></div>
     </>
   );
 }

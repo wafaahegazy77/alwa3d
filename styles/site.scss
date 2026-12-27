@@ -9593,6 +9593,26 @@ body.email-modal-open {
 }
 
 
+.logout_confirm_dialog {
+    position: fixed;
+    inset: 0;
+    width: min(440px, calc(100vw - 32px));
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100dvh - 32px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 1px solid #E5E1D8;
+    border-radius: 20px;
+    background: #fff;
+    box-shadow: 0 24px 70px rgba(31, 51, 40, .16);
+    direction: rtl;
+
+    &::backdrop { background: rgba(25, 29, 26, .48); }
+    .is_error { color: #b63b27; }
+}
+
 .logout_modal {
     .modal-dialog {
         width: calc(100% - 32px);
