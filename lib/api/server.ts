@@ -27,6 +27,8 @@ export type ApiProduct = {
   image?: ApiImage | null;
   is_featured?: boolean;
   is_in_wishlist?: boolean;
+  is_available?: boolean;
+  can_review?: boolean;
   main_category?: { id: number; title: string } | null;
   sub_category?: { id: number; title: string } | null;
   packages?: ApiPackage[];
@@ -64,6 +66,7 @@ export type ApiPageItem = {
   icon?: string | null;
   image?: ApiImage | string | null;
   value?: string | number | null;
+  number?: string | number | null;
 };
 
 export type ApiContentPage = {
@@ -76,6 +79,8 @@ export type ApiContentPage = {
   media_type?: string | null;
   media_url?: string | null;
   poster_url?: string | null;
+  updated_at?: string | null;
+  updated_at_label?: string | null;
   items?: ApiPageItem[] | null;
 };
 
@@ -403,8 +408,40 @@ export async function getProducts(query?: ProductQuery): Promise<ApiProduct[] | 
   return getApiData<ApiProduct[]>("products", query);
 }
 
-export async function getProduct(id: string | number): Promise<ApiProduct | null> {
-  return getApiData<ApiProduct>(`products/${encodeURIComponent(String(id))}`);
+export type ProductPagination = { current_page: number; per_page: number; total: number; last_page: number; has_more_pages: boolean };
+export type ProductFilters = { categories: ApiCategory[]; packages: Array<{ id: number; title: string; products_count?: number }>; price: { min: number; max: number } };
+export async function getProductsView(query: ProductQuery) {
+  const params = new URLSearchParams();
+  for (const [key, value] of Object.entries(query)) if (value !== undefined && value !== "") params.set(key, String(value));
+  const result = await getApiResult<ApiProduct[]>(`products?${params}`);
+  if (!result.success || !Array.isArray(result.data)) return null;
+  const pagination = (result.meta as { pagination?: ProductPagination } | undefined)?.pagination;
+  return { products: result.data, pagination: pagination ?? { current_page: Number(query.page || 1), per_page: Number(query.per_page || 30), total: result.data.length, last_page: Number(query.page || 1), has_more_pages: false } };
+}
+export async function getProductFilters(): Promise<ProductFilters | null> { return getApiData<ProductFilters>("products/filters"); }
+export async function getSimilarProducts(id: number): Promise<ApiProduct[] | null> { return getApiData<ApiProduct[]>(`products/${id}/similar`); }
+type ApiOffer = ApiProduct & { price: number; price_before_discount?: number | null; package_id: number; package_title: string };
+export async function getOffers(): Promise<ApiProduct[] | null> {
+  const offers = await getApiData<ApiOffer[]>("products/offers");
+  return offers?.map(offer => ({ ...offer, starting_price: offer.price, starting_old_price: offer.price_before_discount, packages: [{ package_id: offer.package_id, title: offer.package_title, price: offer.price, price_before_discount: offer.price_before_discount, discount_percent: offer.discount_percent }] })) ?? null;
+}
+export async function getPaymentMethods(): Promise<ApiPaymentMethod[] | null> { return getApiData<ApiPaymentMethod[]>("payment-methods"); }
+export async function getFaqs(): Promise<Array<{ id: number; question: string; answer: string }> | null> {
+  type Faq = { id: number; question: string; answer: string };
+  const items = new Map<number, Faq>();
+  for (let page = 1; page <= 1000; page++) {
+    const result = await getApiResult<Faq[]>(`faqs?page=${page}&per_page=100`);
+    if (!result.success || !Array.isArray(result.data)) return null;
+    const size = items.size;
+    result.data.forEach(item => items.set(item.id, item));
+    const pagination = (result.meta as { pagination?: ProductPagination } | undefined)?.pagination;
+    if (!pagination?.has_more_pages || items.size === size) return [...items.values()];
+  }
+  return null;
+}
+
+export async function getProduct(id: string | number, accessToken?: string): Promise<ApiProduct | null> {
+  return getApiData<ApiProduct>(`products/${encodeURIComponent(String(id))}`, undefined, accessToken);
 }
 
 export async function getCategories(): Promise<ApiCategory[] | null> {

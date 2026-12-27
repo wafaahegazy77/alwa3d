@@ -16,4 +16,4 @@ Arabic-only (dir=rtl) port of the supplied HTML. All 20 pages: `/`, `/products`,
 ## Store API
 - The homepage product carousels, `/products` listing, category filters, sorting, and `/products/[id]` details load from the store API on the server.
 - Set `ALWAAD_API_BASE_URL`, `ALWAAD_API_SECRET`, and `ALWAAD_API_LANG` in `.env.local`. The secret stays server-side; `.env.local` is ignored by Git.
-- Cart mutations, login/registration, addresses, orders, and checkout are still demo flows and are the next API integration steps.
+- See `docs/api-integration.md` for the endpoint mapping, remaining backend questions, and launch checks. Set `ALWAAD_SITE_URL` to the deployed site origin for payment returns.

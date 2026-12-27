@@ -1,6 +1,7 @@
 import { cookies } from "next/headers";
 import { getCart, getPages, getSettings, productImageUrl } from "@/lib/api/server";
 import NavScrollBehavior from "./NavScrollBehavior";
+import GuestCartCount from "./GuestCartCount";
 
 const NAV_CLASS = {
   home: 'navbar navbar-expand-lg navbar-light',
@@ -64,7 +65,7 @@ export default async function SiteNav({ variant = "solid" }: { variant?: NavVari
               <a href="/cart" className="butn white_border_butn cart_butn th-50 radius-50">
                 <img src="/images/icons/cart.svg" className="icon filter_white icon-24" alt="" />
                 {" "}
-                {cart?.totals?.items_count ? <span className="num">{cart.totals.items_count}</span> : null}
+                {sessionCookie?.value ? (cart?.totals?.items_count ? <span className="num">{cart.totals.items_count}</span> : null) : <GuestCartCount/>}
               </a>
             </div>
           </div>

@@ -4,7 +4,9 @@ import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import { WishlistButton } from "@/components/WishlistProvider";
 import ProductReviews from "@/components/ProductReviews";
-import { getProduct, getProductReviews, productImageUrl } from "@/lib/api/server";
+import ApiProductGrid from "@/components/ApiProductGrid";
+import AddToCartButton from "@/components/AddToCartButton";
+import { getProduct, getProductReviews, getSimilarProducts, productImageUrl } from "@/lib/api/server";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
 
@@ -20,10 +22,11 @@ function formatPrice(value: number): string {
 
 export default async function ApiProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const [product, cookieStore] = await Promise.all([getProduct(id), cookies()]);
+  const cookieStore = await cookies();
+  const product = await getProduct(id, cookieStore.get("alwaad_access_token")?.value);
   if (!product) notFound();
   const isLoggedIn = Boolean(cookieStore.get("alwaad_access_token")?.value);
-  const reviews = await getProductReviews(product.id);
+  const [reviews, similar] = await Promise.all([getProductReviews(product.id), getSimilarProducts(product.id)]);
 
   const image = productImageUrl(product.image);
   const selectedPackage = product.packages?.find((item) => item.package_id === product.default_package_id) ?? product.packages?.[0];
@@ -108,15 +111,8 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
                     )}
                     <div className="product_actions">
                       <WishlistButton productId={product.id} className="product_icon_btn fav_butn" />
-                      {selectedPackage && (isLoggedIn ? (
-                        <button type="button" className="product_action_btn add_to_cart_btn" data-add-to-cart="" data-product-id={product.id} data-package-id={selectedPackage.package_id}>
-                          <i className="fa-light fa-cart-shopping"></i>{" "}أضف للسلة
-                        </button>
-                      ) : (
-                        <a href={`/auth?next=${encodeURIComponent(`/products/${product.id}`)}`} className="product_action_btn add_to_cart_btn">
-                          <i className="fa-light fa-cart-shopping"></i>{" "}سجّل الدخول للإضافة إلى السلة
-                        </a>
-                      ))}
+                      {selectedPackage && product.is_available !== false && <AddToCartButton productId={product.id} packageId={selectedPackage.package_id} loggedIn={isLoggedIn}/> }
+                      {(!selectedPackage || product.is_available === false) && <p role="status">المنتج غير متاح للشراء حاليًا.</p>}
                       <p className="product_cart_message" id="productCartMessage" aria-live="polite" hidden></p>
                     </div>
                   </div>
@@ -135,7 +131,8 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
             )}
           </div>
         </section>
-        <ProductReviews productId={product.id} loggedIn={isLoggedIn} initial={reviews} />
+        <ProductReviews productId={product.id} loggedIn={isLoggedIn} canReview={product.can_review} initial={reviews} />
+        {!!similar?.length && <section className="productsCards_sec section"><div className="container"><h2 className="section_title mb-4">منتجات مشابهة</h2><ApiProductGrid products={similar}/></div></section>}
       </main>
     </SiteShell>
   );

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import ApiProductGrid from "@/components/ApiProductGrid";
-import { getCategories, getProducts, type ProductQuery } from "@/lib/api/server";
+import { getCategories, getProductFilters, getProductsView, type ProductQuery } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "المنتجات | الوعد" };
 
@@ -18,10 +18,12 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
   const sort = ["best_selling", "newest", "price_asc", "price_desc", "top_rated"].includes(sortParam ?? "")
     ? sortParam as ProductQuery["sort"]
     : "newest";
-  const [products, categories] = await Promise.all([
-    getProducts({
+  const rawPage = Number(firstParam(params.page) || 1);
+  const page = Number.isSafeInteger(rawPage) && rawPage > 0 ? rawPage : 1;
+  const [productView, filters, fallbackCategories] = await Promise.all([
+    getProductsView({
       sort,
-      page: firstParam(params.page) ?? 1,
+      page,
       per_page: firstParam(params.per_page) ?? 30,
       q: firstParam(params.q),
       main_category_ids: Array.isArray(params.main_category_ids) ? params.main_category_ids.join(",") : firstParam(params.main_category_ids),
@@ -32,12 +34,26 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
       rating_min: firstParam(params.rating_min),
       discounted: firstParam(params.discounted),
     }),
+    getProductFilters(),
     getCategories(),
   ]);
-  const selectedMainCategories = Array.isArray(params.main_category_ids) ? params.main_category_ids : params.main_category_ids ? [params.main_category_ids] : [];
-  const selectedSubCategories = Array.isArray(params.sub_category_ids) ? params.sub_category_ids : params.sub_category_ids ? [params.sub_category_ids] : [];
-  const selectedPackages = Array.isArray(params.package_ids) ? params.package_ids : params.package_ids ? [params.package_ids] : [];
-  const packageOptions = [...new Map((products ?? []).flatMap((product) => product.packages ?? []).map((item) => [item.package_id, item.title])).entries()];
+  const products = productView?.products ?? null;
+  const categories = filters?.categories ?? fallbackCategories;
+  const selectedValues = (value: string | string[] | undefined) => (Array.isArray(value) ? value : value ? [value] : []).flatMap(part => part.split(","));
+  const selectedMainCategories = selectedValues(params.main_category_ids);
+  const selectedSubCategories = selectedValues(params.sub_category_ids);
+  const selectedPackages = selectedValues(params.package_ids);
+  const packageOptions = (filters?.packages ?? []).map(item => [item.id, item.title] as const);
+  const queryFor = (changes: Record<string, string>) => {
+    const query = new URLSearchParams();
+    for (const [key, value] of Object.entries(params)) {
+      if (Array.isArray(value)) value.forEach(part => query.append(key, part));
+      else if (value !== undefined) query.set(key, value);
+    }
+    for (const [key, value] of Object.entries(changes)) query.set(key, value);
+    return `/products?${query}`;
+  };
+  const hiddenParams = (excluded: string[]) => Object.entries(params).flatMap(([key, value]) => excluded.includes(key) || value === undefined ? [] : (Array.isArray(value) ? value : [value]).map((part, index) => <input key={`${key}-${index}`} type="hidden" name={key} value={part}/>));
 
   return (
     <SiteShell nav="solid">
@@ -46,7 +62,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
         <section className="breadcrumb_pg pt-5 pb-0 bg_light">
           <div className="container">
             <div className="d-flex align-items-center gx-3">
-              <a href="#" className="mx-3">الرئيسية</a>
+              <a href="/" className="mx-3">الرئيسية</a>
               {" "}/{" "}
               <span className="mx-3 color_secondary">المنتجات</span>
             </div>
@@ -62,6 +78,8 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
               <div className="col-lg-3">
                 <div className="filter_box">
                   <form className="product_filter" id="productFilter" action="/products" method="get">
+                    <input type="hidden" name="sort" value={sort}/>
+                    {firstParam(params.q) && <input type="hidden" name="q" value={firstParam(params.q)}/>}
                     {" "}
                     <div className="filter_group">
                       <div className="filter_head">
@@ -106,6 +124,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                       {" "}
                       <div className="filter_content mb-4">
                         <div className="package_options">
+                          {!filters && <p className="fsz-14">خيارات العبوات غير متاحة الآن.</p>}
                           {packageOptions.map(([id, title]) => (
                             <label className="package_option" key={id}>
                               <input type="checkbox" name="package_ids" value={id} defaultChecked={selectedPackages.includes(String(id))} />
@@ -137,7 +156,7 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                           </div>
                         </div>
                         {" "}
-                        <p className="price_hint mb-0 fsz-12">حدد السعر الأدنى والأعلى للمنتجات</p>
+                        <p className="price_hint mb-0 fsz-12">{filters?.price ? `النطاق المتاح ${filters.price.min} – ${filters.price.max} ر.س` : "حدد السعر الأدنى والأعلى للمنتجات"}</p>
                       </div>
                     </div>
                     {" "}
@@ -210,13 +229,14 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                     <div className="col-lg-4">
                         <h6 className="mb-0">
                           عرض{" "}
-                          <b>{products?.length ?? "—"}</b>
+                          <b>{productView?.pagination.total ?? "—"}</b>
                           {" "}منتج
                         </h6>
                     </div>
                     {" "}
                     <div className="col-lg-3">
                       <form action="/products" method="get">
+                        {hiddenParams(["sort", "page"])}
                         <div className="form-group">
                           <select className="form-control form-select radius-25 th-40 border-wh-2" name="sort" defaultValue={sort}>
                             <option value="newest">الأحدث</option>
@@ -243,6 +263,11 @@ export default async function ProductsPage({ searchParams }: ProductsPageProps) 
                     </div>
                   </div>
                 ) : <ApiProductGrid products={products} />}
+                {productView && productView.pagination.last_page > 1 && <nav className="d-flex justify-content-center gap-3 mt-4" aria-label="صفحات المنتجات">
+                  {page > 1 && <a href={queryFor({ page: String(page - 1) })}>السابق</a>}
+                  <span>{page} / {productView.pagination.last_page}</span>
+                  {productView.pagination.has_more_pages && <a href={queryFor({ page: String(page + 1) })}>التالي</a>}
+                </nav>}
 
               </div>
             </div>

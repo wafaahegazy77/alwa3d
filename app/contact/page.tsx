@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import { ContactForm } from "@/components/PublicForms";
+import { getFaqs, getSettings } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "تواصل معنا | الوعد" };
 
 /** Ported from contact.html — markup kept 1:1 for pixel parity. */
-export default function ContactPage() {
+export default async function ContactPage() {
+  const [settings, faqs] = await Promise.all([getSettings(), getFaqs()]);
+  const contact = settings?.contact;
+  const socials = ([['facebook', 'Facebook', 'fa-facebook-f'], ['tiktok', 'TikTok', 'fa-tiktok'], ['instagram', 'Instagram', 'fa-instagram'], ['x', 'X', 'fa-x-twitter']] as const)
+    .flatMap(([key, label, icon]) => { const href = settings?.social?.[key]; return href && /^https?:\/\//i.test(href) ? [{ href, label, icon }] : []; });
   return (
     <SiteShell nav="solid">
       <main>
@@ -13,7 +18,7 @@ export default function ContactPage() {
         <section className="breadcrumb_pg pt-5 pb-0 bg_light">
           <div className="container">
             <div className="d-flex align-items-center gx-3">
-              <a href="#" className="mx-3">الرئيسية</a>
+              <a href="/" className="mx-3">الرئيسية</a>
               {" "}/{" "}
               <span className="mx-3 color_secondary">تواصل معنا</span>
             </div>
@@ -39,75 +44,11 @@ export default function ContactPage() {
                   </p>
                   {" "}
                   <div className="contact_details">
-                    <a className="contact_detail" href="tel:00966597220915">
-                      <span className="contact_detail_icon">
-                        <i className="fa-light fa-phone"></i>
-                      </span>
-                      {" "}
-                      <span className="contact_detail_text">
-                        <small>رقم الهاتف</small>
-                        {" "}
-                        <strong>00966597220915</strong>
-                      </span>
-                      {" "}
-                      <i className="fa-light fa-arrow-up-left contact_detail_arrow"></i>
-                    </a>
-                    {" "}
-                    <a className="contact_detail" href="mailto:info@mabc.work">
-                      <span className="contact_detail_icon">
-                        <i className="fa-light fa-envelope"></i>
-                      </span>
-                      {" "}
-                      <span className="contact_detail_text">
-                        <small>البريد الإلكتروني</small>
-                        {" "}
-                        <strong>info@mabc.work</strong>
-                      </span>
-                      {" "}
-                      <i className="fa-light fa-arrow-up-left contact_detail_arrow"></i>
-                    </a>
-                    {" "}
-                    <div className="contact_detail">
-                      <span className="contact_detail_icon">
-                        <i className="fa-light fa-location-dot"></i>
-                      </span>
-                      {" "}
-                      <span className="contact_detail_text">
-                        <small>العنوان</small>
-                        {" "}
-                        <strong>السعودية - الرياض، طريق الملك فهد</strong>
-                      </span>
-                    </div>
-                    {" "}
-                    <div className="contact_detail">
-                      <span className="contact_detail_icon">
-                        <i className="fa-light fa-share-nodes"></i>
-                      </span>
-                      {" "}
-                      <span className="contact_detail_text">
-                        <small>تابعنا على</small>
-                        {" "}
-                        <div className="contact_social_links">
-                          <a href="#" aria-label="Facebook">
-                            <i className="fa-brands fa-facebook-f"></i>
-                          </a>
-                          {" "}
-                          <a href="#" aria-label="TikTok">
-                            <i className="fa-brands fa-tiktok"></i>
-                          </a>
-                          {" "}
-                          <a href="#" aria-label="Instagram">
-                            <i className="fa-brands fa-instagram"></i>
-                          </a>
-                          {" "}
-                          <a href="#" aria-label="X">
-                            <i className="fa-brands fa-x-twitter"></i>
-                          </a>
-                        </div>
-                      </span>
-                    </div>
+                    {contact?.phone && <a className="contact_detail" href={`tel:${contact.phone.replace(/[^+\d]/g, "")}`}><span className="contact_detail_icon"><i className="fa-light fa-phone"/></span><span className="contact_detail_text"><small>رقم الهاتف</small><strong>{contact.phone}</strong></span></a>}
+                    {contact?.email && <a className="contact_detail" href={`mailto:${contact.email}`}><span className="contact_detail_icon"><i className="fa-light fa-envelope"/></span><span className="contact_detail_text"><small>البريد الإلكتروني</small><strong>{contact.email}</strong></span></a>}
+                    {contact?.site_address && <div className="contact_detail"><span className="contact_detail_icon"><i className="fa-light fa-location-dot"/></span><span className="contact_detail_text"><small>العنوان</small><strong>{contact.site_address}</strong></span></div>}
+                    {!!socials.length && <div className="contact_detail"><span className="contact_detail_icon"><i className="fa-light fa-share-nodes"/></span><span className="contact_detail_text"><small>تابعنا على</small><div className="contact_social_links">{socials.map(({href,label,icon}) => <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer"><i className={`fa-brands ${icon}`}/></a>)}</div></span></div>}
                   </div>
-                  {" "}
                   <div className="contact_info_decor contact_info_decor_one"></div>
                   {" "}
                   <div className="contact_info_decor contact_info_decor_two"></div>
@@ -188,6 +129,9 @@ export default function ContactPage() {
             </div>
           </div>
         </section>
+        {!!faqs?.length && <section className="section bg_light"><div className="container"><h2 className="section_title mb-4">الأسئلة الشائعة</h2>
+          {faqs.map(faq => <details className="faq_item" key={faq.id}><summary>{faq.question}</summary><p>{faq.answer}</p></details>)}
+        </div></section>}
       </main>
     </SiteShell>
   );

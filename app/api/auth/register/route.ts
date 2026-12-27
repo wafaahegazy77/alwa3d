@@ -59,13 +59,13 @@ export async function POST(request: Request) {
       password_confirmation,
     });
     if (!result.success) return invalid(result.message || "تعذر إرسال رمز التحقق.", result.status >= 400 ? result.status : 400, result.errors);
-    return NextResponse.json({ success: true, message: result.message, data: result.data });
+    return NextResponse.json({ success: true, message: result.message, data: { expires_in: result.data?.expires_in, destination: result.data?.destination } });
   }
 
   if (payload.action === "resend") {
     const result = await postApiData<SendOtpData>("auth/otp/resend", { email, context: "register" });
     if (!result.success) return invalid(result.message || "تعذر إعادة إرسال رمز التحقق.", result.status >= 400 ? result.status : 400, result.errors);
-    return NextResponse.json({ success: true, message: result.message, data: result.data });
+    return NextResponse.json({ success: true, message: result.message, data: { expires_in: result.data?.expires_in, destination: result.data?.destination } });
   }
 
   if (payload.action === "verify") {

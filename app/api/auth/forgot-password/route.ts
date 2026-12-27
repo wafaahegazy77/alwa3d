@@ -41,7 +41,7 @@ export async function POST(request: NextRequest) {
     if (!result.success) {
       return invalid(result.message || "تعذر إرسال رمز الاستعادة.", result.status >= 400 ? result.status : 400, result.errors);
     }
-    return NextResponse.json({ success: true, message: result.message, data: result.data });
+    return NextResponse.json({ success: true, message: result.message, data: { expires_in: result.data?.expires_in, destination: result.data?.destination } });
   }
 
   if (payload.action === "verify") {

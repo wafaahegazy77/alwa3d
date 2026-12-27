@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
+import { GuestCart, PendingGuestCart } from "@/components/GuestCart";
 import { DEFAULT_PRODUCT_IMAGE_URL, getCart, productImageUrl } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "سلة المشتريات | الوعد" };
 
 export default async function CartPage() {
   const token = (await cookies()).get("alwaad_access_token")?.value;
-  if (!token) redirect("/auth?next=/cart");
+  if (!token) return <SiteShell nav="solid"><GuestCart /></SiteShell>;
 
   const cart = await getCart(token);
   if (!cart) {
@@ -25,6 +25,7 @@ export default async function CartPage() {
   return (
     <SiteShell nav="solid">
       <main>
+        <PendingGuestCart />
         <section className="breadcrumb_pg pt-5 pb-0 bg_light"><div className="container"><div className="d-flex align-items-center gx-3"><a href="/" className="mx-3">الرئيسية</a><span>/</span><span className="mx-3 color_secondary">سلة التسوق</span></div></div></section>
         <section className="cart_pg section bg_light pt-5"><div className="container"><div className="cart_content"><div className="row g-4 cart_layout">
           <div className="col-lg-8"><div className="cart_items_card">

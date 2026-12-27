@@ -12,7 +12,7 @@ function Stars({ rating }: { rating: number }) {
   </span>;
 }
 
-export default function ProductReviews({ productId, loggedIn, initial }: { productId: number; loggedIn: boolean; initial: ReviewView | null }) {
+export default function ProductReviews({ productId, loggedIn, canReview, initial }: { productId: number; loggedIn: boolean; canReview?: boolean; initial: ReviewView | null }) {
   const router = useRouter();
   const [view, setView] = useState(initial);
   const [open, setOpen] = useState(false);
@@ -68,7 +68,7 @@ export default function ProductReviews({ productId, loggedIn, initial }: { produ
   const summary = view?.summary;
   return <section className="prod_reviews_sec section pt-4"><div className="container">
     <div className="reviews_heading"><h2 className="reviews_section_title fsz-35 fw-500">تقييمات العملاء</h2>
-      {loggedIn ? <button type="button" className="butn primary_border_butn" disabled={busy} onClick={() => { setOpen(!open); setMessage(""); }}>{open ? "إغلاق" : "اكتب تقييمك"}</button>
+      {loggedIn && canReview === false ? <span>التقييم غير متاح لهذا الحساب حاليًا.</span> : loggedIn ? <button type="button" className="butn primary_border_butn" disabled={busy} onClick={() => { setOpen(!open); setMessage(""); }}>{open ? "إغلاق" : "اكتب تقييمك"}</button>
         : <a className="butn primary_border_butn" href={`/auth?next=${encodeURIComponent(`/products/${productId}`)}`}>سجّل الدخول للتقييم</a>}
     </div>
     {open && <form className="product_review_form" onSubmit={submit}>

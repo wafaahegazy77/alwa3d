@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { quoteCart } from "@/lib/api/server";
+import { quoteCart, productImageUrl } from "@/lib/api/server";
 
 export async function POST(request: Request) {
   let payload: {
@@ -15,7 +15,7 @@ export async function POST(request: Request) {
   }
 
   const items = payload.items;
-  if (!Array.isArray(items) || items.some(item =>
+  if (!Array.isArray(items) || items.some(item => !item || typeof item !== "object" ||
     !Number.isInteger(Number(item.product_id)) || Number(item.product_id) < 1 ||
     !Number.isInteger(Number(item.package_id)) || Number(item.package_id) < 1 ||
     !Number.isInteger(Number(item.qty)) || Number(item.qty) < 1
@@ -29,5 +29,6 @@ export async function POST(request: Request) {
     qty: Number(item.qty),
   })), payload.coupon_code);
   if (!data) return NextResponse.json({ success: false, message: "تعذر التحقق من كود الخصم." }, { status: 502 });
+  data.items = data.items.map(item => ({ ...item, image: { original: productImageUrl(item.image) } }));
   return NextResponse.json({ success: true, data });
 }
