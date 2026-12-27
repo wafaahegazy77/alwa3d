@@ -14,9 +14,12 @@ import {
 
 export const metadata: Metadata = { title: "العناوين | الوعد" };
 
-export default async function ProfileAddressesPage() {
+export default async function ProfileAddressesPage({ searchParams }: { searchParams: Promise<{ from?: string; coupon?: string }> }) {
   const token = (await cookies()).get("alwaad_access_token")?.value;
   if (!token) redirect("/auth?next=/profile/addresses");
+  const query = await searchParams;
+  const fromCheckout = query.from === "checkout";
+  const checkoutHref = query.coupon ? `/checkout?coupon=${encodeURIComponent(query.coupon)}` : "/checkout";
 
   const [addresses, cities, labels, profile] = await Promise.all([
     getAddresses(token),
@@ -78,6 +81,7 @@ export default async function ProfileAddressesPage() {
 
             <div className="col-lg-8 col-xl-9">
               <div className="profile_addresses_content">
+                {fromCheckout && <p><a className="butn primary_border_butn" href={checkoutHref}>العودة لإتمام الطلب</a></p>}
                 <div className="addresses_hint"><span className="addresses_hint_icon"><i className="fa-light fa-circle-info"></i></span><p>العنوان الافتراضي هو العنوان الذي سيتم اختياره تلقائيًا عند إتمام الطلب.</p></div>
                 <div className="addresses_grid" id="addressesGrid">
                   {addresses.length ? addresses.map((address, index) => <AddressCard key={address.id} address={address} index={index} />) : (

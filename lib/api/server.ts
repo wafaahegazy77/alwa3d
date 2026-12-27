@@ -177,6 +177,43 @@ export type ApiAddress = {
 
 export type ApiAddressOption = { id: number; title: string };
 
+export type ApiPaymentMethod = {
+  id: number;
+  type: string;
+  title: string;
+  description?: string | null;
+  image?: ApiImage | null;
+  sort?: number;
+};
+
+export type ApiCheckoutSummary = {
+  cart: ApiCart;
+  address_id: number | null;
+  payment_methods: ApiPaymentMethod[];
+  can_place_order: boolean;
+  blockers: string[];
+};
+
+export type ApiCheckoutOrder = {
+  id: number;
+  number: string;
+  status: string;
+  status_label?: string;
+  created_at?: { iso?: string; human?: string; time?: string } | null;
+  total: number;
+  items_count: number;
+  city_name?: string | null;
+  delivery_eta_label?: string | null;
+  payment_status?: string;
+  payment_method?: ApiPaymentMethod | null;
+  items: Array<{ product_id: number; title: string; image?: ApiImage | null; package_title?: string; qty: number; unit_price: number; line_total: number }>;
+  address?: { label?: string; city_name?: string; area_name?: string; address_line?: string; recipient_phone?: string } | null;
+  totals?: { subtotal: number; coupon_discount: number; coupon_code?: string | null; delivery_fee: number; total: number };
+};
+
+export type ApiCheckoutStatus = { status: string; transaction_id?: number; order?: ApiCheckoutOrder | null };
+export type ApiCheckoutResult = { type: string; payment_url?: string; token?: string; transaction_id?: number; order?: ApiCheckoutOrder };
+
 type ApiEnvelope<T> = {
   success: boolean;
   message?: string | null;
@@ -252,7 +289,7 @@ async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: strin
   }
 }
 
-async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
+async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: string, body: unknown, accessToken?: string, idempotencyKey?: string): Promise<ApiMutationResult<T>> {
   const secret = process.env.ALWAAD_API_SECRET;
   if (!secret) {
     return { success: false, status: 500, message: "إعدادات الاتصال بالخادم غير مكتملة." };
@@ -264,7 +301,7 @@ async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: strin
         "Content-Type": "application/json",
         lang: process.env.ALWAAD_API_LANG || "ar",
         secret,
-        "Idempotency-Key": randomUUID(),
+        "Idempotency-Key": idempotencyKey || randomUUID(),
     };
     if (accessToken) headers.Authorization = `Bearer ${accessToken}`;
 
@@ -288,8 +325,8 @@ async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: strin
   }
 }
 
-export async function postApiData<T>(path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
-  return mutateApiData<T>("POST", path, body, accessToken);
+export async function postApiData<T>(path: string, body: unknown, accessToken?: string, idempotencyKey?: string): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("POST", path, body, accessToken, idempotencyKey);
 }
 
 export async function patchApiData<T>(path: string, body: unknown, accessToken: string): Promise<ApiMutationResult<T>> {
@@ -330,6 +367,36 @@ export async function getCustomerReviews(): Promise<ApiCustomerReview[] | null> 
 
 export async function getCart(accessToken: string): Promise<ApiCart | null> {
   return getApiData<ApiCart>("cart", undefined, accessToken);
+}
+
+export async function getCheckoutSummary(accessToken: string, addressId?: number, couponCode?: string): Promise<ApiCheckoutSummary | null> {
+  const summary = await getApiData<ApiCheckoutSummary>("checkout/summary", { address_id: addressId, coupon_code: couponCode }, accessToken);
+  if (summary?.cart?.items) {
+    summary.cart.items = summary.cart.items.map(item => ({ ...item, image: { original: productImageUrl(item.image) } }));
+  }
+  return summary;
+}
+
+export async function getCheckoutStatus(accessToken: string, token: string): Promise<ApiCheckoutStatus | null> {
+  return getApiData<ApiCheckoutStatus>(`checkout/${encodeURIComponent(token)}/status`, undefined, accessToken);
+}
+
+export async function getOrder(accessToken: string, id: number): Promise<ApiCheckoutOrder | null> {
+  return getApiData<ApiCheckoutOrder>(`orders/${id}`, undefined, accessToken);
+}
+
+export function checkoutPaymentUrl(value: string): string | null {
+  try {
+    const url = new URL(value);
+    const apiOrigin = new URL(apiBaseUrl()).origin;
+    if (url.hostname === "localhost" || url.hostname === "127.0.0.1") {
+      if (!url.pathname.startsWith("/api/v1/payments/")) return null;
+      return `${apiOrigin}${url.pathname}${url.search}`;
+    }
+    return url.protocol === "https:" ? url.toString() : null;
+  } catch {
+    return null;
+  }
 }
 
 export async function quoteCart(items: Array<{ product_id: number; package_id: number; qty: number }>, couponCode?: string | null): Promise<ApiCart | null> {
