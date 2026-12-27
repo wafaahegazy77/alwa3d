@@ -8719,10 +8719,24 @@ body.email-modal-open {
 
 
 .cancel_order_modal {
-    .modal-dialog {
-        width: calc(100% - 24px);
-        max-width: 558px;
-        margin: 1.5rem auto;
+    position: fixed;
+    inset: 0;
+    width: min(558px, calc(100vw - 24px));
+    max-width: none;
+    height: fit-content;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    margin: auto;
+    padding: 0;
+    overflow: auto;
+    border: 0;
+    border-radius: 23px;
+    background: #fff;
+    color: #171717;
+    direction: rtl;
+
+    &::backdrop {
+        background: rgba(20, 28, 23, .45);
     }
 
     .modal-content {
@@ -8908,11 +8922,6 @@ body.email-modal-open {
     }
 
     @media (max-width: 575.98px) {
-        .modal-dialog {
-            width: calc(100% - 20px);
-            margin: 10px auto;
-        }
-
         .modal-content {
             border-radius: 18px;
         }

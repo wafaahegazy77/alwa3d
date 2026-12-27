@@ -42,11 +42,11 @@ export default function CancelOrder({ orderId, number }: { orderId: number; numb
 
   return <>
     <button type="button" className="butn text-danger border-danger fw-500 py-2" onClick={() => { setError(""); dialog.current?.showModal(); }}>إلغاء الطلب</button>
-    <dialog ref={dialog} className="cancel_order_modal" style={{ border: 0, padding: 0, background: "transparent", width: "min(558px, calc(100% - 24px))", maxHeight: "90vh" }} onCancel={event => { if (busy) event.preventDefault(); }}>
-      <div className="modal-dialog" style={{ width: "100%", margin: 0 }}><div className="modal-content"><div className="modal-body">
+    <dialog ref={dialog} className="cancel_order_modal" aria-labelledby="cancel-order-title" aria-describedby="cancel-order-description" onCancel={event => { if (busy) event.preventDefault(); }}>
+      <div className="modal-content"><div className="modal-body">
         <button type="button" className="cancel_order_close" aria-label="إغلاق" disabled={busy} onClick={() => dialog.current?.close()}><i className="fa-light fa-xmark"></i></button>
-        <div className="cancel_order_icon"><i className="fa-light fa-ban"></i></div><h2>إلغاء الطلب <span>{number}</span></h2>
-        <p className="cancel_order_desc">تأكيد الإلغاء لا يمكن التراجع عنه.</p>
+        <div className="cancel_order_icon"><i className="fa-light fa-ban"></i></div><h2 id="cancel-order-title">إلغاء الطلب <span>{number}</span></h2>
+        <p id="cancel-order-description" className="cancel_order_desc">تأكيد الإلغاء لا يمكن التراجع عنه.</p>
         <form onSubmit={submit}><fieldset className="cancel_order_reasons"><legend>سبب الإلغاء</legend>{reasons.map(([value, label]) => <label className="cancel_reason_option" key={value}>
           <input type="radio" name="reason" value={value} required checked={reason === value} onChange={() => setReason(value)} /><span>{label}</span>
         </label>)}</fieldset>
@@ -54,7 +54,7 @@ export default function CancelOrder({ orderId, number }: { orderId: number; numb
           {error && <p role="alert" className="is_error">{error}</p>}
           <div className="cancel_order_actions"><button type="button" className="btn cancel_order_back" disabled={busy} onClick={() => dialog.current?.close()}>تراجع</button><button type="submit" className="btn cancel_order_confirm" disabled={busy}>{busy ? "جارٍ الإلغاء…" : "تأكيد الإلغاء"}</button></div>
         </form>
-      </div></div></div>
+      </div></div>
     </dialog>
   </>;
 }
