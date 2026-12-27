@@ -117,12 +117,35 @@ export type ApiCustomerReview = {
   initial?: string | null;
 };
 
+export type ApiCartItem = {
+  id: number | null;
+  product_id: number;
+  package_id: number;
+  title: string;
+  image?: ApiImage | null;
+  category?: string | null;
+  package_title?: string | null;
+  unit_price: number;
+  qty: number;
+  line_total: number;
+  is_available?: boolean;
+};
+
 export type ApiCart = {
-  items?: Array<{ id: number; qty: number }>;
-  totals?: {
-    items_count?: number;
-    units_count?: number;
+  items: ApiCartItem[];
+  totals: {
+    items_count: number;
+    units_count: number;
+    subtotal: number;
+    discount: number;
+    delivery_fee: number | null;
+    is_free_delivery: boolean;
+    total: number;
   };
+  coupon?: { code: string; type: string; value: number; discount: number } | null;
+  coupon_error?: string | null;
+  free_delivery?: { enabled: boolean; threshold: number; remaining: number };
+  min_order?: { amount: number; is_met: boolean };
 };
 
 export type ApiUserProfile = {
@@ -307,6 +330,14 @@ export async function getCustomerReviews(): Promise<ApiCustomerReview[] | null> 
 
 export async function getCart(accessToken: string): Promise<ApiCart | null> {
   return getApiData<ApiCart>("cart", undefined, accessToken);
+}
+
+export async function quoteCart(items: Array<{ product_id: number; package_id: number; qty: number }>, couponCode?: string | null): Promise<ApiCart | null> {
+  const result = await postApiData<ApiCart>("cart/quote", {
+    items,
+    coupon_code: couponCode?.trim() || null,
+  });
+  return result.success ? result.data ?? null : null;
 }
 
 export async function getMyProfile(accessToken: string): Promise<ApiUserProfile | null> {

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import { getProduct, productImageUrl } from "@/lib/api/server";
@@ -17,8 +18,9 @@ function formatPrice(value: number): string {
 
 export default async function ApiProductPage({ params }: ProductPageProps) {
   const { id } = await params;
-  const product = await getProduct(id);
+  const [product, cookieStore] = await Promise.all([getProduct(id), cookies()]);
   if (!product) notFound();
+  const isLoggedIn = Boolean(cookieStore.get("alwaad_access_token")?.value);
 
   const image = productImageUrl(product.image);
   const selectedPackage = product.packages?.find((item) => item.package_id === product.default_package_id) ?? product.packages?.[0];
@@ -78,11 +80,11 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
                     {selectedPackage && (
                       <div className="product_price_row">
                         <div className="product_price">
-                          <span className="current_price fsz-30">{formatPrice(selectedPackage.price)}</span>{" "}
+                          <span className="current_price fsz-30" data-product-current-price="">{formatPrice(selectedPackage.price)}</span>{" "}
                           <span className="currency fsz-25">ر.س</span>{" "}
-                          {selectedPackage.price_before_discount != null && <del className="old_price fsz-20">{formatPrice(selectedPackage.price_before_discount)} ر.س</del>}
+                          <del className="old_price fsz-20" data-product-old-price="" hidden={selectedPackage.price_before_discount == null}>{selectedPackage.price_before_discount != null ? `${formatPrice(selectedPackage.price_before_discount)} ر.س` : ""}</del>
                         </div>
-                        {!!selectedPackage.discount_percent && <span className="discount_badge fsz-13">خصم {selectedPackage.discount_percent}%</span>}
+                        <span className="discount_badge fsz-13" data-product-discount="" hidden={!selectedPackage.discount_percent}>{selectedPackage.discount_percent ? `خصم ${selectedPackage.discount_percent}%` : ""}</span>
                       </div>
                     )}
                     {product.packages && product.packages.length > 0 && (
@@ -90,20 +92,28 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
                         <h6 className="package_title fsz-17">العبوات المتاحة</h6>
                         <div className="package_choices">
                           {product.packages.map((item) => (
-                            <div className="package_choice" key={item.package_id}>
+                            <label className="package_choice" key={item.package_id}>
+                              <input type="radio" name="product_package" value={item.package_id} data-product-package="" data-package-id={item.package_id} data-price={item.price} data-old-price={item.price_before_discount ?? ""} data-discount={item.discount_percent ?? ""} defaultChecked={item.package_id === selectedPackage?.package_id} />
                               <span className="package_choice_content">
                                 <strong>{item.title}</strong>{" "}
                                 <span>{formatPrice(item.price)} ر.س</span>
                               </span>
-                            </div>
+                            </label>
                           ))}
                         </div>
                       </div>
                     )}
                     <div className="product_actions">
-                      <a href="/auth" className="product_action_btn add_to_cart_btn">
-                        <i className="fa-light fa-cart-shopping"></i>{" "}سجّل الدخول للإضافة إلى السلة
-                      </a>
+                      {selectedPackage && (isLoggedIn ? (
+                        <button type="button" className="product_action_btn add_to_cart_btn" data-add-to-cart="" data-product-id={product.id} data-package-id={selectedPackage.package_id}>
+                          <i className="fa-light fa-cart-shopping"></i>{" "}أضف للسلة
+                        </button>
+                      ) : (
+                        <a href={`/auth?next=${encodeURIComponent(`/products/${product.id}`)}`} className="product_action_btn add_to_cart_btn">
+                          <i className="fa-light fa-cart-shopping"></i>{" "}سجّل الدخول للإضافة إلى السلة
+                        </a>
+                      ))}
+                      <p className="product_cart_message" id="productCartMessage" aria-live="polite" hidden></p>
                     </div>
                   </div>
                 </div>
