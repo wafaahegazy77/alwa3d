@@ -139,6 +139,21 @@ export type ApiUserProfile = {
   } | null;
 };
 
+export type ApiAddress = {
+  id: number;
+  label: string;
+  city: { id: number; title: string };
+  area: { id: number; title: string };
+  address: string;
+  use_account_phone: boolean;
+  recipient_phone?: string | null;
+  is_default: boolean;
+  delivery_fee?: number | null;
+  delivery_eta_label?: string | null;
+};
+
+export type ApiAddressOption = { id: number; title: string };
+
 type ApiEnvelope<T> = {
   success: boolean;
   message?: string | null;
@@ -214,7 +229,7 @@ async function getApiData<T>(path: string, query?: ApiQuery, accessToken?: strin
   }
 }
 
-async function mutateApiData<T>(method: "POST" | "PATCH", path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
+async function mutateApiData<T>(method: "POST" | "PATCH" | "DELETE", path: string, body: unknown, accessToken?: string): Promise<ApiMutationResult<T>> {
   const secret = process.env.ALWAAD_API_SECRET;
   if (!secret) {
     return { success: false, status: 500, message: "إعدادات الاتصال بالخادم غير مكتملة." };
@@ -233,7 +248,7 @@ async function mutateApiData<T>(method: "POST" | "PATCH", path: string, body: un
     const response = await fetch(`${apiBaseUrl()}/api/v1/${path}`, {
       method,
       headers,
-      body: JSON.stringify(body),
+      ...(body === undefined ? {} : { body: JSON.stringify(body) }),
       cache: "no-store",
     });
     const result = await response.json().catch(() => null) as (Partial<ApiEnvelope<T>> & { errors?: unknown }) | null;
@@ -256,6 +271,10 @@ export async function postApiData<T>(path: string, body: unknown, accessToken?: 
 
 export async function patchApiData<T>(path: string, body: unknown, accessToken: string): Promise<ApiMutationResult<T>> {
   return mutateApiData<T>("PATCH", path, body, accessToken);
+}
+
+export async function deleteApiData<T>(path: string, accessToken: string): Promise<ApiMutationResult<T>> {
+  return mutateApiData<T>("DELETE", path, undefined, accessToken);
 }
 
 export async function getProducts(query?: ProductQuery): Promise<ApiProduct[] | null> {
@@ -292,6 +311,22 @@ export async function getCart(accessToken: string): Promise<ApiCart | null> {
 
 export async function getMyProfile(accessToken: string): Promise<ApiUserProfile | null> {
   return getApiData<ApiUserProfile>("users/me", undefined, accessToken);
+}
+
+export async function getAddresses(accessToken: string): Promise<ApiAddress[] | null> {
+  return getApiData<ApiAddress[]>("addresses", undefined, accessToken);
+}
+
+export async function getAddressLabels(accessToken: string): Promise<Array<{ label: string }> | null> {
+  return getApiData<Array<{ label: string }>>("addresses/labels", undefined, accessToken);
+}
+
+export async function getCities(accessToken: string): Promise<ApiAddressOption[] | null> {
+  return getApiData<ApiAddressOption[]>("cities", { per_page: 100 }, accessToken);
+}
+
+export async function getAreas(accessToken: string, cityId: number): Promise<ApiAddressOption[] | null> {
+  return getApiData<ApiAddressOption[]>("areas", { city_id: cityId, per_page: 100 }, accessToken);
 }
 
 export function productImageUrl(image?: ApiImage | string | null): string | null {
