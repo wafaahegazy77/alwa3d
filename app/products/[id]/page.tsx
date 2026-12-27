@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
+import { WishlistButton } from "@/components/WishlistProvider";
 import { getProduct, productImageUrl } from "@/lib/api/server";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
@@ -104,6 +105,7 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
                       </div>
                     )}
                     <div className="product_actions">
+                      <WishlistButton productId={product.id} className="product_icon_btn fav_butn" />
                       {selectedPackage && (isLoggedIn ? (
                         <button type="button" className="product_action_btn add_to_cart_btn" data-add-to-cart="" data-product-id={product.id} data-package-id={selectedPackage.package_id}>
                           <i className="fa-light fa-cart-shopping"></i>{" "}أضف للسلة

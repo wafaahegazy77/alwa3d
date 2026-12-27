@@ -8717,6 +8717,19 @@ body.email-modal-open {
     overflow: hidden;
 }
 
+.wishlist_notice {
+    position: fixed;
+    z-index: 1100;
+    inset-inline-start: 20px;
+    bottom: 20px;
+    max-width: calc(100vw - 40px);
+    padding: 12px 20px;
+    border-radius: 12px;
+    background: #304b3d;
+    color: #fff;
+    box-shadow: 0 6px 24px rgba(0, 0, 0, .15);
+}
+
 
 .cancel_order_modal {
     position: fixed;

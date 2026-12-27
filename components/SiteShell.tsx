@@ -2,6 +2,7 @@ import SiteNav, { type NavVariant } from "./SiteNav";
 import SiteFooter from "./SiteFooter";
 import ProgressWrap from "./ProgressWrap";
 import SiteBehaviors from "./SiteBehaviors";
+import { WishlistProvider } from "./WishlistProvider";
 
 /**
  * Page frame matching the supplied HTML:
@@ -20,7 +21,7 @@ export default function SiteShell({
   outside?: React.ReactNode;
 }) {
   return (
-    <>
+    <WishlistProvider>
       <SiteNav variant={nav} />
       <div id="smooth-wrapper">
         <div id="smooth-content">
@@ -31,6 +32,6 @@ export default function SiteShell({
       <ProgressWrap />
       {outside}
       <SiteBehaviors />
-    </>
+    </WishlistProvider>
   );
 }

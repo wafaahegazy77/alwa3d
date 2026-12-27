@@ -26,6 +26,7 @@ export type ApiProduct = {
   origin?: string | null;
   image?: ApiImage | null;
   is_featured?: boolean;
+  is_in_wishlist?: boolean;
   main_category?: { id: number; title: string } | null;
   sub_category?: { id: number; title: string } | null;
   packages?: ApiPackage[];
@@ -443,6 +444,20 @@ export async function quoteCart(items: Array<{ product_id: number; package_id: n
 
 export async function getMyProfile(accessToken: string): Promise<ApiUserProfile | null> {
   return getApiData<ApiUserProfile>("users/me", undefined, accessToken);
+}
+
+export type ApiWishlistToggle = { product_id: number; is_in_wishlist: boolean; wishlist_count: number };
+
+export async function getWishlist(accessToken: string): Promise<ApiProduct[] | null> {
+  const products = new Map<number, ApiProduct>();
+  for (let page = 1; page <= 1000; page++) {
+    const items = await getApiData<ApiProduct[]>("wishlist", { page, per_page: 100 }, accessToken);
+    if (!Array.isArray(items)) return null;
+    const previousSize = products.size;
+    for (const item of items) products.set(item.id, item);
+    if (items.length === 0 || products.size === previousSize) return [...products.values()];
+  }
+  return null;
 }
 
 export async function getAddresses(accessToken: string): Promise<ApiAddress[] | null> {

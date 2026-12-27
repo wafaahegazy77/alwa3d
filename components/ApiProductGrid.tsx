@@ -1,4 +1,5 @@
 import { DEFAULT_PRODUCT_IMAGE_URL, productImageUrl, type ApiProduct } from "@/lib/api/server";
+import { WishlistButton } from "./WishlistProvider";
 
 function formatPrice(value: number): string {
   return new Intl.NumberFormat("ar-SA", { minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
@@ -17,9 +18,7 @@ export function ApiProductCard({ product }: { product: ApiProduct }) {
         <a href={`/products/${product.id}`} aria-label={`عرض ${product.title}`}>
           <img src={image} className="prodImg secImg" alt={product.title} />
         </a>
-        <a href={`/products/${product.id}`} className="fav_butn butn sm_butn white_butn" aria-label={`عرض ${product.title}`}>
-          <i className="fa-light fa-heart"></i>
-        </a>
+        <WishlistButton productId={product.id} />
         {!!product.discount_percent && (
           <span className="badge py-2 px-3 bg_secondary radius-20 text-white">خصم {product.discount_percent}%</span>
         )}
