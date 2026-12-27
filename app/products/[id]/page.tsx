@@ -3,7 +3,8 @@ import { cookies } from "next/headers";
 import { notFound } from "next/navigation";
 import SiteShell from "@/components/SiteShell";
 import { WishlistButton } from "@/components/WishlistProvider";
-import { getProduct, productImageUrl } from "@/lib/api/server";
+import ProductReviews from "@/components/ProductReviews";
+import { getProduct, getProductReviews, productImageUrl } from "@/lib/api/server";
 
 type ProductPageProps = { params: Promise<{ id: string }> };
 
@@ -22,6 +23,7 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
   const [product, cookieStore] = await Promise.all([getProduct(id), cookies()]);
   if (!product) notFound();
   const isLoggedIn = Boolean(cookieStore.get("alwaad_access_token")?.value);
+  const reviews = await getProductReviews(product.id);
 
   const image = productImageUrl(product.image);
   const selectedPackage = product.packages?.find((item) => item.package_id === product.default_package_id) ?? product.packages?.[0];
@@ -133,6 +135,7 @@ export default async function ApiProductPage({ params }: ProductPageProps) {
             )}
           </div>
         </section>
+        <ProductReviews productId={product.id} loggedIn={isLoggedIn} initial={reviews} />
       </main>
     </SiteShell>
   );

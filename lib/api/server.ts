@@ -344,8 +344,23 @@ export async function postApiData<T>(path: string, body: unknown, accessToken?: 
   return mutateApiData<T>("POST", path, body, accessToken, idempotencyKey);
 }
 
-export async function getApiResult<T>(path: string, accessToken: string): Promise<ApiMutationResult<T>> {
+export async function getApiResult<T>(path: string, accessToken?: string): Promise<ApiMutationResult<T>> {
   return mutateApiData<T>("GET", path, undefined, accessToken);
+}
+
+export type ApiProductReview = { id: number; customer_name: string; customer_initial?: string | null; rating: number; comment?: string | null; created_at?: string | null };
+export type ReviewSummary = { average: number; count: number; distribution: Record<string, number> };
+export type ReviewPagination = { current_page: number; per_page: number; total: number; last_page: number; has_more_pages: boolean };
+
+export async function getProductReviews(id: number, page = 1) {
+  const result = await getApiResult<ApiProductReview[]>(`products/${id}/reviews?page=${page}&per_page=10`);
+  const meta = result.meta as { summary?: ReviewSummary; pagination?: ReviewPagination } | undefined;
+  if (!result.success || !Array.isArray(result.data)) return null;
+  return {
+    reviews: result.data,
+    summary: meta?.summary ?? null,
+    pagination: meta?.pagination ?? { current_page: page, per_page: 10, total: result.data.length, last_page: page, has_more_pages: false },
+  };
 }
 
 export type ApiNotification = {
