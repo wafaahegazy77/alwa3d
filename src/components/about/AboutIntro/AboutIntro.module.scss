@@ -1,0 +1,79 @@
+.about_pg {
+
+  .txt_box {
+    position: relative;
+    z-index: 2;
+    padding-block: 35px
+  }
+
+  :global(.secImg) {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 25px rgba(48, 75, 61, .08));
+    animation: aboutImageFloat 5s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  @keyframes aboutImageFloat {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+
+    50% {
+      transform: translateY(-10px);
+    }
+  }
+
+  @media (min-width: 992px) {
+    :global(.row) {
+      min-height: 650px;
+    }
+
+    .txt_box {
+      padding-block: 45px;
+    }
+
+    :global(.secImg) {
+      padding: 15px;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .txt_box {
+      padding-block: 15px 25px;
+    }
+
+    :global(.secImg) {
+      width: 85%;
+      margin-inline: auto;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    padding-block: 20px;
+
+    .txt_box {
+      padding-block: 10px 20px;
+
+      :global(.title) {
+        margin-bottom: 10px;
+        font-size: 35px;
+      }
+    }
+
+    :global(.secImg) {
+      width: 100%;
+      padding: 5px;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    :global(.secImg) {
+      animation: none;
+    }
+  }
+}
+

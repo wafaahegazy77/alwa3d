@@ -1,0 +1,229 @@
+.footer {
+  background-color: #14211A;
+  color: #fff;
+
+  :global(.row) {
+    row-gap: 35px;
+  }
+
+  .footer_info {
+    .footer_newsletter {
+      margin-top: 24px;
+      display: none;
+      h6 { margin-bottom: 10px; color: #fff; font-size: 16px; }
+      form { display: flex; gap: 6px; }
+      input {
+        min-width: 0;
+        width: 100%;
+        padding: 9px 10px;
+        border: 1px solid #ffffff40;
+        border-radius: 8px;
+        background: #ffffff12;
+        color: #fff;
+        font-size: 13px;
+      }
+      input::placeholder { color: #ffffffa6; }
+      button {
+        padding: 9px 12px;
+        border: 0;
+        border-radius: 8px;
+        background: #e1a43a;
+        color: #14211a;
+        font-size: 13px;
+        font-weight: 700;
+      }
+    }
+    .footer_logo {
+      display: inline-flex;
+      margin-bottom: 20px;
+
+      img {
+        width: 75px;
+        height: 75px;
+        object-fit: contain;
+      }
+    }
+
+    .footer_desc {
+      margin: 0;
+      color: #ffffffa6;
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .footer_social {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 20px;
+
+      a {
+        width: 45px;
+        height: 45px;
+        border: 1px solid #ffffff30;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        text-decoration: none;
+        transition: all .3s linear;
+
+        i {
+          font-size: 14px;
+        }
+
+        &:hover {
+          border-color: #fff ;
+          color: #fff !important;
+        }
+      }
+    }
+  }
+
+  .footer_links {
+    .footer_title {
+      position: relative;
+      width: fit-content;
+      margin-bottom: 35px;
+      padding-bottom: 10px;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    ul {
+      padding: 0;
+      margin: 0;
+      list-style: none;
+
+      li {
+        margin-bottom: 18px;
+
+        &:last-child {
+          margin-bottom: 0;
+        }
+
+        a {
+          display: inline-flex;
+          align-items: center;
+          gap: 15px;
+          color: #ffffffa6;
+          font-size: 17px;
+          text-decoration: none;
+          transition: all .3s linear;
+
+          &:hover {
+            padding-inline: 10px;
+            color: var(--secondary) !important;
+          }
+        }
+      }
+    }
+
+    &.footer_contact {
+      ul {
+        li {
+          a {
+            i {
+              width: 17px;
+              color: var(--secondary);
+              text-align: center;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .footer_bottom {
+    margin-top: 45px;
+    padding-top: 22px;
+    border-top: 1px solid #ffffff1c;
+
+    p {
+      margin: 0;
+      color: #ffffffa6;
+      font-size: 16px;
+      line-height: 1.8;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    padding: 50px 0 20px;
+
+    .footer_info {
+      .footer_logo {
+        img {
+          width: 60px;
+          height: 60px;
+        }
+      }
+    }
+
+    .footer_bottom {
+      margin-top: 35px;
+    }
+  }
+
+  @media (max-width: 575.98px) {
+    padding: 40px 0 20px;
+
+    :global(.row) {
+      row-gap: 30px;
+    }
+
+    .footer_info {
+      .footer_desc {
+        font-size: 13px;
+      }
+
+      .footer_social {
+        margin-top: 15px;
+
+        a {
+          width: 34px;
+          height: 34px;
+        }
+      }
+    }
+
+    .footer_links {
+      .footer_title {
+        margin-bottom: 18px;
+        font-size: 15px;
+      }
+
+      ul {
+        li {
+          margin-bottom: 10px;
+
+          a {
+            font-size: 13px;
+          }
+        }
+      }
+    }
+
+    .footer_bottom {
+      margin-top: 30px;
+      padding-top: 18px;
+
+      p {
+        font-size: 11px;
+      }
+    }
+  }
+}
+
+.public_form_message {
+  margin: 10px 0 0;
+  color: #367044;
+  font-size: 14px;
+  &:global(.is_error) { color: #b63b27; }
+}
+
+.footer .public_form_message {
+  color: #c5e9ca;
+  &:global(.is_error) { color: #ffb5a7; }
+}

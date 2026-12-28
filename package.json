@@ -6,7 +6,10 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "export:preview": "PREVIEW_EXPORT=1 NEXT_PUBLIC_PREVIEW_MPA=1 next build && node scripts/postexport.mjs out"
+    "export:preview": "PREVIEW_EXPORT=1 NEXT_PUBLIC_PREVIEW_MPA=1 next build && node scripts/postexport.mjs out",
+    "test": "node --test src/tests/*.test.mjs",
+    "check:env": "node scripts/check-env.mjs",
+    "typecheck": "tsc --noEmit"
   },
   "dependencies": {
     "@fancyapps/ui": "^5.0.36",

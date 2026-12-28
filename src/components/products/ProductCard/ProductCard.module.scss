@@ -1,0 +1,87 @@
+@use "../../../styles/mixins" as *;
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: calc(100% - 25px);
+  margin-bottom: 25px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  background-color: #fff;
+  transition: box-shadow var(--speed-base) var(--ease-out), border-color var(--speed-fast);
+}
+
+.media {
+  position: relative;
+  flex: 0 0 280px;
+  height: 280px;
+  overflow: hidden;
+  border-radius: var(--radius-card) var(--radius-card) 0 0;
+
+  > a {
+    display: block;
+    height: 100%;
+    transition: none; // GSAP drives this element during the reveal.
+  }
+
+  img { transition: transform var(--speed-base) var(--ease-out); }
+
+  :global(.fav_butn) {
+    position: absolute;
+    top: 10px;
+    inset-inline-end: 10px;
+    z-index: 3;
+
+    &:global(.active) {
+      background-color: var(--primary);
+      color: #fff;
+    }
+  }
+
+  :global(.badge) {
+    position: absolute;
+    top: 15px;
+    inset-inline-start: 10px;
+  }
+}
+
+.body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+
+// Long names stop at two lines. The action row stays at the bottom of every card.
+.title {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.rating i {
+  margin-inline-end: 3px;
+  color: var(--color-rating);
+}
+
+.price { font-size: 1.25rem; line-height: 1.2; }
+
+.action {
+  margin-top: auto;
+  padding-top: 1rem;
+}
+
+@include hover {
+  .card:hover {
+    border-color: transparent;
+    box-shadow: var(--shadow-card);
+
+    .media img { transform: scale(1.05) rotate(1.5deg); }
+  }
+}
+
+@include reduced-motion {
+  .card, .media img { transition: none; }
+  .card:hover .media img { transform: none; }
+}

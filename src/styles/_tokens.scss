@@ -1,0 +1,23 @@
+/* Design tokens. --primary and --secondary stay in _global.scss. */
+:root {
+    --color-surface: #F7F3EA;
+    --color-surface-strong: #F2ECDF;
+    --color-surface-warm: #FDF0E1;
+    --color-border: #E3DBCB;
+    --color-text: #4F4A40;
+    --color-muted: #888;
+    --color-primary-dark: #14211A;
+    --color-rating: #E4A93A;
+
+    --radius-card: 15px;
+    --radius-panel: 20px;
+    --radius-stage: 50px;
+    --radius-pill: 99px;
+
+    --shadow-card: 0 18px 38px -18px rgba(31, 51, 40, .32);
+
+    --ease-out: cubic-bezier(.22, 1, .36, 1);
+    --ease-in-out: cubic-bezier(.7, 0, .2, 1);
+    --speed-fast: .3s;
+    --speed-base: .55s;
+}

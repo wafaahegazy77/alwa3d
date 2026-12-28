@@ -1,0 +1,170 @@
+@mixin styles {
+.profile_panel {
+  padding: 25px 27px;
+  border: 1px solid #E1DDD3;
+  border-radius: 11px;
+  background: #fff;
+
+  .profile_panel_head {
+    margin-bottom: 22px;
+
+    h2 {
+      margin: 0 0 5px;
+      color: var(--primary);
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: #77766F;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+  }
+
+  .profile_form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    :global(.auth_field) {
+      > label {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 15px;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 700;
+      }
+
+      :global(.auth_input_wrap) {
+        input {
+          height: 55px;
+          padding-inline: 15px;
+
+          &[readonly] {
+            cursor: default;
+            background: #F7F6F2;
+          }
+        }
+      }
+    }
+
+    :global(.auth_password_toggle) {
+      inset-inline-end: 8px;
+      inset-inline-start: unset;
+    }
+
+    .profile_email_row {
+      display: flex;
+      align-items: stretch;
+      gap: 10px;
+
+      :global(.auth_input_wrap) {
+        min-width: 0;
+        flex: 1;
+      }
+
+      .profile_outline_btn {
+        flex: 0 0 auto;
+        padding: 0 18px;
+        border: 1px solid #E1DDD3;
+        border-radius: 10px;
+        background: #fff;
+        color: var(--primary);
+        font-size: 13px;
+        font-weight: 700;
+        transition: border-color .25s ease, background-color .25s ease;
+
+        &:hover {
+          border-color: var(--primary);
+          background: #E8EEE9;
+        }
+      }
+    }
+
+    .profile_save_btn {
+      display: inline-flex;
+      width: fit-content;
+      min-width: 190px;
+      min-height: 50px;
+      align-items: center;
+      justify-content: center;
+      align-self: flex-start;
+      padding: 12px 22px;
+      border: 0;
+      border-radius: 10px;
+      background: #3E5D4C;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .25s ease;
+
+      &:hover {
+        background: var(--primary);
+      }
+    }
+
+    @media (max-width: 479.98px) {
+      .profile_email_row {
+        flex-direction: column;
+
+        .profile_outline_btn {
+          min-height: 45px;
+        }
+      }
+
+      .profile_save_btn {
+        width: 100%;
+      }
+    }
+  }
+}
+
+.profile_phone :global(.auth_input_wrap) {
+  display: flex;
+  align-items: stretch;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid #E1DDD3;
+  border-radius: 11px;
+  background: #FAF9F6;
+
+  &:focus-within {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(48, 75, 61, .07);
+  }
+
+  input {
+    height: 53px;
+    border: 0 !important;
+    background: transparent;
+    box-shadow: none !important;
+  }
+
+  .profile_phone_code {
+    display: flex;
+    align-items: center;
+    padding-inline: 14px;
+    border-inline-start: 1px solid #E1DDD3;
+    background: #F0EEE8;
+    color: #77766F;
+    font-size: 14px;
+    font-weight: 700;
+  }
+}
+
+@media (max-width: 767.98px) {
+.profile_panel {
+  padding: 21px 17px;
+}
+}
+
+@media (max-width: 575.98px) {
+  .profile_form :global(.auth_input_wrap) input:has(+ :global(.auth_password_toggle)) { padding-inline: 13px 44px; }
+}
+
+}

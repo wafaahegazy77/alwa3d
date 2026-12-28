@@ -1,0 +1,48 @@
+@use "../../../styles/mixins" as *;
+
+.banner {
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 800px;
+  background-color: var(--color-surface);
+
+  @include below-lg { min-height: 440px; }
+}
+
+.frame {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background-color: var(--color-primary-dark);
+
+  // Keeps the copy readable over any CMS footage. The copy sits on the right.
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, rgba(10, 14, 11, .62), rgba(10, 14, 11, .12) 62%);
+
+    @include below-lg { background: rgba(0, 0, 17, .47); }
+  }
+}
+
+.media {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.title {
+  line-height: 1.25;
+
+  @include below-lg { font-size: 36px !important; } // Outranks the .fsz-65 helper.
+}
+
+.mask {
+  display: block;
+  overflow: hidden;
+  padding-block: .12em;
+
+  > span { display: block; }
+}

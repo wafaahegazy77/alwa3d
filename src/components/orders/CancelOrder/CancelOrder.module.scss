@@ -1,0 +1,252 @@
+.cancel_order_modal {
+  position: fixed;
+  inset: 0;
+  width: min(558px, calc(100vw - 24px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 23px;
+  background: #fff;
+  color: #171717;
+  direction: rtl;
+
+  &::backdrop {
+    background: rgba(20, 28, 23, .45);
+  }
+
+  .cancel_order_close {
+    position: absolute;
+    z-index: 2;
+    top: 21px;
+    inset-inline-end: 22px;
+    display: grid;
+    width: 28px;
+    height: 28px;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #171717;
+    font-size: 21px;
+    cursor: pointer;
+    transition: color .2s ease;
+
+    &:hover {
+      color: #B63B27;
+    }
+  }
+
+  :global(.modal-body) {
+    padding: 29px;
+  }
+
+  .cancel_order_icon {
+    display: grid;
+    width: 68px;
+    height: 68px;
+    margin: 0 0 17px auto;
+    place-items: center;
+    border-radius: 50%;
+    background: #FBE8E4;
+    color: #B63B27;
+    font-size: 23px;
+  }
+
+  h2 {
+    margin: 0 0 9px;
+    color: #171717;
+    font-size: 21px;
+    font-weight: 800;
+    line-height: 1.6;
+
+    span {
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+  }
+
+  .cancel_order_desc {
+    margin: 0 0 23px;
+    color: #817A70;
+    font-size: 14px;
+    line-height: 1.9;
+  }
+
+  .cancel_order_reasons {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0 0 17px;
+    padding: 0;
+    border: 0;
+
+    legend {
+      float: none;
+      width: 100%;
+      margin: 0 0 10px;
+      color: #171717;
+      font-size: 15px;
+      font-weight: 700;
+    }
+  }
+
+  .cancel_reason_option {
+    display: flex;
+    min-height: 55px;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 15px;
+    border: 1px solid #E1DDD3;
+    border-radius: 15px;
+    background: #fff;
+    color: #171717;
+    font-size: 14px;
+    line-height: 1.7;
+    cursor: pointer;
+    transition: border-color .2s ease, background-color .2s ease;
+
+    input {
+      width: 16px;
+      height: 16px !important;
+      flex: 0 0 16px;
+      margin: 0;
+      accent-color: #3E5D4C;
+      cursor: pointer;
+    }
+
+    &:has(input:checked) {
+      border-color: #3E5D4C;
+      background: #E8EEE9;
+    }
+
+    &:focus-within {
+      outline: 2px solid rgba(62, 93, 76, .18);
+      outline-offset: 2px;
+    }
+  }
+
+  .cancel_order_note {
+    min-height: 88px;
+    padding: 14px;
+    border: 1px solid #E1DDD3;
+    border-radius: 12px;
+    color: #171717;
+    font-size: 14px;
+    resize: vertical;
+
+    &::placeholder {
+      color: #817A70;
+    }
+
+    &:focus {
+      border-color: #3E5D4C;
+      box-shadow: 0 0 0 3px rgba(62, 93, 76, .1);
+    }
+  }
+
+  .cancel_order_actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 16px;
+
+    :global(.btn) {
+      display: inline-flex;
+      min-width: 0;
+      min-height: 53px;
+      flex: 1 1 0;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 700;
+      transition: background-color .2s ease, border-color .2s ease;
+    }
+
+    .cancel_order_back {
+      border: 1px solid #E1DDD3;
+      background: #fff;
+      color: #171717;
+
+      &:hover {
+        border-color: #B7AA95;
+        background: #F7F6F2;
+      }
+    }
+
+    .cancel_order_confirm {
+      border: 1px solid #A83B24;
+      background: #A83B24;
+      color: #fff;
+
+      &:hover {
+        border-color: #872D1B;
+        background: #872D1B;
+      }
+    }
+  }
+
+  @media (max-width: 575.98px) {
+
+    :global(.modal-body) {
+      padding: 23px 17px 17px;
+    }
+
+    .cancel_order_close {
+      top: 14px;
+      inset-inline-start: 14px;
+    }
+
+    .cancel_order_icon {
+      width: 56px;
+      height: 56px;
+      margin-bottom: 13px;
+      font-size: 20px;
+    }
+
+    h2 {
+      font-size: 19px;
+    }
+
+    .cancel_order_desc {
+      margin-bottom: 19px;
+      font-size: 12px;
+    }
+
+    .cancel_reason_option {
+      min-height: 49px;
+      padding: 10px 12px;
+      font-size: 13px;
+    }
+
+    .cancel_order_actions {
+      gap: 9px;
+
+      :global(.btn) {
+        min-height: 47px;
+        padding-inline: 9px;
+        font-size: 13px;
+      }
+    }
+  }
+}
+
+.trigger {
+  border: 1px solid #E8C2BA;
+  background: #fff;
+  color: #B63B27;
+
+  &:hover { background: #FBE8E4; }
+}
+
+fieldset.cancel_order_reasons { min-width: 0; padding: 0; border: 0; }
+
+@media (max-width: 575.98px) {
+  dialog.cancel_order_modal { border-radius: 18px; }
+}

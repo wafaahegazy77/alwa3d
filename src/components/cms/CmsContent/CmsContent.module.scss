@@ -1,0 +1,9 @@
+
+
+// No specificity of its own, so a page's own text styles win.
+:where(.content) {
+  overflow-wrap: anywhere;
+
+  h2, h3, h4 { margin: 1em 0 .5em; }
+  p, ul, ol { margin-bottom: 1em; }
+}

@@ -1,0 +1,31 @@
+.pages {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 2rem;
+
+  a, span {
+    display: grid;
+    place-items: center;
+    min-width: 42px;
+    height: 42px;
+    padding-inline: 8px;
+    border-radius: 21px;
+    color: var(--primary);
+  }
+
+  a {
+    border: 1px solid var(--color-border);
+    background: #fff;
+
+    &:hover, &:focus-visible { border-color: var(--primary); }
+
+    &[aria-current] {
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #fff !important; // Outranks the global a:hover colour.
+    }
+  }
+}

@@ -1,0 +1,324 @@
+.profile_sec {
+  overflow: unset;
+}
+
+.profile_sidebar {
+  position: sticky;
+  top: 25px;
+  padding: 18px;
+  border: 1px solid #E1DDD3;
+  border-radius: 11px;
+  background: #fff;
+
+  .profile_user {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 4px 0 18px;
+    border-bottom: 1px solid #E1DDD3;
+
+    .profile_avatar {
+      display: grid;
+      width: 60px;
+      height: 60px;
+      flex: 0 0 60px;
+      place-items: center;
+      border-radius: 50%;
+      background: #3E5D4C;
+      color: #fff;
+      font-size: 25px;
+      font-weight: 700;
+    }
+
+    .profile_user_info {
+      min-width: 0;
+
+      h2 {
+        margin: 0 0 4px;
+        color: var(--primary);
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      p {
+        margin: 0;
+        color: #77766F;
+        font-size: 12px;
+        overflow-wrap: anywhere;
+      }
+    }
+  }
+
+  .profile_menu {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding-block: 10px 15px;
+    border-bottom: 1px solid #E1DDD3;
+
+    .profile_menu_link {
+      display: flex;
+      min-height: 48px;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 13px;
+      border-radius: 10px;
+      color: #171717;
+      font-size: 16px;
+      transition: color .25s ease, background-color .25s ease;
+
+      > i {
+        width: 22px;
+        color: #77766F;
+        font-size: 18px;
+        text-align: center;
+      }
+
+      &:hover,
+      &:global(.active) {
+        background: #E8EEE9;
+        color: var(--primary);
+
+        > i {
+          color: var(--primary);
+        }
+      }
+
+      .profile_badge {
+        display: grid;
+        width: 27px;
+        height: 27px;
+        margin-inline-start: auto;
+        place-items: center;
+        border-radius: 50%;
+        background: #F0EEE8;
+        color: var(--primary);
+        font-size: 12px;
+
+        &.profile_badge_gold {
+          background: #92703E;
+          color: #fff;
+        }
+      }
+    }
+  }
+
+  .profile_logout {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 17px 13px 2px;
+    color: #B63B27;
+    font-size: 16px;
+    font-weight: 700;
+
+    i {
+      font-size: 17px;
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    padding: 13px;
+  }
+
+  @media (max-width: 767.98px) {
+    position: static;
+
+    .profile_menu {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+
+      .profile_menu_link {
+        gap: 7px;
+        padding-inline: 8px;
+        font-size: 12px;
+      }
+    }
+
+    .profile_logout {
+      padding-top: 14px;
+    }
+  }
+}
+
+.profile_main {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 22px;
+
+  .profile_welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 25px 30px;
+    border-radius: 10px;
+    background: var(--primary);
+    color: #fff;
+
+    h1 {
+      margin: 0 0 5px;
+      font-size: 27px;
+      font-weight: 700;
+    }
+
+    p {
+      margin: 0;
+      color: rgba(255, 255, 255, .8);
+      font-size: 14px;
+      line-height: 1.9;
+    }
+
+    .profile_shop_btn {
+      display: inline-flex;
+      min-height: 48px;
+      flex: 0 0 auto;
+      align-items: center;
+      justify-content: center;
+      padding: 0 20px;
+      border-radius: 9px;
+      background: #3E5D4C;
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      transition: background-color .25s ease;
+
+      &:hover {
+        background: var(--secondary);
+      }
+    }
+  }
+
+  .profile_stats {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 15px;
+
+    .profile_stat_card {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 14px;
+      padding: 18px;
+      border: 1px solid #E1DDD3;
+      border-radius: 11px;
+      background: #fff;
+      color: var(--primary);
+      transition: border-color .25s ease, transform .25s ease;
+
+      &:hover {
+        transform: translateY(-2px);
+        border-color: #B9C5BB;
+      }
+
+      .profile_stat_icon {
+        display: grid;
+        width: 54px;
+        height: 54px;
+        flex: 0 0 54px;
+        place-items: center;
+        border-radius: 15px;
+        background: #E8EEE9;
+        color: #3E5D4C;
+        font-size: 21px;
+      }
+
+      .profile_stat_info {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        gap: 3px;
+
+        strong {
+          color: var(--primary);
+          font-size: 27px;
+          line-height: 1.1;
+        }
+
+        span {
+          color: #77766F;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+
+  @media (max-width: 991.98px) {
+    .profile_stats {
+      .profile_stat_card {
+        gap: 10px;
+        padding: 13px;
+
+        .profile_stat_icon {
+          width: 43px;
+          height: 43px;
+          flex-basis: 43px;
+          font-size: 18px;
+        }
+
+        .profile_stat_info {
+          strong {
+            font-size: 23px;
+          }
+        }
+      }
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    .profile_welcome {
+      padding: 22px 20px;
+
+      h1 {
+        font-size: 23px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+
+      .profile_shop_btn {
+        min-height: 42px;
+      }
+    }
+
+    .profile_stats {
+      grid-template-columns: 1fr;
+
+      .profile_stat_card {
+        padding: 13px 16px;
+      }
+    }
+
+
+  }
+
+  @media (max-width: 479.98px) {
+    .profile_welcome {
+      align-items: flex-start;
+      flex-direction: column;
+      gap: 15px;
+    }
+  }
+}
+@media (max-width: 767.98px) {.profile_sec {
+    padding-block: 30px;
+  }
+}
+
+.profile_sidebar { top: calc(var(--site-nav-height) + 16px) !important; }
+
+// The same page frame spacing as the login page.
+.profile_sec { padding-top: 125px; }
+
+@media (max-width: 991.98px) {
+  .profile_sec { padding-block: 105px 40px; }
+}
+
+@media (max-width: 767.98px) {
+  .profile_sec { padding-bottom: 30px; }
+}
+
+// The country code sits inside the phone field.
+

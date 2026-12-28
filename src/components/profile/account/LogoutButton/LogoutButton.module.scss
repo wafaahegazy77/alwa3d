@@ -1,0 +1,148 @@
+.logout_modal {
+
+  .logout_modal_body {
+    position: relative;
+    display: flex;
+    align-items: center;
+    flex-direction: column;
+    padding: 34px 28px 27px;
+    text-align: center;
+  }
+
+  .logout_modal_close {
+    position: absolute;
+    inset-block-start: 15px;
+    inset-inline-end: 15px;
+    display: grid;
+    width: 35px;
+    height: 35px;
+    place-items: center;
+    border: 0;
+    border-radius: 9px;
+    background: transparent;
+    color: #625E55;
+    font-size: 21px;
+    transition: background .2s ease, color .2s ease;
+
+    &:hover {
+      background: #F4F2EC;
+      color: var(--primary);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 3px;
+    }
+  }
+
+  .logout_modal_icon {
+    display: grid;
+    width: 66px;
+    height: 66px;
+    place-items: center;
+    margin-bottom: 19px;
+    border: 1px solid #F0DCD5;
+    border-radius: 19px;
+    background: #FBEEEA;
+    color: #B63B27;
+    font-size: 26px;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--primary);
+    font-size: 20px;
+    font-weight: 800;
+    line-height: 1.8;
+  }
+
+  p {
+    margin: 10px 0 25px;
+    color: #817A70;
+    font-size: 13px;
+    line-height: 2;
+  }
+
+  .logout_modal_actions {
+    display: flex;
+    width: 100%;
+    gap: 10px;
+  }
+
+  .logout_modal_btn {
+    display: inline-flex;
+    min-width: 0;
+    min-height: 46px;
+    flex: 1;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 10px 12px;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 3px;
+    }
+  }
+
+  .logout_modal_cancel {
+    border-color: #E1DDD3;
+    background: #FFFFFF;
+    color: #302F29;
+
+    &:hover {
+      border-color: #C9C4B8;
+      background: #F7F6F2;
+    }
+  }
+
+  .logout_modal_confirm {
+    background: #B63B27;
+    color: #FFFFFF;
+
+    &:hover {
+      background: #982E1D;
+    }
+
+    &:disabled {
+      cursor: not-allowed;
+      opacity: .6;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .logout_modal_body {
+      padding: 30px 17px 20px;
+    }
+
+    .logout_modal_icon {
+      width: 58px;
+      height: 58px;
+      font-size: 23px;
+    }
+
+    h2 {
+      font-size: 18px;
+    }
+
+    .logout_modal_actions {
+      flex-direction: column;
+    }
+
+    .logout_modal_btn {
+      width: 100%;
+      min-height: 44px;
+    }
+  }
+}
+
+dialog.logout_modal {
+  width: min(440px, calc(100vw - 24px));
+  border: 1px solid #E5E1D8;
+  border-radius: 20px;
+}

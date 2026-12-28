@@ -1,0 +1,28 @@
+.carousel {
+  --slides: 1;
+  --gap: 15px;
+
+  @media (min-width: 640px) { --slides: 2; --gap: 20px; }
+  @media (min-width: 768px) { --slides: 3; }
+  @media (min-width: 1024px) { --slides: 4; }
+
+  // The final slide size before Swiper loads, so nothing jumps when it starts.
+  &:not(:global(.swiper-container-initialized)) .slide {
+    width: calc((100% - var(--gap) * (var(--slides) - 1)) / var(--slides));
+    margin-inline-end: var(--gap);
+  }
+}
+
+.track { align-items: stretch; }
+
+.slide {
+  display: flex;
+  height: auto;
+
+  > * { width: 100%; }
+}
+
+.lightArrows {
+  :global(.swiper-button-next),
+  :global(.swiper-button-prev) { background-color: #fff; }
+}

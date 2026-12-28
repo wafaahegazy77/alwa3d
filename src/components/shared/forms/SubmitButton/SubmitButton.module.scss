@@ -1,0 +1,57 @@
+.auth_submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 55px;
+  margin-top: 1px;
+  padding: 13px 20px;
+  border: 1px solid var(--primary);
+  border-radius: 11px;
+  background-color: var(--primary);
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  transition:
+  background-color .3s ease,
+  border-color .3s ease,
+  box-shadow .3s ease;
+  cursor: pointer;
+
+  i {
+    font-size: 14px;
+    transition: transform .3s ease;
+  }
+
+  &:hover {
+    border-color: var(--secondary);
+    background-color: var(--secondary);
+    box-shadow: 0 8px 20px rgba(36, 59, 48, .12);
+
+    i {
+      transform: translateX(-4px);
+    }
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--secondary);
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 575.98px) {
+
+  .auth_submit {
+    min-height: 50px;
+    font-size: 14px;
+  }
+}
+
+.spinner { animation: spin .8s linear infinite; }
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner { animation-duration: 3s; }
+}

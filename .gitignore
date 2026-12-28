@@ -4,4 +4,5 @@ node_modules
 .next-development
 out
 .env.local
+*.tsbuildinfo
 .env.*.local

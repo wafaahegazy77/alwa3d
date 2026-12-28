@@ -1,0 +1,43 @@
+.bg_light {
+    background-color: #F7F3EA ;
+}
+
+[type="tel"], [type="url"], [type="email"], [type="number"]{
+    direction: inherit;
+}
+
+/**********************************************
+    Start Edit Media screens 
+**********************************************/
+@media screen and (max-width: 991px) {
+    .order_md_1 {
+        order: -1;
+    }
+
+    .section .sec_head .p { font-size: 13px !important; }
+
+    .section .sec_head  .title {
+        font-size: 25px !important;
+    }
+
+    .section .arrows .swiper-button-next, 
+    .section .arrows .swiper-button-prev {
+        width: 30px !important;
+        height: 30px !important;
+    }
+}
+
+:root { --site-nav-height: 96px; }
+
+#smooth-content.site-content--solid {
+    padding-top: var(--site-nav-height);
+
+    main > .breadcrumb_pg:first-child { padding-top: clamp(20px, 3vw, 32px) !important; }
+    main > .auth_sec:first-child { padding-top: max(24px, calc(125px - var(--site-nav-height))); }
+}
+
+#categories { scroll-margin-top: calc(var(--site-nav-height) + 16px); }
+
+@media (max-width: 991.98px) {
+    :root { --site-nav-height: 72px; }
+}

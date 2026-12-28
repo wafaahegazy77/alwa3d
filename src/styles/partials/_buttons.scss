@@ -1,0 +1,64 @@
+.butn {
+    position: relative;
+    padding: .7rem 1.7rem;
+    width: fit-content;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    font-size: 16px;
+    border: 1px solid transparent;
+    border-radius: 25px;
+    &.sm_butn {
+        padding: 0;
+        width: 35px;
+        height: 35px;
+    }
+    &.th-50 {
+        padding: 0;
+        width: 50px;
+    }
+    &.primary_butn {
+        background-color: var(--primary);
+        color: #fff;
+    }
+    &.primary_border_butn {
+        border: 1px solid var(--primary);
+        color: var(--primary);
+        background-color: transparent;
+    }
+    &.secondary_butn {
+        background-color: var(--secondary);
+        color: #fff;
+    }
+    &.secondary_border_butn {
+        border: 1px solid var(--secondary);
+        color: var(--secondary);
+        background-color: transparent;
+    }
+    &.white_butn {
+        background-color: #fff;
+        color: var(--primary);
+    }
+    &.white_border_butn {
+        background-color: transparent;
+        color: #fff;
+        border: 1px solid #fff;
+    }
+    &.white_butn_op5 {
+        background-color: rgba($color: #fff, $alpha: .05);
+        color: #fff;
+    }
+
+    &:hover,
+    &:focus-visible {
+        background-color: #14211A;
+        border: 1px solid #14211A;
+        color: #fff !important;
+    }
+    &:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 3px;
+    }
+}
+

@@ -1,0 +1,187 @@
+.section {
+  position: relative;
+  padding: clamp(56px, 6vw, 104px) 0;
+  background: radial-gradient(ellipse at 95% 0%, #f9f5e9 0%, transparent 46%), #f2ecdf;
+  color: var(--primary);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(220px, .8fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(36px, 6vw, 104px);
+}
+
+.intro {
+  position: sticky;
+  top: 100px;
+  padding-block: 8px;
+
+  h2 {
+    margin: 8px 0 12px;
+    color: var(--primary);
+    font-size: clamp(30px, 3vw, 48px);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  p {
+    max-width: 32ch;
+    margin: 0;
+    color: #595d50;
+    font-size: 17px;
+    line-height: 1.9;
+  }
+}
+
+.symbol {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 22px;
+  border: 1px solid #47604c;
+  border-radius: 18px;
+  background: var(--primary);
+  color: #eac78a;
+  box-shadow: 0 10px 20px rgba(31, 51, 40, .12);
+
+  svg { width: 31px; height: 31px; }
+}
+
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  color: #86500f;
+  font-size: 14px;
+  font-weight: 600;
+
+  &::before { content: ""; width: 22px; height: 2px; border-radius: 2px; background: var(--secondary); }
+}
+
+.contactLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  margin-top: 24px;
+  padding: 9px 15px;
+  border: 1px solid #c5bba6;
+  border-radius: 99px;
+  color: var(--primary);
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+  svg { width: 20px; height: 20px; transition: transform .2s ease; }
+  &:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+  &:hover svg { transform: translateX(-3px); }
+}
+
+.items { display: grid; gap: 12px; min-width: 0; }
+
+.item {
+  overflow: hidden;
+  border: 1px solid #e0d8c8;
+  border-radius: 20px;
+  background: #fffdf8;
+  transition: border-color .22s ease, box-shadow .22s ease, background-color .22s ease;
+
+  &:hover { border-color: #c9b994; }
+  &[data-open="true"] {
+    border-color: #c9b383;
+    background: #fffefb;
+    box-shadow: 0 12px 30px -18px rgba(31, 51, 40, .3), inset -3px 0 var(--secondary);
+  }
+  &[data-open="true"] .toggle { background: var(--primary); border-color: var(--primary); color: #fff; }
+  &[data-open="true"] .toggle::after { opacity: 0; transform: translate(-50%, -50%) rotate(90deg); }
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 70px;
+  width: 100%;
+  padding: 15px clamp(18px, 2vw, 30px);
+  border: 0;
+  background: transparent;
+  color: var(--primary);
+  text-align: start;
+  font-size: clamp(18px, 1.45vw, 23px);
+  font-weight: 700;
+  line-height: 1.5;
+  list-style: none;
+  cursor: pointer;
+
+}
+
+.toggle {
+  position: relative;
+  flex: 0 0 34px;
+  width: 34px;
+  height: 34px;
+  border: 1px solid #d9cfbb;
+  border-radius: 50%;
+  background: #f5f0e5;
+  color: var(--primary);
+  transition: background-color .22s ease, color .22s ease, border-color .22s ease;
+
+  &::before, &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transform: translate(-50%, -50%);
+  }
+  &::after { transform: translate(-50%, -50%) rotate(90deg); transition: transform .22s ease, opacity .22s ease; }
+}
+
+.answerPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition: grid-template-rows .36s cubic-bezier(.22, 1, .36, 1), visibility 0s linear .36s;
+}
+
+.item[data-open="true"] .answerPanel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition: grid-template-rows .36s cubic-bezier(.22, 1, .36, 1), visibility 0s;
+}
+
+.answerInner { min-height: 0; overflow: hidden; }
+
+.answer {
+  padding: 0 clamp(18px, 2vw, 30px) 21px;
+  color: #50594e;
+  font-size: 16px;
+  line-height: 1.95;
+
+  p { max-width: 72ch; margin: 0; }
+}
+
+.question:focus-visible, .contactLink:focus-visible {
+  outline: 3px solid #a66615;
+  outline-offset: -3px;
+  border-radius: 14px;
+}
+
+@media (max-width: 767.98px) {
+  .layout { grid-template-columns: 1fr; gap: 24px; }
+  .intro { position: static; }
+  .symbol { width: 48px; height: 48px; margin-bottom: 14px; border-radius: 14px; }
+  .contactLink { margin-top: 14px; }
+  .question { min-height: 62px; }
+  .item { border-radius: 16px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item, .toggle, .toggle::after, .contactLink, .contactLink svg, .answerPanel,
+  .item[data-open="true"] .answerPanel { transition: none; }
+}

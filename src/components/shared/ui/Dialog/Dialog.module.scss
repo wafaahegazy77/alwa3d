@@ -1,0 +1,24 @@
+.dialog {
+  position: fixed;
+  inset: 0;
+  width: min(var(--dialog-width, 558px), calc(100vw - 24px));
+  max-width: none;
+  height: fit-content;
+  max-height: calc(100dvh - 24px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  border-radius: var(--radius-panel);
+  background: #fff;
+  color: #171717;
+  direction: rtl;
+  box-shadow: 0 24px 70px rgba(31, 51, 40, .2);
+
+  &::backdrop { background: rgba(20, 28, 23, .5); }
+
+  :focus-visible { outline: 2px solid var(--secondary); outline-offset: 2px; }
+}
+
+.body { position: relative; }

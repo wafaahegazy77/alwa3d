@@ -1,0 +1,1070 @@
+.profile_addresses_content {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+
+  .addresses_hint {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 17px;
+    border: 1px solid #E1DDD3;
+    border-radius: 11px;
+    background: #F7F6F2;
+
+    .addresses_hint_icon {
+      display: grid;
+      width: 36px;
+      height: 36px;
+      flex: 0 0 36px;
+      place-items: center;
+      border-radius: 10px;
+      background: #E8EEE9;
+      color: var(--primary);
+      font-size: 17px;
+    }
+
+    p {
+      margin: 0;
+      color: #625E55;
+      font-size: 13px;
+      line-height: 1.9;
+    }
+  }
+
+  .addresses_grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .address_card {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    padding: 20px;
+    border: 1px solid #E1DDD3;
+    border-radius: 13px;
+    background: #fff;
+    transition: border-color .25s ease, box-shadow .25s ease, transform .25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: #B8C8BD;
+      box-shadow: 0 10px 26px rgba(35, 53, 43, .055);
+    }
+
+    &.address_card_default {
+      border-color: var(--primary);
+      box-shadow: inset 0 0 0 1px var(--primary);
+    }
+
+    .address_card_top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 17px;
+      border-bottom: 1px solid #EEECE6;
+    }
+
+    .address_card_identity {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .address_card_icon {
+      display: grid;
+      width: 46px;
+      height: 46px;
+      flex: 0 0 46px;
+      place-items: center;
+      border-radius: 13px;
+      background: #E8EEE9;
+      color: var(--primary);
+      font-size: 19px;
+    }
+
+    .address_card_title {
+      display: flex;
+      min-width: 0;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      h2 {
+        margin: 0;
+        color: #252820;
+        font-size: 17px;
+        font-weight: 800;
+        line-height: 1.6;
+        overflow-wrap: anywhere;
+      }
+
+      .address_default_badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 5px 9px;
+        border-radius: 20px;
+        background: var(--primary);
+        color: #fff;
+        font-size: 10px;
+        font-weight: 700;
+        white-space: nowrap;
+
+        i {
+          font-size: 9px;
+        }
+      }
+
+      .address_type_label {
+        display: inline-block;
+        color: #817A70;
+        font-size: 11px;
+        line-height: 1.7;
+      }
+    }
+
+    .address_card_number {
+      color: #C7C1B6;
+      font-size: 12px;
+      font-weight: 700;
+      direction: ltr;
+      unicode-bidi: isolate;
+    }
+
+    .address_card_body {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 17px 0;
+
+      .address_city {
+        display: flex;
+        align-items: flex-start;
+        gap: 8px;
+        margin: 0;
+        color: #302F29;
+        font-size: 14px;
+        font-weight: 700;
+        line-height: 1.8;
+
+        i {
+          flex: 0 0 auto;
+          margin-top: 4px;
+          color: var(--secondary);
+          font-size: 15px;
+        }
+      }
+
+      .address_street {
+        margin: 0;
+        color: #817A70;
+        font-size: 13px;
+        line-height: 1.9;
+        overflow-wrap: anywhere;
+      }
+
+      .address_recipient {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-top: 3px;
+
+        .address_recipient_icon {
+          display: grid;
+          width: 34px;
+          height: 34px;
+          flex: 0 0 34px;
+          place-items: center;
+          border-radius: 9px;
+          background: #F7F6F2;
+          color: var(--primary);
+          font-size: 14px;
+        }
+
+        > div {
+          display: flex;
+          min-width: 0;
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .address_meta_label {
+          color: #817A70;
+          font-size: 11px;
+        }
+
+        a {
+          width: fit-content;
+          color: #302F29;
+          font-size: 13px;
+          font-weight: 600;
+          direction: ltr;
+          unicode-bidi: isolate;
+          transition: color .2s ease;
+
+          &:hover {
+            color: var(--secondary);
+          }
+        }
+      }
+    }
+
+    .address_card_shipping {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: auto;
+      padding: 13px 14px;
+      border-radius: 10px;
+      background: #F7F6F2;
+    }
+
+    .address_shipping_item {
+      display: flex;
+      min-width: 0;
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: 5px;
+
+      span {
+        color: #817A70;
+        font-size: 11px;
+        line-height: 1.6;
+      }
+
+      strong {
+        color: #302F29;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.7;
+        white-space: nowrap;
+      }
+    }
+
+    .address_shipping_divider {
+      width: 1px;
+      height: 31px;
+      flex: 0 0 1px;
+      background: #DEDAD0;
+    }
+
+    .address_card_actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+      padding-top: 13px;
+      border-top: 1px solid #EEECE6;
+    }
+
+    .address_action_btn {
+      display: inline-flex;
+      min-width: 0;
+      min-height: 34px;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 7px 8px;
+      border: 1px solid transparent;
+      border-radius: 7px;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: background .2s ease, color .2s ease, border-color .2s ease;
+
+      i {
+        flex: 0 0 auto;
+        font-size: 14px;
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 3px;
+      }
+    }
+
+    .address_edit_btn {
+      color: var(--primary);
+      margin-inline-end: auto;
+      &:hover {
+        background: #E8EEE9;
+      }
+    }
+
+    .address_default_btn {
+      margin-inline-start: auto;
+      color: #817A70;
+
+      &:hover {
+        background: #F7F6F2;
+        color: var(--primary);
+      }
+    }
+
+    .address_delete_btn {
+      color: #B63B27;
+
+      &:hover {
+        background: #FBE9E6;
+      }
+    }
+  }
+
+  .address_add_card {
+    display: flex;
+    min-width: 0;
+    min-height: 260px;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 11px;
+    padding: 24px;
+    border: 1px dashed #B8C8BD;
+    border-radius: 13px;
+    background: transparent;
+    color: var(--primary);
+    text-align: center;
+    cursor: pointer;
+    transition: border-color .25s ease, background .25s ease, transform .25s ease;
+
+    &:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      background: #F1F4F0;
+    }
+
+    .address_add_icon {
+      display: grid;
+      width: 52px;
+      height: 52px;
+      place-items: center;
+      border-radius: 50%;
+      background: #E8EEE9;
+      color: var(--primary);
+      font-size: 21px;
+      transition: background .25s ease, color .25s ease;
+    }
+
+    strong {
+      color: var(--primary);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.7;
+    }
+
+    > span:last-child {
+      color: #817A70;
+      font-size: 12px;
+      line-height: 1.8;
+    }
+
+    &:hover {
+      .address_add_icon {
+        background: var(--primary);
+        color: #fff;
+      }
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--secondary);
+      outline-offset: 4px;
+    }
+  }
+
+  @media (max-width: 1199.98px) {
+    gap: 20px;
+
+    .addresses_grid {
+      gap: 15px;
+    }
+
+    .address_card {
+      padding: 17px;
+
+      .address_card_shipping {
+        gap: 9px;
+        padding: 12px 10px;
+      }
+
+      .address_shipping_item {
+        strong {
+          font-size: 11px;
+        }
+      }
+
+      .address_card_actions {
+        gap: 4px;
+      }
+
+      .address_action_btn {
+        gap: 5px;
+        padding-inline: 6px;
+        font-size: 11px;
+      }
+    }
+  }
+
+  @media (max-width: 991.98px) {
+
+    .addresses_grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media (max-width: 767.98px) {
+    gap: 17px;
+
+    .addresses_hint {
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px;
+
+      .addresses_hint_icon {
+        width: 32px;
+        height: 32px;
+        flex-basis: 32px;
+        font-size: 15px;
+      }
+
+      p {
+        font-size: 12px;
+      }
+    }
+
+    .addresses_grid {
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    .address_card {
+      padding: 17px;
+
+      .address_card_top {
+        padding-bottom: 14px;
+      }
+
+      .address_card_icon {
+        width: 42px;
+        height: 42px;
+        flex-basis: 42px;
+        border-radius: 11px;
+        font-size: 17px;
+      }
+
+      .address_card_title {
+        h2 {
+          font-size: 16px;
+        }
+      }
+
+      .address_card_body {
+        gap: 9px;
+        padding: 14px 0;
+
+        .address_city {
+          font-size: 13px;
+        }
+
+        .address_street {
+          font-size: 12px;
+        }
+      }
+
+      .address_card_shipping {
+        padding: 12px;
+      }
+
+      .address_card_actions {
+        gap: 5px;
+      }
+
+      .address_action_btn {
+        min-height: 36px;
+        padding: 7px;
+        font-size: 12px;
+      }
+    }
+
+    .address_add_card {
+      min-height: 185px;
+      padding: 20px;
+    }
+  }
+
+  @media (max-width: 420px) {
+
+    .address_card {
+      padding: 14px 12px;
+
+      .address_card_number {
+        font-size: 10px;
+      }
+
+      .address_card_shipping {
+        align-items: stretch;
+        gap: 8px;
+        padding: 10px 8px;
+      }
+
+      .address_shipping_item {
+        span {
+          font-size: 10px;
+        }
+
+        strong {
+          font-size: 10px;
+        }
+      }
+
+      .address_card_actions {
+        gap: 3px;
+      }
+
+      .address_action_btn {
+        gap: 4px;
+        padding: 6px 5px;
+        font-size: 10px;
+
+        i {
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+.address_modal {
+
+  .address_modal_header {
+    position: relative;
+    display: flex;
+    min-height: 88px;
+    align-items: center;
+    padding: 22px 28px;
+    border-bottom: 1px solid #E5E1D8;
+
+    h2 {
+      margin: 0;
+      padding-inline-end: 45px;
+      color: var(--primary);
+      font-size: 21px;
+      font-weight: 800;
+      line-height: 1.6;
+    }
+
+    .address_modal_close {
+      position: absolute;
+      inset-block-start: 50%;
+      inset-inline-end: 22px;
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      transform: translateY(-50%);
+      border: 0;
+      border-radius: 10px;
+      background: transparent;
+      color: #1B2021;
+      font-size: 23px;
+      transition: background-color .25s ease, color .25s ease;
+
+      &:hover {
+        background-color: #F4F2EC;
+        color: var(--primary);
+      }
+
+      &:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 3px;
+      }
+    }
+  }
+
+  .address_modal_body {
+    max-height: calc(100dvh - 210px);
+    overflow-y: auto;
+    padding: 24px 26px;
+    scrollbar-width: thin;
+    scrollbar-color: #C9C4B8 transparent;
+  }
+
+  .address_form_group {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: 9px;
+
+    .address_form_label {
+      margin: 0;
+      color: #1B2021;
+      font-size: 13px;
+      font-weight: 700;
+      line-height: 1.7;
+    }
+
+    .address_form_control {
+      width: 100%;
+      min-height: 52px;
+      padding: 12px 15px;
+      border: 1px solid #E1DDD3;
+      border-radius: 12px;
+      background-color: #FBFAF7;
+      color: #1B2021;
+      font-size: 14px;
+      box-shadow: none;
+      transition: border-color .2s ease, background-color .2s ease, box-shadow .2s ease;
+
+      &::placeholder {
+        color: #999286;
+        opacity: 1;
+      }
+
+      &:hover {
+        border-color: #C8C1B5;
+      }
+
+      &:focus {
+        border-color: var(--primary);
+        background-color: #FFFFFF;
+        box-shadow: 0 0 0 3px rgba(31, 51, 40, .09);
+        outline: 0;
+      }
+    }
+  }
+
+  .address_name_group {
+    .address_name_options {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+
+      .address_name_option {
+        min-height: 39px;
+        padding: 7px 15px;
+        border: 1px solid #E1DDD3;
+        border-radius: 30px;
+        background-color: #FFFFFF;
+        color: #383A35;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all .2s ease;
+
+        &:hover {
+          border-color: var(--primary);
+          color: var(--primary);
+        }
+
+        &:global(.active) {
+          border-color: var(--primary);
+          background-color: #E8EEE9;
+          color: var(--primary);
+        }
+      }
+    }
+  }
+
+  .address_form_row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+
+    .address_select_wrap {
+      position: relative;
+
+      &::after {
+        position: absolute;
+        inset-inline-end: 16px;
+        top: 50%;
+        width: 7px;
+        height: 7px;
+        transform: translateY(-70%) rotate(45deg);
+        border-inline-end: 1.5px solid #756F65;
+        border-bottom: 1.5px solid #756F65;
+        content: "";
+        pointer-events: none;
+      }
+
+      .address_form_control {
+        padding-inline-end: 38px;
+        appearance: none;
+        cursor: pointer;
+      }
+    }
+  }
+
+  .address_shipping_info {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 16px;
+    border: 1px solid #DDE7DF;
+    border-radius: 12px;
+    background-color: #E8EEE9
+  }
+
+  .address_phone_box {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    padding: 15px;
+    border: 1px solid #E1DDD3;
+    border-radius: 13px;
+    background-color: #F8F7F3;
+
+    .address_phone_toggle {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+
+      .address_switch {
+        position: relative;
+        display: inline-flex;
+        width: 56px;
+        height: 32px;
+        flex: 0 0 56px;
+
+        input {
+          position: absolute;
+          width: 1px;
+          height: 1px;
+          opacity: 0;
+
+          &:checked + .address_switch_slider {
+            background-color: var(--primary);
+
+            &::before {
+              transform: translateX(24px);
+            }
+          }
+
+          &:focus-visible + .address_switch_slider {
+            outline: 2px solid var(--secondary);
+            outline-offset: 3px;
+          }
+        }
+
+        .address_switch_slider {
+          position: absolute;
+          inset: 0;
+          border-radius: 30px;
+          background-color: #D0CABD;
+          cursor: pointer;
+          transition: background-color .2s ease;
+
+          &::before {
+            position: absolute;
+            top: 4px;
+            inset-inline-end: 4px;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background-color: #FFFFFF;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, .12);
+            content: "";
+            transition: transform .2s ease;
+          }
+        }
+      }
+
+      .address_phone_toggle_text {
+        display: flex;
+        min-width: 0;
+        flex: 1;
+        flex-direction: column;
+        gap: 5px;
+
+        strong {
+          color: #1B2021;
+          font-size: 13px;
+          font-weight: 700;
+          line-height: 1.8;
+        }
+
+        > span {
+          color: #817A70;
+          font-size: 12px;
+          direction: ltr;
+          text-align: right;
+        }
+      }
+    }
+
+    .address_recipient_phone_field {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      padding-top: 14px;
+      border-top: 1px solid #E1DDD3;
+
+      &[hidden] {
+        display: none !important;
+      }
+    }
+  }
+
+  .address_default_checkbox {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    color: #625E55;
+    font-size: 13px;
+    line-height: 1.8;
+    cursor: pointer;
+
+    > input {
+      position: absolute;
+      width: 1px;
+      height: 0px !important;
+      opacity: 0;
+
+      &:checked + .address_custom_checkbox {
+        border-color: var(--primary);
+        background-color: var(--primary);
+        color: #FFFFFF;
+
+        i {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      &:focus-visible + .address_custom_checkbox {
+        outline: 2px solid var(--secondary);
+        outline-offset: 3px;
+      }
+    }
+
+    .address_custom_checkbox {
+      display: grid;
+      width: 19px;
+      height: 19px;
+      flex: 0 0 19px;
+      place-items: center;
+      border: 1px solid #CFC9BD;
+      border-radius: 5px;
+      background-color: #FFFFFF;
+      color: #FFFFFF;
+      transition: background-color .2s ease, border-color .2s ease;
+
+      i {
+        font-size: 11px;
+        opacity: 0;
+        transform: scale(.7);
+        transition: opacity .2s ease, transform .2s ease;
+      }
+    }
+  }
+
+  .address_modal_footer {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 17px 26px;
+    border-top: 1px solid #E5E1D8;
+    background-color: #FFFFFF;
+
+    .address_modal_btn {
+      display: inline-flex;
+      min-width: 92px;
+      min-height: 47px;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 19px;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 700;
+      line-height: 1.6;
+      transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+
+      &:focus-visible {
+        outline: 2px solid var(--secondary);
+        outline-offset: 3px;
+      }
+    }
+
+    .address_modal_cancel {
+      border-color: #E1DDD3;
+      background-color: #FFFFFF;
+      color: #1B2021;
+
+      &:hover {
+        border-color: #C9C4B8;
+        background-color: #F7F6F2;
+      }
+    }
+
+    .address_modal_save {
+      background-color: var(--primary);
+      color: #FFFFFF;
+
+      &:hover {
+        background-color: #304B3B;
+      }
+
+      &:disabled {
+        cursor: not-allowed;
+        opacity: .6;
+      }
+    }
+  }
+
+  @media (max-width: 767.98px) {
+
+    .address_modal_header {
+      min-height: 74px;
+      padding: 19px 20px;
+
+      h2 {
+        font-size: 18px;
+      }
+
+      .address_modal_close {
+        inset-inline-end: 14px;
+        width: 34px;
+        height: 34px;
+        font-size: 21px;
+      }
+    }
+
+    .address_modal_body {
+      max-height: calc(100dvh - 175px);
+      padding: 20px 17px;
+    }
+
+    .address_form_row {
+      gap: 11px;
+    }
+
+    .address_shipping_info {
+      gap: 10px;
+      padding: 12px
+    }
+
+    .address_phone_box {
+      padding: 12px;
+
+      .address_phone_toggle {
+        gap: 11px;
+
+        .address_phone_toggle_text {
+          strong {
+            font-size: 12px;
+          }
+        }
+      }
+    }
+
+    .address_modal_footer {
+      padding: 13px 17px;
+
+      .address_modal_btn {
+        min-height: 44px;
+        padding: 10px 15px;
+        font-size: 13px;
+      }
+    }
+  }
+
+  @media (max-width: 420px) {
+    .address_modal_header {
+      min-height: 68px;
+      padding: 16px;
+
+      h2 {
+        font-size: 16px;
+      }
+    }
+
+    .address_modal_body {
+      padding: 17px 13px;
+    }
+
+    .address_form_row {
+      grid-template-columns: 1fr;
+      gap: 15px;
+    }
+
+    .address_form_group {
+      .address_form_control {
+        min-height: 49px;
+        font-size: 13px;
+      }
+    }
+
+    .address_name_group {
+      .address_name_options {
+        gap: 6px;
+
+        .address_name_option {
+          padding: 7px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+
+    .address_shipping_info {
+      align-items: stretch;
+      flex-direction: column;
+      gap: 9px
+    }
+
+    .address_modal_footer {
+      gap: 8px;
+
+      .address_modal_btn {
+        min-width: 0;
+        flex: 1;
+        padding-inline: 10px;
+      }
+    }
+  }
+}
+
+dialog.address_modal {
+  width: min(674px, calc(100vw - 24px));
+  border: 1px solid #E5E1D8;
+  border-radius: 22px;
+}
+
+.address_modal .address_modal_body {
+  display: flex;
+  flex-direction: column;
+  gap: 21px;
+}
+
+@media (max-width: 767.98px) {
+  .address_modal .address_modal_body { gap: 18px; }
+}
+
+.delete_dialog { --dialog-width: 440px; }
+
+.delete_body {
+  padding: 28px;
+
+  h2 { margin-bottom: 10px; }
+}
+
+.delete_confirm {
+  background: #B63B27;
+  color: #fff;
+
+  &:hover { background: #9b3120; }
+}
+
+@media (max-width: 767.98px) {
+  dialog.address_modal { border-radius: 17px; }
+}

@@ -1,0 +1,19 @@
+@use "../../../../styles/mixins" as *;
+
+.heading {
+  gap: 1rem;
+
+  @include below-lg { flex-wrap: wrap; }
+}
+
+// SplitText adds these classes. The padding keeps Arabic dots and tails inside the mask.
+.title {
+  :global(.heading-word-mask) {
+    padding-block: .22em;
+    margin-block: -.22em;
+    vertical-align: bottom;
+  }
+
+  :global(.heading-word) { will-change: transform; }
+}
+
