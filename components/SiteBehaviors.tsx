@@ -8,15 +8,20 @@ export default function SiteBehaviors() {
     let cleanup: (() => void) | undefined;
     let cancelled = false;
     (async () => {
-      await import("bootstrap/dist/js/bootstrap.bundle.min.js");
-      const { ModelViewerElement } = await import("@google/model-viewer");
-      // Self-hosted Draco decoders (no runtime dependency on gstatic.com)
-      (ModelViewerElement as any).dracoDecoderLocation = assetBase() + "vendor/draco/";
-      const { initSite } = await import("@/lib/legacy/main.js");
+      const modelViewerReady = document.querySelector("#heroStage model-viewer")
+        ? import("@google/model-viewer").then(({ ModelViewerElement }) => {
+            ModelViewerElement.dracoDecoderLocation = assetBase() + "vendor/draco/";
+          }).catch((error) => console.error("[hero] 3D viewer failed to load", error))
+        : Promise.resolve();
+      const [, { initSite }] = await Promise.all([
+        import("bootstrap/dist/js/bootstrap.bundle.min.js"),
+        import("@/lib/legacy/main.js"),
+      ]);
       if (!cancelled) {
         cleanup = initSite();
         window.dispatchEvent(new Event("site:behaviors-ready"));
       }
+      await modelViewerReady;
     })();
     return () => {
       cancelled = true;

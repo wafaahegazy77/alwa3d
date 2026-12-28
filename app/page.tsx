@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import SiteShell from "@/components/SiteShell";
 import { ApiProductCard } from "@/components/ApiProductGrid";
-import FeatureIcon from "@/components/FeatureIcon";
+import Features from "@/components/home/Features/Features";
+import Hero from "@/components/home/Hero/Hero";
 import {
   getCategories,
   getCustomerReviews,
@@ -28,25 +29,12 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-const FEATURE_POSITIONS = [
-  { left: "72.8%", top: "16.1%", rotation: "3deg" },
-  { left: "27.5%", top: "39.7%", rotation: "-3deg" },
-  { left: "73.0%", top: "53.7%", rotation: "3deg" },
-  { left: "27.8%", top: "67.4%", rotation: "-2deg" },
-] as const;
-
 const FEATURE_FALLBACK_ITEMS: ApiPageItem[] = [
   { id: "quality", title: "جودة مختارة", description: "منتجات منتقاة بعناية من الأعشاب والبهارات والحبوب والبذور." },
   { id: "packages", title: "عبوات تناسبك", description: "أحجام متعددة لكل منتج، من العبوة الصغيرة حتى الكميات الكبيرة." },
   { id: "delivery", title: "توصيل لجميع المدن", description: "نوصل طلبك إلى باب بيتك في كل مدن المملكة بسرعة وأمان." },
   { id: "payment", title: "دفع إلكتروني آمن", description: "ادفع بمدى أو فيزا أو ماستركارد أو Apple Pay." },
 ];
-
-const HERO_FALLBACKS = [
-  { model: "/images/modals/hero-prod-1.glb", image: "/images/hero-prod-1.png" },
-  { model: "/images/modals/hero-prod-2.glb", image: "/images/hero-prod-2.png" },
-  { model: "/images/modals/hero-prod-3.glb", image: "/images/hero-prod-3.png" },
-] as const;
 
 function plainText(value?: string | null): string {
   return (value ?? "")
@@ -123,93 +111,16 @@ export default async function HomePage() {
   return (
     <SiteShell nav="home">
       <main>
-        <header className="header">
-          <div className="container">
-            <div className="row align-items-center">
-              <div className="col-lg-5">
-                <div className="txt_box">
-                  {!!pageTitle(heroPage) && (
-                    <h1 className="title text-white fw-600 fsz-60 gsap-reveal text-focus-in">
-                      {pageTitle(heroPage)}
-                    </h1>
-                  )}
-                  {!!pageDescription(heroPage) && (
-                    <div className="p text-white col-lg-9 mt-2 fsz-18 gsap-reveal fadeInUp">
-                      {pageDescription(heroPage)}
-                    </div>
-                  )}
-                  <div className="butns d-flex gap-3 mt-4">
-                    <a href="/products" className="butn secondary_butn gsap-reveal fadeInUp">
-                      <span>تسوّق الآن</span>
-                    </a>
-                    <a href="#categories" className="butn white_border_butn gsap-reveal fadeInUp" data-gsap-delay=".2s">
-                      <span>تصفّح التصنيفات</span>
-                    </a>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-          <img src="/images/hero_shadow.png" className="shadowImg" alt="" />
-          {heroProducts.length > 0 && (
-            <div className="hero-stage" id="heroStage">
-              <div className="vec-layer" id="vecBack"></div>
-              <div className="hero-can">
-                <div className="hero-can-inner">
-                  {heroProducts.map((product, index) => {
-                    const image = productImageUrl(product.image);
-                    const fallback = HERO_FALLBACKS[index % HERO_FALLBACKS.length];
-                    return image ? (
-                      <img
-                        key={product.id}
-                        className={`can-mv${index === 0 ? " active" : ""}`}
-                        data-i={index}
-                        src={image}
-                        alt={product.title}
-                      />
-                    ) : (
-                      <model-viewer
-                        key={product.id}
-                        className={`can-mv${index === 0 ? " active" : ""}`}
-                        data-i={index}
-                        src={fallback.model}
-                        alt={product.title}
-                        environment-image="neutral"
-                        exposure="1.3"
-                        shadow-intensity="0"
-                        interaction-prompt="none"
-                        disable-zoom
-                        disable-pan
-                        camera-orbit="0deg 90deg 100%"
-                        field-of-view="30deg"
-                      />
-                    );
-                  })}
-                </div>
-              </div>
-              <div className="vec-layer vec-front" id="vecFront"></div>
-              <div className="hero-cards">
-                {heroProducts.map((product, index) => {
-                  const image = productImageUrl(product.image);
-                  const fallback = HERO_FALLBACKS[index % HERO_FALLBACKS.length];
-                  return (
-                    <div className={`prod-card${index === 0 ? " active" : ""}`} data-i={index} key={product.id}>
-                      <img src={image || fallback.image} alt="" />
-                      <b>{product.title}</b>
-                      {!!productPackageNames(product) && <small>{productPackageNames(product)}</small>}
-                    </div>
-                  );
-                })}
-              </div>
-              {heroProducts.length > 1 && (
-                <div className="hero-arrows">
-                  <button className="hero-arrow" id="heroPrev" aria-label="السابق">→</button>
-                  <button className="hero-arrow" id="heroNext" aria-label="التالي">←</button>
-                </div>
-              )}
-            </div>
-          )}
-        </header>
+        <Hero
+          title={pageTitle(heroPage) || "نكهة أصيلة من مصدرها إلى مطبخك"}
+          description={pageDescription(heroPage) || "متجر الوعد يجمع لك الأعشاب والبهارات والحبوب والبذور في مكان واحد، بعبوات وأحجام تناسب البيت والاستخدام التجاري."}
+          products={heroProducts.map((product) => ({
+            id: product.id,
+            title: product.title,
+            packages: productPackageNames(product),
+            image: productImageUrl(product.image?.detail?.webp || product.image?.detail?.src || product.image),
+          }))}
+        />
 
         <section className="categ_sec section" id="categories">
           <div className="container">
@@ -277,35 +188,7 @@ export default async function HomePage() {
           </div>
         </section>
 
-        <section className="features_sec seq section" data-seq="">
-          <svg className="path-bg" viewBox="0 0 1312 2716" preserveAspectRatio="none" fill="none" aria-hidden="true">
-            <path data-line="" stroke="#EBEDEC" strokeWidth="22" strokeLinecap="round" d="M106.349 15.0012C106.349 15.0012 1008.29 1287.85 1257.01 894.501C1332.33 775.371 1286.94 572.607 1236.93 434.001C1172.86 256.423 784.857 231.754 642.386 308.694C499.34 385.945 434.144 575.869 380.368 759.61C248.645 1209.68 417.38 1430.98 780.396 1577.8C1035.41 1680.94 1294.37 1630.52 1236.93 1839.42C1088.55 2378.99 -200.612 1893.04 46.3451 2372.09C141.314 2556.31 408.87 2701 408.87 2701"></path>
-          </svg>
-          {featureItems.map((item, index) => {
-            const position = FEATURE_POSITIONS[index] ?? {
-              left: index % 2 === 0 ? "72%" : "28%",
-              top: `${Math.min(16 + index * 14, 88)}%`,
-              rotation: index % 2 === 0 ? "3deg" : "-3deg",
-            };
-            const title = itemTitle(item);
-            const description = itemDescription(item);
-            return (
-              <div
-                data-card=""
-                className="card"
-                key={item.id ?? `${title}-${index}`}
-                style={{ left: position.left, top: position.top, "--rot": position.rotation }}
-              >
-                <span className="card-dot"><FeatureIcon item={item} index={index}/></span>
-                {!!title && <h3>{title}</h3>}
-                {!!description && <p>{description}</p>}
-              </div>
-            );
-          })}
-          <img className="jar" data-jar="" src={featuresJar} alt="" />
-          <div className="final-anchor" data-final=""></div>
-          <img src="/images/features_foot.png" className="foot_img" alt="" />
-        </section>
+        <Features items={featureItems.map((item) => ({ item, title: itemTitle(item), description: itemDescription(item) }))} jarSrc={featuresJar} />
 
         <section className="products_sec section bg_light" data-products-section="">
           <div className="container">
